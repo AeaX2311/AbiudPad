@@ -3,26 +3,17 @@
 namespace Wattpad.Models;
 
 public partial class WattpadContext : DbContext {
-    public WattpadContext() {
-    }
+    public WattpadContext() { }
+    public WattpadContext(DbContextOptions<WattpadContext> options) : base(options) { }
 
-    public WattpadContext(DbContextOptions<WattpadContext> options)
-        : base(options) {
-    }
+    private readonly IConfiguration configuration = new ConfigurationBuilder().AddJsonFile("appsettings.json", optional: false, reloadOnChange: false).Build();
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        => optionsBuilder.UseSqlServer(configuration.GetSection("ConnectionStrings")["DBconnection"]);
 
     public virtual DbSet<WAutor> WAutores { get; set; }
-
     public virtual DbSet<WCategoria> WCategorias { get; set; }
-
     public virtual DbSet<WLibro> WLibros { get; set; }
-
     public virtual DbSet<WUsuario> WUsuarios { get; set; }
-
-    public virtual IConfiguration Configuration { get; } = null!;
-
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=AEAXPC;Database=Wattpad;TrustServerCertificate=True;Trusted_Connection=True;");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) {
         modelBuilder.Entity<WAutor>(entity => {

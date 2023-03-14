@@ -1,9 +1,9 @@
-import './App.css';
+import './Home.css';
 
-function App() {
+function Home() {
     return <div id="app">
         <h1>Inicio</h1>
     </div>
 }
 
-export default App;
+export default Home;

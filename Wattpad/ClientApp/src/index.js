@@ -1,11 +1,11 @@
 import './Index.css'
 import React from 'react';
-import App from './App';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { WLibroContextProvider } from './context/WLibroContext';
 import Container from '@mui/material/Container';
 import Comunidad from './components/Comunidad/Comunidad';
+import Home from './components/Home/Home';
 import Perfil from './components/Configuracion/Perfil';
 import ListadoLibros from './components/Libro/ListadoLibros';
 import WEncabezadoNavbar from './components/Navbar/WEncabezadoNavbar';
@@ -20,7 +20,7 @@ root.render(
             <WEncabezadoNavbar />
             <Container maxWidth="lg">
                 <Routes>
-                    <Route path="/" element={ <App /> } />
+                    <Route path="/" element={ <Home /> } />
                     <Route path="/Libros" element={ <ListadoLibros /> } />
                     <Route path="/Comunidad" element={ <Comunidad /> } />
                     <Route path="/Perfil" element={ <Perfil /> } />
