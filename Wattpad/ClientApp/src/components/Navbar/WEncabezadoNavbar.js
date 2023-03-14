@@ -14,16 +14,22 @@ import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import { Link } from 'react-router-dom';
 
-const pages = ['Leer', 'Comunidad'];
+const pages = [ 'Leer', 'Comunidad' ];
+const categorias = [ 'Accion', 'Aventura', 'Agregar..']
 const settings = ['Mi perfil', 'Mensajes', 'Notificaciones', 'Libreria', 'Ayuda', 'Configuraciones', 'Cerrar sesion'];
 
 function WEncabezadoNavbar() {
-    const [anchorElNav, setAnchorElNav] = React.useState(null);
-    const [anchorElUser, setAnchorElUser] = React.useState(null);
+    const [ anchorElNav, setAnchorElNav ] = React.useState( null );
+    const [ anchorElUser, setAnchorElUser ] = React.useState( null );
+    const [ anchoCategorias, setAnchoCategorias ] = React.useState( null );
+
     const handleOpenNavMenu = ( event ) => { setAnchorElNav( event.currentTarget ); };
     const handleOpenUserMenu = ( event ) => { setAnchorElUser( event.currentTarget ); };
+    const handleOpenCategoriasMenu = ( event ) => { setAnchoCategorias( event.currentTarget ); };
+
     const handleCloseNavMenu = () => { setAnchorElNav( null ); };
     const handleCloseUserMenu = () => { setAnchorElUser( null ); };
+    const handleCloseCategoriasMenu = () => { setAnchoCategorias( null ); };
 
     return (
         <AppBar position="sticky">
@@ -89,39 +95,50 @@ function WEncabezadoNavbar() {
                         </Link>
                     </Box>
 
-
                     {/*Botones en pantalla grande*/}
                     <Box sx={ { flexGrow: 1, display: { xs: 'none', md: 'flex' } } }>
-                        <Button key='btnLeer' sx={ { my: 2, color: 'black', display: 'block' } } onClick={ handleOpenUserMenu }>Leer</Button>
+                        <Button key='btnLeer' sx={ { my: 2, color: 'black', display: 'block' } } onClick={ handleOpenCategoriasMenu }>Leer</Button>
                         <Link to='/Comunidad'><Button key='btnComunidad' sx={ { my: 2, color: 'black', display: 'block' } }>Comunidad</Button></Link>
+
+                        <Menu id="menu-categorias" sx={ { mt: '45px' } } anchorEl={ anchoCategorias } keepMounted open={ Boolean( anchoCategorias ) } onClose={ handleCloseCategoriasMenu }
+                            anchorOrigin={ {
+                                vertical: 'top',
+                                horizontal: 'right',
+                            } }
+                            transformOrigin={ {
+                                vertical: 'top',
+                                horizontal: 'right',
+                            } }
+                        >
+                            { categorias.map( ( categoria ) => (
+                                <MenuItem key={ categoria } onClick={ handleCloseCategoriasMenu }>
+                                    <Link to='/Libros'>
+                                        <Typography textAlign="center">{ categoria }</Typography>
+                                    </Link>
+                                </MenuItem>
+                            ) ) }
+                        </Menu>
                     </Box>
 
-                    {/*Boton de usuario*/}
+                    {/*Boton de usuario y menu*/}
                     <Box sx={{ flexGrow: 0 }}>
                         <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
                             <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
                         </IconButton>
-                        <Menu
-                            sx={{ mt: '45px' }}
-                            id="menu-appbar"
-                            anchorEl={anchorElUser}
+                        <Menu id="menu-appbar" sx={{ mt: '45px' }} anchorEl={anchorElUser} keepMounted open={Boolean(anchorElUser)} onClose={handleCloseUserMenu}
                             anchorOrigin={{
                                 vertical: 'top',
                                 horizontal: 'right',
                             }}
-                            keepMounted
                             transformOrigin={{
                                 vertical: 'top',
                                 horizontal: 'right',
                             }}
-                            open={Boolean(anchorElUser)}
-                            onClose={handleCloseUserMenu}
                         >
                             {settings.map((setting) => (
                                 <MenuItem key={ setting } onClick={ handleCloseUserMenu }>
-                                    <Link to='/Libros'>
+                                    <Link to='/Perfil'>
                                         <Typography textAlign="center">{setting}</Typography>
-
                                     </Link>
                                 </MenuItem>
                             ))}

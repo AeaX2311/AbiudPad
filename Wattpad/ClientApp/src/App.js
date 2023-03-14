@@ -2,7 +2,7 @@ import './App.css';
 
 function App() {
     return <div id="app">
-        <h1>sdasdsdsddskdghsjdfhkj</h1>
+        <h1>Inicio</h1>
     </div>
 }
 
