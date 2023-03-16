@@ -1,1 +1,43 @@
-﻿
+﻿.footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding: 21px;
+}
+
+.btnFooter {
+    color: black;
+    display: block;
+    font-size: 13px;
+}
+
+.ulFooter {
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0 40px 8px;
+    list-style-type: none;
+}
+
+.ulFooter li:first-child {
+    margin-left: 0;
+
+}
+.ulFooter li {
+    color: #6f6f6f;
+    font-size: 13px;
+    display: block;
+    margin-left: 16px;
+}
+
+.ulFooter:hover {
+    cursor: pointer;
+}
