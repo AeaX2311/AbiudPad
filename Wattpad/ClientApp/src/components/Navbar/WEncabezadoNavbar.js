@@ -98,7 +98,7 @@ function WEncabezadoNavbar() {
                     {/*Botones en pantalla grande*/}
                     <Box sx={ { flexGrow: 1, display: { xs: 'none', md: 'flex' } } }>
                         <Button key='btnLeer' sx={ { my: 2, color: 'black', display: 'block' } } onClick={ handleOpenCategoriasMenu }>Leer</Button>
-                        <Link to='/Comunidad'><Button key='btnComunidad' sx={ { my: 2, color: 'black', display: 'block' } }>Comunidad</Button></Link>
+                        <Link to='/Comunidad' underline='hover'><Button key='btnComunidad' sx={ { my: 2, color: 'black', display: 'block' } }>Comunidad</Button></Link>
 
                         <Menu id="menu-categorias" sx={ { mt: '45px' } } anchorEl={ anchoCategorias } keepMounted open={ Boolean( anchoCategorias ) } onClose={ handleCloseCategoriasMenu }
                             anchorOrigin={ {
