@@ -1,18 +1,19 @@
 USE [Wattpad]
 GO
 
---------------------------------------------AUTORES
-INSERT INTO w_autores(nombre) VALUES('Xeniaamer')
-INSERT INTO w_autores(nombre) VALUES('Andrea FL')
-INSERT INTO w_autores(nombre) VALUES('Pegasus')
-INSERT INTO w_autores(nombre) VALUES('Lucas Emiya')
-INSERT INTO w_autores(nombre) VALUES('lunaroja')
-INSERT INTO w_autores(nombre) VALUES('Rikilee')
-INSERT INTO w_autores(nombre) VALUES('evirtual3')
-INSERT INTO w_autores(nombre) VALUES('Leonel P.')
+--------------------------------------------USUARIOS QUE SON AUTORES
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Esther A.', 'esther@wp.com', GETDATE(), 'qwerty123', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Genesis V.', 'genesis@wp.com', GETDATE(), 'qwerty123', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Juan S.', 'juan@wp.com', GETDATE(), 'qwerty123', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Ximena B.', 'ximena@wp.com', GETDATE(), 'qwerty123', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Nancy A.', 'nancy@wp.com', GETDATE(), 'qwerty123', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Alan C.', 'alan@wp.com', GETDATE(), 'qwerty123', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Pedro R.', 'pedro@wp.com', GETDATE(), 'qwerty123', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Lupe D.', 'lupe@wp.com', GETDATE(), 'qwerty123', 'A')
+
 
 --------------------------------------------LIBROS
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(1, 'Steven Universe: La gema oscura', 'StevenUniverse.jpg', 5, 1, 397, 'Historia creada como una teoría, sacada de mis conclusiones, se sitúa en finales de la temporada 5 Sinopsis', '
 Era una mañana en Beach City, pero sobre todo tranquila para Steven el cual se levantó de su cama abrazado a su peluche el maestro de ceremonias oso. Se despertó con hambre el cual fue a la cocina de la casa para preparar unos de su desayunos favoritos, gofres con muchos pisos con nata, se sentó en una silla cercana para comérselo pero rápidamente se dio cuenta de que las gemas no estaban y le vino un recuerdo a la cabeza de por la noche (Flasback)
 Steven: Ahg tengo mucho sueño... es de noche quiero irme a dormir ya.
@@ -93,7 +94,7 @@ Amatista: Me as asustado!!!! Qué ocurre?
 Perla: ... ha llegado Rosven...
 Garnet: ....')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(2, 'Shepherd Moon', 'ShepherdMoon.jpg', 5, 8.2, 48600, 'On the run from the Earth government and military forces, wanted former terrorist Maddy Hawthorn seeks a new life on Mars. When she discovers plans for another terrorist attack, her only hope to prevent a global catastrophe is to seek the help of other insurgents.', 'The trees were melting, dripping like candles under the incandescent sunlight, their branches twisting in the heat, bending down until they coalesced into molten pools at the roots. Their leaves vanished in sudden flashes of light and fire.
 Midsummer noon on Eridu, the only inhabited world of the Sirius system; the reign of heat; the season of fire in a wilderness of barren stone. This was the time the people took shelter in their underground caverns, shut steel doors on the outside world and cooled off in subterranean lakes that had never felt the fiery wrath of their angry double star. This was the time the rocks glowed and the air became a white dazzle that seared the retina, when the scattered, miniscule oceans evaporated, leaving behind a parched, salty earth. This was the time the planet burned like a phoenix, became ashes that would eventually give rise to a new world when it had swung to the other end of its eccentric orbit around the uneasy giant-dwarf star combination of Utu and Anu.
 The low range of hills on which the trees had been erected was yellow under the white-hot sky. Arranged along the flat plain below was a long line of cars, each a fat-tired, all-terrain vehicle. Their varied colours contrasted with the white/tan/ochre of the ground on which they stood.
@@ -127,7 +128,7 @@ A streak of light like a burning meteor passed across the pale sky behind the ci
 There you go, chuckled Hera Rani. Hes arrived right on schedule. I guess youll have your wish for excitement after all.
 Maddy grew more nervous as she remembered the pending visit of the Nuncio, Xu Chan. There had been little other news recently. Some protests had already taken place, before the man even arrived. Special Sirian police forces had been mobilised to try and keep the peace, and that was dividing the people already, that Sirians should be enforcing rules against their own kind. Other forces, Elite ones, had also arrived over the past few days as a bodyguard to the Nuncio. But now the man himself was here. What had consisted of stand-offs and chest-beating might well degenerate into outright violence as the people chose whose side they were on.')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(3, 'La Diosa Griega, Female Kratos', 'Kratos.jpg', 5, 1, 397, 'Kratos aquí es una mujer llamada Bía, madre de atreus (Chico). Su esposo Faye murió y su meta es esparcir sus cenizas en lo mas alto de los 9 reinos, pero alguien mas los acompañará en su viaje', 'Nai estaba entrenando en una montaña a las afueras de su ciudad, después de haber perdido a su padre y a su hermano Ian entrenaba para poder defender a su madre y a sus pequeños hermanos
 Pero su tranquilidad no duraría mucho, el cielo comenzó a tornarse negro, comenzaron a caer truenos y mucho viento, las nubes y el color negro comenzaron a concentrarse en un solo punto formando un circulo y al parecer cargaba demasiada energía y justo antes de que Nai siquiera pensara algo.......
 Un poderoso rayo cargado cayo sobre el
@@ -218,7 +219,7 @@ Después de decir eso el chico entro a la casa sin mirar atras
 Bía se quedo unos instantes en silenció para después de unos segundos pronunciar algo que ni ella esperaba...
 Bía(Kratos): Así que....Nai uh?....')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(4, 'Laxel', 'Laxel.jpg', 4.5, 3, 117000, 'Pequeña historia corta, con un toque de inspiración de Azraiet, de "El coliseo de las bestias" ', '¿Q-Qué?
 —¡No hay tiempo para perder, Jennifer! Te tienes que ir ahora, y por nada del mundo, hablar sobre mi. Paul ahora te sacará de aquí.
 —Pero papá-
@@ -273,7 +274,7 @@ Jeniffer miró la jaula del muchacho pelirrojo, y luego a los custodios que estab
 —Probablemente.
 —Y si existen, deben ser unos salvajes —pronunció otro de sus custodios, tomando un arma—. Nada que un balazo no arregle.')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(5, 'El jefe de mi padre', 'JefePadre.jpg', 3.8, 1.9, 57800, 'Debí alejarme de él, ahora tengo que pagar las consecuencias de mis actos.', '¿Dónde estoy??
 Me e despertado en una habitación que no conozco lo único que recuerdo es......
 Tiempo Presente:
@@ -388,7 +389,7 @@ Bien la fiesta ya es mañana tengo que alistarme y ponerme linda pero antes tengo
 Dicho esto agarro la ropa que tengo y la guardo después de todo si encontré el vestido y bueno sobre mi padre ¿enserio pueden existir hombres tan avariciosos?
 —Escucha hija solo te trato de convencer para que no te enojaras porque de igual forma vas a estar en la cena ahora si me disculpas llevo prisa.')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(6, 'El elevador de Central Park', 'ElevadorCP.jpg', 4.9, 3, 3700000, '¿Nos odiamos o nos amamos en el elevador de Central Park?', 'El malhumorado y dramático Xian Silver no tiene nada en común con la impulsiva e histérica Preswen Ellis.
 O tal vez sí.
 Por casualidad o por manía del destino, estas dos personas terminan atascadas entre el séptimo y octavo piso de un edificio. Contando los minutos a reloj mientras esperan que alguien los rescate, una rápida enemistad se forma entre ellos.
@@ -478,7 +479,7 @@ Fija los ojos en el móvil que sostengo y yo imito la acción, leyendo las líneas 
 —¿Qué...? —comienza.
 —¿...diablos? —termino.')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(7, 'Si me dices que no', 'SiNo.jpg', 4.8, 4.5, 6800000, '¿Y si descubres que el chico que te detesta en realidad está loco por ti?', '—Joder, esto está petado —protestó Martín al entrar en El Ariel.
 En efecto, había tanta gente en el oscuro bar que a pesar de sus pequeñas dimensiones llegar al fondo, donde estaban los baños, podía ser una tarea complicada. Era lo habitual en El Ariel. Si ibas por la calle con ganas de orinar El Ariel no era una buena opción.
 Los fines de semana el bar solía estar a rebosar de gente. De almas con ganas de comerse el mundo, que solo podían permitirse un par de copas. Hambrientos de historias de amor que caducaban al amanecer, de exaltadas declaraciones de amistad, de esa euforia que duraba un estribillo; hambrientos también de conflicto, de drama, de cualquier cosa que les hiciera sentir vivos. La música acallaba sus problemas, sus inhibiciones se ahogaban en alcohol y la oscuridad se tragaba sus complejos. Una oscuridad que muchos aprovechaban para perderse en otros labios y cometer deliciosos errores.
@@ -550,7 +551,7 @@ Había sufrido demasiadas veces los encontronazos entre Bea y Hugo. Los malos ges
 Martín siguió dándole vueltas a la idea. Por un lado, juntar a Hugo y a Bea siempre acababa en desastre. Por otro lado, a los dos les encantaba Metallica, eran dos de sus mejores amigos y a le apetecía compartir el concierto con ambos. Además, uno tenía un vehículo y la otra podía conducirlo, todo encajaba. Solo tenía que lograr que no se mataran el uno al otro.
 Continuara..')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(8, 'Amelia', 'Amelia.jpg', 3.2, 0.5, 23011, 'Una madre soltera. Un mecánico sexy.', 'Me sentía completamente como una mierda. Me dolían todos los músculos del cuerpo,hasta algunos que no creía llegar a poder sentir dolor.
 Llevaba doce horas limpiando habitaciones de moteles. Menos mal que hoy sería mi último día de trabajo.
 Ya estaba cansada de estar limpiando. Y no eran habitaciones normales, sino de un motel. En todo lo que llevaba trabajando, me había encontrado todo tipo de guarrerías que prefiero guardarme para mí misma en algún rincón apartado de mi cerebro.
@@ -616,7 +617,7 @@ Rob me enseñó todo lo que sabía de coches.
 Está orgulloso de mí-me recordé
 ')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(1, 'Yo En Pokemon Como Hermano De Dawn', 'Pokemon.jpg', 3.2, 2, 39337, 'Un tipo de 20 años vivía en su casa con su familia conformada de su padre, su madre y su hermano menor de 10 años. Un día salieron a un cumpleaños de un colega de su padre, de regreso a su casa fueron asaltados por un grupo de 2 ladrones con una pistola a la mano. Alex se interpone entre su familia y los ladrones pudiendo con ellos, pero uno se levanta y le apunta su pistola hacia él muriendo en el acto.', 'Hola mi nombre es Alex Ortega tengo 20 años soy de Perú provengo de una familia normal, no somos pobres ni tampoco ricos, vivo en Lima con mi familia con mi madre, padre y mi hermano menor de 10 años, hace una semana termine la universidad,  hoy vamos a una fiesta un colega de mi padre por las 5 de la tarde.
 Pov: Alex
 Ya eran como de las 10 de la noche y ya era hora de irnos a casa porque estábamos cansados y mañana tengo la graduación  y tenia que despertar temprano para ir a la universidad. Estamos mi padre conduciendo el auto hacia la casa pero 2 ladrones se nos acercaron con pistola.
@@ -679,7 +680,7 @@ Dios: Antes que te vayas, te diré que renacerás en ese mundo como un bebe para n
 Alex: Gracias por darme el aviso Dios ya me iré.
 Alex: Y si mis padres llegan asta aquí diles que los amo  y también a mi hermano.')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(1, 'Pasiones y misiones', 'PasionesMisiones.jpg', 4, 2, 3900, 'Ser coronel de una de las organizaciones militares más importantes del país no es fácil, pero sobre todo si eres mujer, mucho más difícil la tarea. Sariah Mansour una coronel honorable, reconocida por su trabajo arduo y exitoso es el punto blanco para el general de brigada el cual al conocerla queda fascinado no solo por su belleza, sino también por su impecable trabajo en la milicia.', '— No deberías cubrirte, ya te he visto.— en sus labios se dibuja una sonrisa siniestra.
 Camina hacia mí, este se deshace de su camisa y continúa acercándose, siento como mi respiración con cada paso que da se corta, si continúa así moriré en esta playa desierta.
 — Creo que deberíamos volver.— aclaro mi garganta.
@@ -749,7 +750,7 @@ Estos se retiran de la pista de viaje, ya es un poco tarde, el sol se ha metido,
 — Cuídate, te amo tonta.— tira un beso al aire, luego mira a todos lados para asegurarse de que nadie vió su lado cursi.
 — Nunca vas a cambiar.— niego riendo.')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(6, 'La chica sobre los tejados', 'ChicaTejados.jpg', 3.1, 0.5, 203000, 'A Red le gusta observar el mundo desde las alturas. Ningún edificio es demasiado alto ni ningún tejado demasiado escarpado. El viento azota su bufanda roja casi como si quisiese robarla, pero ella se mantiene inamovible..', 'Mi padre siempre dice que hay dos tipos de personas en este mundo: aquellos que vuelan alto y aquellos que se estrellan miserablemente contra el suelo. Sí, demasiado extremista para mi gusto. Yo prefiero pararme en lo más alto y disfrutar del paisaje a mis pies.
 — ¿Quién es? —pregunta mi joven amigo Jay encaramándose sobre el borde de la alta azotea.
 — ¿Qué? —murmuro distraída mirando hacia abajo.
@@ -805,7 +806,7 @@ De repente, capto algo por el rabillo del ojo. Un leve destello que me alerta de
 No sé por qué narices hago lo siguiente. Mi cerebro se queda en blanco y, antes de darme cuenta, salto por el borde de la alta azotea.
 Continuara..')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(7, 'Casada con el Jefe de la Mafia', 'CasadaMafia.jpg', 4.5, 3, 39447, 'Estefanía o Estefy como todos la conocen es una joven de 17 años que se encuentra en una situación muy difícil al estar enfermo su hermano de 6 años de leucemia y su padre con una gran deuda, un hombre aparece de la nada..', 'Deudas y deudas era la palabra que se repetía en esa fría y oscura habitación un hombre miraba preocupado una hoja en sus manos y a la vez temblaba sabía que tal vez este era su último día en la tierra y no quería dejar a sus hijos solos pero que podía hacer? Tenia una deuda muy grande que solo se podía pagar con la muerte o con millones de pesos.
 -Entonces Carlos? El dinero o te mueres!-Dice un hombre alto moreno claro con un cigarrillo en la boca, hinalaba y soplaba el humo a la cara del hombre sentado-Carlos?
 -Yo trataré de conseguir el dinero pero deme una sola oportunidad le prometo no defraudarlo!-El hombre casi lloraba por lo desesperado que estaba.
@@ -893,7 +894,7 @@ Tenia que tomar una decisión y la correcta no quería que mi hermano y mi padre c
 –Esta bien acepto casarme contigo.
 Continuara..')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(8, 'Cielo', 'Cielo.jpg', 3.5, 1, 303300, '- sabes - sorbí mi nariz mirándolo a los ojos - eres el tercer mate que me rechaza Vi como abría los ojos cómo platos entre abriendo los labios - no entendía porque - le dije con las lágrimas quemando mis mejillas ', '-- yo, Sebastián Deceg Alfa licantropo, primogénito y futuro Alfa de la manada lágrimas de luna, te rechazo a ti Cherie Teneras como compañera de vida destinada por la diosa, mi mate y futura luna de mi manada
 -- no... -- solloce entre lágrimas con mi corazón y alma rotas
 Me contuve para no romper en llanto ya que mí coneja lloraba y agonizaba dentro de mi
@@ -963,7 +964,7 @@ _mamá..ellos se ensuciaron mucho más que yo y dijeron que no vendrían así sucios
 _tranquila, ve a bañarte_me caricia por última vez depositandome en el suelo
 Yo subí dando saltos en escalón por escalón. ¿Tan insignificante soy que nadie quiere hablar conmigo?')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(4, 'En mi corazón / Neteyam', 'Neteyam.jpg', 4.5, 2, 30030, 'En la guerra de los caminantes del cielo contra las aldeas de los Omatikaya, peleaban sin parar disparando entre ellos y tratando de obtener la victoria y la paz, en una de esas peleas habrá una sorpresa que cambiará la vida de uno de los na-vi y la trayectoria de esta historia', 'Como bien explique un poco lo que iba a pasar, la guerra entre dos especies y la paz entre ellos, Tsu-tey quien peleaba en una nave fue disparado por uno de los caminantes del cielo, cayendo desde el cielo hasta toparse con algunas hojas de un gran árbol, una na-vi al ver cómo cayó lo ayudó, atrayendo lo en una cueva para poder curarlo, al verla se armó de fuerzas y trato de hablar
 Tsu-tey: "¿quién eres?"
 ...: "no hagas fuerza, estas herido"
@@ -1019,7 +1020,7 @@ Tsu-tey: "son imbéciles lo que te dicen eso, hija escúchame, tú eres perfecta, a
 Su hija lo miró con esos ojitos azules con un toque de café brillantes, sonrió un poco y lo abrazo
 continuara ')
 
-INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 VALUES(4, 'Refugio de amor', 'RefugioAmor.jpg', 2.5, 0.3, 3400, 'Situaciones desesperadas requieren medidas extremas y Maia Williams lo sabía en carne propia, la enfermedad de su pequeña y el alto costo de su operación habían orillado a Maia a una de las decisiones más trascendentales...', '—No podemos atenderla, su suscripción ha sido cancelada...lo siento.
 —Mi hija se encuentra mal, solo estoy atrasada con un pago...me pondré al día en esta semana, pero por favor necesita atención —supliqué entre lágrimas, mientras la aferraba aún más a mi pecho.
 La señora de la recepción miró tras de mí y negó.
@@ -1127,7 +1128,7 @@ Tenia los ojos abiertos como platos, no daba crédito a todo lo que estaba escuch
 —¿Qué es lo que quiere de mí? —pregunté, levantándome del mueble, quería irme cuanto antes, nada de esto me gustaba.
 —Quiero que finja ser mi novia. ')
 
---INSERT INTO w_libros(id_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
+--INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, contenido)
 --VALUES(1, '', '.jpg', 4.5, 3, 3000, '', '')
 
 ------------------------------------------------CATEGORIAS
@@ -1207,6 +1208,5 @@ INSERT INTO w_libro_categoria_r (id_libro, id_categoria) VALUES(14, 11)
 INSERT INTO w_libro_categoria_r (id_libro, id_categoria) VALUES(15, 9)
 INSERT INTO w_libro_categoria_r (id_libro, id_categoria) VALUES(15, 11)
 INSERT INTO w_libro_categoria_r (id_libro, id_categoria) VALUES(15, 12)
-INSERT INTO w_libro_categoria_r (id_libro, id_categoria) VALUES(15, 9)
 INSERT INTO w_libro_categoria_r (id_libro, id_categoria) VALUES(15, 14)
 INSERT INTO w_libro_categoria_r (id_libro, id_categoria) VALUES(15, 15)

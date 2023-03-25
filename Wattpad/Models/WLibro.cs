@@ -1,7 +1,10 @@
-﻿namespace Wattpad.Models;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Wattpad.Models;
 
 public partial class WLibro {
-    public int IdLibro { get; set; }
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public int? IdLibro { get; set; }
 
     public string Nombre { get; set; } = null!;
 
@@ -17,9 +20,9 @@ public partial class WLibro {
 
     public decimal HorasLecturaEstimadas { get; set; }
 
-    public int IdAutor { get; set; }
+    public int IdUsuarioAutor { get; set; }
 
-    public virtual WAutor Autor { get; set; } = null!;
+    public virtual WUsuario UsuarioAutor { get; set; } = null!;
 
     public virtual List<WCategoria> Categorias { get; set; } = new List<WCategoria>();
 }

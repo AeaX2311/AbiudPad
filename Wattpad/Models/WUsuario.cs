@@ -1,11 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Wattpad.Models;
 
-public partial class WUsuario
-{
-    public int IdUsuario { get; set; }
+public partial class WUsuario {
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public int? IdUsuario { get; set; }
 
     public string Nombre { get; set; } = null!;
 
@@ -14,4 +13,8 @@ public partial class WUsuario
     public DateTime FechaNacimiento { get; set; }
 
     public string Contrasenia { get; set; } = null!;
+
+    public string TipoUsuario { get; set; } = null!;
+
+    public virtual ICollection<WLibro> WLibros { get; } = new List<WLibro>();
 }

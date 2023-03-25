@@ -13,7 +13,7 @@ namespace Wattpad.Controllers {
 
         // GET: api/WCategoria
         [HttpGet]
-        [Route("Get")]
+        [Route("GetAll")]
         public IActionResult Get() {
             List<WCategoria> categorias = _context.WCategorias.ToList();
             return StatusCode(StatusCodes.Status200OK, categorias);

@@ -1,7 +1,10 @@
-﻿namespace Wattpad.Models;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Wattpad.Models;
 
 public partial class WCategoria {
-    public int IdCategoria { get; set; }
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public int? IdCategoria { get; set; }
 
     public string Nombre { get; set; } = null!;
 
@@ -9,7 +12,7 @@ public partial class WCategoria {
 
     public WCategoria() { }
 
-    public WCategoria(int idCategoria, string nombre) {
+    public WCategoria(int? idCategoria, string nombre) {
         IdCategoria = idCategoria;
         Nombre = nombre;
     }

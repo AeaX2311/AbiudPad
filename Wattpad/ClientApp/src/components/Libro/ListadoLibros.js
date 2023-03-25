@@ -1,4 +1,4 @@
-﻿import './ListadoLibros.css'
+﻿import './Libro.css'
 import { useContext } from 'react';
 import Tarjeta from './Tarjeta';
 import { WLibroContext } from '../../context/WLibroContext';

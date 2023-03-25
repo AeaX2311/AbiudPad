@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'; 
+﻿import { useState, useContext, useEffect } from 'react'; 
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Dialog from '@mui/material/Dialog';
@@ -17,47 +17,83 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import Typography from '@mui/material/Typography';
 import Checkbox from '@mui/material/Checkbox';
 import { dias, meses, anios } from './FechasData';
+import { WUsuarioContext } from '../../context/WUsuarioContext';
+import Link from '@mui/material/Link';
 import './Usuario.css'
 
 const modeloUsuario = {
     idUsuario: null,
-    nombre: "a",
+    nombre: "",
     correoElectronico: "",
     diaNacimiento: "",
     mesNacimiento: "",
     anioNacimiento: "",
     contrasenia: "",
-    contraseniaConfirm: ""
+    contraseniaConfirm: "",
+    fechaNacimiento: ""
 }
 
-export default function FormDialog() {
+const MenuProps = {
+    PaperProps: {
+        style: {
+            maxHeight: 400
+        },
+    },
+};
+
+export default function CrearUsuarioDialog() {
     //Dialogo
     const [ open, setOpen ] = useState( false );
     const handleClickOpen = () => { setOpen( true ); };
     const handleClose = () => { setOpen( false ); };    
 
     //Usuario
-    
+    const { addUsuario } = useContext( WUsuarioContext );
     const [ usuario, setUsuario ] = useState( modeloUsuario );
+
+    useEffect( () => {
+        setUsuario( modeloUsuario );
+    }, [ open ] );
+
     const handleChangeUser = ( e ) => {
         setUsuario( {
             ...usuario,
             [ e.target.name ]: e.target.value
         } )
-        console.log( usuario )
     }
 
     const handleSubmitForm = ( e ) => {
         e.preventDefault();
+
+        if ( !usuario.contrasenia === usuario.contraseniaConfirm ) {
+            return;
+        }
+
+        try {
+            usuario.fechaNacimiento = new Date( usuario.anioNacimiento, usuario.mesNacimiento, usuario.diaNacimiento );
+
+            //TODO
+            //Validar que no exista un usuario con el mismo nombre o mismo correo
+
+            addUsuario( usuario );
+        } catch {
+            console.log("No se pudo agregar el usuario.")
+        }
+
+        handleClose();
+
+        //Navegar a la pagina de inicio
+
+        
+
     }
-
-
-
+    //todo
+    //- Mover tres seleccionables a otro componente
     return (
         <div>
-            <Button variant="outlined" onClick={ handleClickOpen }>
+            <Link underline="none" onClick={ handleClickOpen } className="btnLinkEncabezado">
                 Crear cuenta
-            </Button>
+            </Link>
             <Dialog open={ open } onClose={ handleClose }>
                 <DialogTitle className="dialogTittle">Unirse a Wattpad</DialogTitle>
 
@@ -74,7 +110,7 @@ export default function FormDialog() {
                         name="nombre"
                         type="text"
                         helperText="No puede estar vacio."
-                        sx={ { width: '100%' } }
+                        fullWidth
                         value={ usuario.nombre }
                         onChange={ ( e ) => handleChangeUser( e ) }
                         size="small"
@@ -85,7 +121,7 @@ export default function FormDialog() {
                         name="correoElectronico"
                         type="email"
                         helperText="El correo no es valido."
-                        sx={ { width: '100%' } }
+                        fullWidth
                         value={ usuario.correoElectronico }
                         onChange={ ( e ) => handleChangeUser( e ) }
                         size="small"
@@ -96,7 +132,7 @@ export default function FormDialog() {
                         name="contrasenia"
                         type="password"
                         helperText="Debe tener minimo ocho caracateres."
-                        sx={ { width: '100%' } }
+                        fullWidth
                         value={ usuario.contrasenia }
                         onChange={ ( e ) => handleChangeUser( e ) }
                         size="small"
@@ -107,7 +143,7 @@ export default function FormDialog() {
                         name="contraseniaConfirm"
                         type="password"
                         helperText="Debe tener minimo ocho caracateres."
-                        sx={ { width: '100%' } }
+                        fullWidth
                         value={ usuario.contraseniaConfirm }
                         onChange={ ( e ) => handleChangeUser( e ) }
                         size="small"
@@ -119,7 +155,7 @@ export default function FormDialog() {
                             <InfoSharpIcon />
                         </BootstrapTooltip >
                     </div>
-                   
+                    
                     <div className="divInfo">
                         <FormControl sx={ { m: 1, width: 'calc(100% / 3 - 3px)' } } size="small">
                             <InputLabel id="lblDia">Día</InputLabel>
@@ -129,18 +165,7 @@ export default function FormDialog() {
                                 value={ usuario.diaNacimiento }
                                 onChange={ e => handleChangeUser(e) }
                                 label="Día"
-                                    MenuProps={ {
-                                        anchorOrigin: {
-                                            vertical: "top",
-                                            horizontal: "center"
-                                        },
-                                        transformOrigin: {
-                                            vertical: "top",
-                                            horizontal: "center",
-                                        
-                                        }
-                                    
-                                } }
+                                MenuProps={ MenuProps }
                             >
                                 <MenuItem disabled value={ 0 }><em>Día</em></MenuItem>
                                 { dias.map( dia => (
@@ -156,6 +181,7 @@ export default function FormDialog() {
                                 label="Mes"
                                 value={ usuario.mesNacimiento }
                                 onChange={ e => handleChangeUser( e ) }
+                                MenuProps={ MenuProps }
                             >
                                 <MenuItem disabled value={ 0 }><em>Mes</em></MenuItem>
                                 { meses.map( mes => (
@@ -171,6 +197,7 @@ export default function FormDialog() {
                                 label="Año"
                                 value={ usuario.anioNacimiento }
                                 onChange={ e => handleChangeUser( e ) }
+                                MenuProps={ MenuProps }
                             >
                                 <MenuItem disabled value={ 0 }><em>Año</em></MenuItem>
                                 { anios.map( anio => (
@@ -191,7 +218,7 @@ export default function FormDialog() {
 
                 <DialogActions>
                     <Button onClick={ handleClose }>Cancelar</Button>
-                    <Button onClick={ handleClose }>Unirse con nuevo correo</Button>
+                    <Button onClick={ handleSubmitForm }>Unirse con nuevo correo</Button>
                 </DialogActions>
             </Dialog>
         </div>

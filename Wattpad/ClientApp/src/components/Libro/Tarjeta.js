@@ -13,6 +13,9 @@ import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 
 function Tarjeta( { libro } ) {
+
+    //TODO
+    //-Separar a componentes mas pequenios
     return (
         <Card sx={ { display: 'flex', height:222 } }>
             <CardMedia
@@ -30,7 +33,7 @@ function Tarjeta( { libro } ) {
                         </Link>
                     </Box>
                     <Link href="#" variant="body2" color="text.secondary" underline="hover" >
-                        by { libro.autor.nombre }
+                        by { libro.usuarioAutor.nombre }
                     </Link>
 
 
@@ -49,20 +52,14 @@ function Tarjeta( { libro } ) {
                         </Typography>
                     </Stack>
 
-
                     <Grid >
                         <Typography variant="body2" color="text.secondary" component="div" sx={ { height: 85, overflow: 'hidden' } }>
                            { libro.descripcion }
                         </Typography>
-
                     </Grid>
-
 
                     <CategoriaVisor key={ libro.idLibro } categorias={ libro.categorias }/>
                 </CardContent>
-                {/*<Box sx={ { display: 'flex', alignItems: 'center', pl: 1, pb: 1 } }>*/}
-                   
-                {/*</Box>*/}
             </Box>
         </Card>
     );

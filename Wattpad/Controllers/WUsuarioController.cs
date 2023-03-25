@@ -13,15 +13,24 @@ namespace Wattpad.Controllers {
 
         // GET: api/WUsuario        
         [HttpGet]
-        [Route("Get")]
         public IActionResult Get() {
             List<WUsuario> usuarios = _context.WUsuarios.ToList();
             return StatusCode(StatusCodes.Status200OK, usuarios);
         }
 
+        // GET: api/WUsuario/usuario
+        [HttpGet]
+        public IActionResult Get([FromBody] WUsuario usuario) {
+            WUsuario? usuarioEncontrado = _context.WUsuarios
+                .Where(u =>
+                    (u.CorreoElectronico == usuario.CorreoElectronico || u.Nombre == usuario.Nombre) //Validar por nombre o por correo
+                    && u.Contrasenia == usuario.Contrasenia
+                ).FirstOrDefault();
+            return StatusCode(StatusCodes.Status200OK, usuarioEncontrado);
+        }
+
         // POST: api/WUsuario/
         [HttpPost]
-        [Route("Post")]
         public IActionResult Post([FromBody] WUsuario usuario) {
             _context.WUsuarios.Add(usuario);
             _context.SaveChanges();
@@ -30,7 +39,6 @@ namespace Wattpad.Controllers {
 
         // DELETE: api/WUsuario
         [HttpDelete]
-        [Route("Delete")]
         public IActionResult Delete([FromBody] WUsuario usuario) {
             _context.WUsuarios.Remove(usuario);
             _context.SaveChanges();
@@ -39,7 +47,6 @@ namespace Wattpad.Controllers {
 
         // PUT: api/WUsuario
         [HttpPut]
-        [Route("Put")]
         public IActionResult Put([FromBody] WUsuario usuario) {
             _context.WUsuarios.Update(usuario);
             _context.SaveChanges();

@@ -7,3 +7,40 @@
     box-shadow: 0 0 10px 1px #eee;
     border-radius: 2px;
 }
+
+.appContainer {
+    margin-top: 60px;
+    margin-bottom: 40px;
+    padding: 15px !important;
+}
+
+.btnLinkEncabezado {
+    font-size: 16px !important;
+    color: #222 !important;
+    font-weight: 600 !important;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 22px !important;
+}
+
+a {
+    font-size: 16px !important;
+    line-height: 18px !important;
+    color: #222 !important;
+    font-weight: 600 !important;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    display: inline-block;
+    text-transform: none !important;
+}
+
+.MuiButtonBase-root {
+    text-transform: none !important;
+    font-size: 16px !important;
+    line-height: 18px !important;
+    color: #222 !important;
+    font-weight: 600 !important;
+}

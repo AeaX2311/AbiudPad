@@ -33,10 +33,10 @@ namespace Wattpad.Controllers {
                     Vistas = l.Vistas,
                     Estrellas = l.Estrellas,
                     HorasLecturaEstimadas = l.HorasLecturaEstimadas,
-                    IdAutor = l.IdAutor,
-                    Autor = new WAutor() {
-                        IdAutor = l.Autor.IdAutor,
-                        Nombre = l.Autor.Nombre
+                    IdUsuarioAutor = l.IdUsuarioAutor,
+                    UsuarioAutor = new WUsuario() {
+                        IdUsuario = l.UsuarioAutor.IdUsuario,
+                        Nombre = l.UsuarioAutor.Nombre
                     },
                     Categorias = _context.WCategorias
                                 .Where(c => l.Categorias.Contains(c))
