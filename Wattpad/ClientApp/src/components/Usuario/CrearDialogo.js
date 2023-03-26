@@ -91,9 +91,9 @@ export default function CrearUsuarioDialog() {
     //- Mover tres seleccionables a otro componente
     return (
         <div>
-            <Link underline="none" onClick={ handleClickOpen } className="btnLinkEncabezado">
+            <Button  onClick={ handleClickOpen }>
                 Crear cuenta
-            </Link>
+            </Button>
             <Dialog open={ open } onClose={ handleClose }>
                 <DialogTitle className="dialogTittle">Unirse a Wattpad</DialogTitle>
 

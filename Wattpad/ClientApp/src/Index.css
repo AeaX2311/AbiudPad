@@ -22,7 +22,8 @@
     vertical-align: middle;
     cursor: pointer;
     display: inline-block;
-    margin-top: 22px !important;
+    margin-right: 22px !important;
+    text-decoration: none;
 }
 
 a {
@@ -43,4 +44,26 @@ a {
     line-height: 18px !important;
     color: #222 !important;
     font-weight: 600 !important;
+}
+
+.btnPrimary {
+    display: block !important;
+    width: 90% !important;
+    margin-left: 5% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 24px !important;
+    font-size: 16px !important;
+    border-radius: 50vh !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    user-select: none !important;
+    transition: all .1s ease-in-out !important;
+    position: relative !important;
+    border: none !important;
+    color: #fff !important;
+    background-color: #222 !important;
+    height: 42px !important;
 }

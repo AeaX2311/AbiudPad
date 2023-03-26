@@ -11,7 +11,6 @@ export function WCategoriaContextProvider(props) {
                 return response.json()
             })
             .then( responseJson => {
-                console.log(responseJson);
                 setCategorias(responseJson)
             })
     }, []);

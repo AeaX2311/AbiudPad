@@ -43,3 +43,13 @@
     width: 415px;
     margin-left: calc((100% - 415px) / 2)
 }
+
+.btnLinkPequenio {
+    color: #222 !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    text-decoration: underline !important;
+    outline: 0 !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+}
