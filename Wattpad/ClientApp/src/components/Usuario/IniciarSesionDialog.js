@@ -5,25 +5,13 @@ import TextField from "@mui/material/TextField";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
-import InfoSharpIcon from "@mui/icons-material/InfoSharp";
-import BootstrapTooltip from "../Tooltip/BootstrapTooltip";
-import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
-import Select from "@mui/material/Select";
-import InputLabel from "@mui/material/InputLabel";
-import FormGroup from "@mui/material/FormGroup";
-import FormControlLabel from "@mui/material/FormControlLabel";
 import Typography from "@mui/material/Typography";
-import Checkbox from "@mui/material/Checkbox";
-import { dias, meses, anios } from "./FechasData";
 import Link from "@mui/material/Link";
 import Grid from "@mui/material/Grid";
-import Item from "@mui/material/Grid";
 import "./Usuario.css";
 
-const modeloUsuario = {
+const modeloLoginUsuario = {
   correoElectronico: "",
   contrasenia: "",
 };
@@ -39,8 +27,8 @@ function IniciarSesionDialog() {
   };
 
   //Usuario
-  const { iniciarSesion, usuarioAutentificado } = useContext( WUsuarioContext );
-  const [usuario, setUsuario] = useState(modeloUsuario);
+  const { usuarioAutentificado, generarTokenInicioSesion } = useContext(WUsuarioContext);
+  const [usuario, setUsuario] = useState(modeloLoginUsuario);
   const handleChangeUser = (e) => {
     setUsuario({
       ...usuario,
@@ -49,62 +37,16 @@ function IniciarSesionDialog() {
   };
 
   const handleSubmitForm = async (e) => {
-    e.preventDefault();
-
-    console.log(JSON.stringify({ usuario }))
-    const response = await fetch('api/WUsuario/Login', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ usuario })
-    });
-
-    if (response.ok) {
-      const data = await response.json();
-      const token = data.token;
-
-      // Guardar token de acceso en el almacenamiento local
-      localStorage.setItem('token', token);
-      console.log("Token guardado en el almacenamiento local" + token)
-
-      // Redirigir al usuario a la página de inicio
-      window.location.href = '/';
-    } else {
-      const data = await response.json();
-      const mensaje = data.mensaje;
-      console.log(mensaje)
-    }
+    await generarTokenInicioSesion(usuario);
+    window.location.href = '/';
   };
-
-  // const handleSubmitForm = (e) => {
-  //   try {
-  //       iniciarSesion( usuario );
-        
-  //       if(usuarioAutentificado != null) {
-  //           console.log( "Usuario autenticado");
-  //           console.log( usuarioAutentificado );
-  //           console.log( usuarioAutentificado.tipoUsuario  + " " + usuarioAutentificado.nombre)
-  //       }
-
-  //       else
-  //           console.log( "Usuario no autenticado" );
-
-  //       handleClose();
-  //   } catch (error) {
-  //       console.log( error );
-  //   }
-
-  // };
 
   return (
     <div>
-      <Button onClick={handleClickOpen}>
-        Iniciar sesión
-      </Button>
+      <Button onClick={handleClickOpen}>Iniciar sesión</Button>
       <Dialog open={open} onClose={handleClose}>
         <DialogTitle className="dialogTittle">
-          Iniciar sesion en Wattpad
+          Iniciar sesión en Wattpad
         </DialogTitle>
 
         <DialogContent className="dialogContent">
@@ -132,12 +74,21 @@ function IniciarSesionDialog() {
         <DialogActions>
           <Grid container spacing={1} columns={{ xs: 2 }}>
             <Grid item xs={2}>
-              <Button onClick={handleSubmitForm} sx={{ width: "100%" }} className="btnPrimary" size="small">
+              <Button
+                onClick={handleSubmitForm}
+                sx={{ width: "100%" }}
+                className="btnPrimary"
+                size="small"
+              >
                 Iniciar sesión
               </Button>
             </Grid>
             <Grid item xs={2}>
-            <Button onClick={handleClose} sx={{ width: "100%" }} className="btnLinkPequenio">
+              <Button
+                onClick={handleClose}
+                sx={{ width: "100%" }}
+                className="btnLinkPequenio"
+              >
                 ¿Olvidaste tu contraseña?
               </Button>
             </Grid>

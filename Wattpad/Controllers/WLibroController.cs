@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Wattpad.Models;
 
 namespace Wattpad.Controllers {
@@ -48,5 +49,110 @@ namespace Wattpad.Controllers {
 
             return libros;
         }
+        
+        /// <summary>
+        /// Obtener un libro por su id -> api/WLibro/GetById?idLibro=1
+        /// </summary>
+        /// <param name="idLibro">Id del libro a obtener</param>
+        [HttpGet]
+        [Route("GetById")]
+        [Authorize]
+        public WLibro GetById([FromQuery(Name = "idLibro")] int idLibro) {
+            var libro = _context.WLibros
+                .Where(l => l.IdLibro == idLibro)
+                .Select(l => new WLibro() {
+                    IdLibro = l.IdLibro,
+                    Nombre = l.Nombre,
+                    PortadaNombreImagen = l.PortadaNombreImagen,
+                    Descripcion = l.Descripcion,
+                    Contenido = l.Contenido,
+                    Vistas = l.Vistas,
+                    Estrellas = l.Estrellas,
+                    HorasLecturaEstimadas = l.HorasLecturaEstimadas,
+                    IdUsuarioAutor = l.IdUsuarioAutor,
+                    UsuarioAutor = new WUsuario() {
+                        IdUsuario = l.UsuarioAutor.IdUsuario,
+                        Nombre = l.UsuarioAutor.Nombre
+                    },
+                    Categorias = _context.WCategorias
+                                .Where(c => l.Categorias.Contains(c))
+                                .Select(c => new WCategoria(
+                                    c.IdCategoria,
+                                    c.Nombre
+                                )).ToList()
+                }).FirstOrDefault();
+
+            return libro;
+        }
+
+        /// <summary>
+        /// Agregar un libro -> api/WLibro/Post
+        /// Solo los autores pueden agregar libros.
+        /// </summary>
+        /// <param name="libro">Libro a agregar</param>
+        [HttpPost]
+        [Authorize(Roles = "A")]
+        public IActionResult Post([FromBody] WLibro libro) {
+            if (libro == null)
+                return BadRequest(new { mensaje = "Libro no puede ser nulo." });
+
+            _context.WLibros.Add(libro);
+            _context.SaveChanges();
+
+            return Ok(libro);
+        }
+
+        /// <summary>
+        /// Actualizar un libro -> api/WLibro/Put
+        /// Solo los autores pueden actualizar sus libros.
+        /// </summary>
+        /// <param name="libro">Libro con los datos actualizados</param>
+        [HttpPut]
+        [Authorize(Roles = "A")]
+        public IActionResult Put([FromBody] WLibro libro) {
+            if (libro == null)
+                return BadRequest(new { mensaje = "Libro no puede ser nulo." });
+
+            var libroEncontrado = _context.WLibros.FirstOrDefault(l => l.IdLibro == libro.IdLibro);
+
+            if (libroEncontrado == null)
+                return NotFound(new { mensaje = "Libro no encontrado." });
+
+            libroEncontrado.Nombre = libro.Nombre;
+            libroEncontrado.PortadaNombreImagen = libro.PortadaNombreImagen;
+            libroEncontrado.Descripcion = libro.Descripcion;
+            libroEncontrado.Contenido = libro.Contenido;
+            libroEncontrado.Vistas = libro.Vistas;
+            libroEncontrado.Estrellas = libro.Estrellas;
+            libroEncontrado.HorasLecturaEstimadas = libro.HorasLecturaEstimadas;
+            libroEncontrado.IdUsuarioAutor = libro.IdUsuarioAutor;
+            libroEncontrado.UsuarioAutor = libro.UsuarioAutor;
+            libroEncontrado.Categorias = libro.Categorias;
+
+            _context.WLibros.Update(libroEncontrado);
+            _context.SaveChanges();
+
+            return Ok(libroEncontrado);
+        }
+
+        /// <summary>
+        /// Eliminar un libro -> api/WLibro/Delete?idLibro=1
+        /// Solo los autores pueden eliminar sus libros.
+        /// </summary>
+        /// <param name="idLibro">Id del libro que se quiere eliminar</param>
+        [HttpDelete("{idLibro}")]
+        [Authorize(Roles = "A")]
+        public IActionResult Delete(int idLibro) {
+            var libroEncontrado = _context.WLibros.FirstOrDefault(l => l.IdLibro == idLibro);
+
+            if (libroEncontrado == null)
+                return NotFound(new { mensaje = "Libro no encontrado." });
+
+            _context.WLibros.Remove(libroEncontrado);
+            _context.SaveChanges();
+
+            return Ok(new { mensaje = "Libro eliminado." });
+        }
+
     }
 }

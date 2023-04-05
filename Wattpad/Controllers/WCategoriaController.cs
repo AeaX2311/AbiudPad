@@ -11,7 +11,9 @@ namespace Wattpad.Controllers {
             _context = context;
         }
 
-        // GET: api/WCategoria
+        /// <summary>
+        /// Obtener todas las categorias -> api/WCategoria/GetAll
+        /// </summary>
         [HttpGet]
         [Route("GetAll")]
         public IActionResult Get() {
