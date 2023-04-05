@@ -10,9 +10,9 @@ public partial class WattpadContext : DbContext {
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         => optionsBuilder.UseSqlServer(configuration.GetSection("ConnectionStrings")["DBconnection"]);
 
-    public virtual DbSet<WCategoria> WCategorias { get; set; }
-    public virtual DbSet<WLibro> WLibros { get; set; }
-    public virtual DbSet<WUsuario> WUsuarios { get; set; }
+    public virtual DbSet<WCategoria> WCategorias { get; set; } = null!;
+    public virtual DbSet<WLibro> WLibros { get; set; } = null!;
+    public virtual DbSet<WUsuario> WUsuarios { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) {
         modelBuilder.Entity<WCategoria>(entity => {

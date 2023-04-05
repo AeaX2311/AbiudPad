@@ -57,7 +57,7 @@ namespace Wattpad.Controllers {
         [HttpGet]
         [Route("GetById")]
         [Authorize]
-        public WLibro GetById([FromQuery(Name = "idLibro")] int idLibro) {
+        public WLibro? GetById([FromQuery(Name = "idLibro")] int idLibro) {
             var libro = _context.WLibros
                 .Where(l => l.IdLibro == idLibro)
                 .Select(l => new WLibro() {
