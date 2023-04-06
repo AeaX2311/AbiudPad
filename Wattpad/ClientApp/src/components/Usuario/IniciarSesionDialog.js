@@ -27,7 +27,7 @@ function IniciarSesionDialog() {
   };
 
   //Usuario
-  const { usuarioAutentificado, generarTokenInicioSesion } = useContext(WUsuarioContext);
+  const { iniciarSesion } = useContext(WUsuarioContext);
   const [usuario, setUsuario] = useState(modeloLoginUsuario);
   const handleChangeUser = (e) => {
     setUsuario({
@@ -37,7 +37,7 @@ function IniciarSesionDialog() {
   };
 
   const handleSubmitForm = async (e) => {
-    await generarTokenInicioSesion(usuario);
+    await iniciarSesion(usuario);
     window.location.href = '/';
   };
 

@@ -13,20 +13,19 @@ import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
 import MenuItem from "@mui/material/MenuItem";
 import { Link as LinkR } from "react-router-dom";
-import Link from "@mui/material/Link";
-import CrearUsuarioDialog from "../Usuario/CrearDialogo";
-import IniciarSesionDialog from "../Usuario/IniciarSesionDialog";
-import { WCategoriaContext } from "../../context/WCategoriaContext";
+import CrearUsuarioDialog from "../../Usuario/CrearDialogo";
+import IniciarSesionDialog from "../../Usuario/IniciarSesionDialog";
+import { WCategoriaContext } from "../../../context/WCategoriaContext";
+import CerrarSesionBoton from "../../Usuario/CerrarSesionBoton";
 
 const pages = ["Leer", "Comunidad"]; //TODO: Borrar,. esto es para el "responsive" pero no se usara
 const settings = [
-  "Mi perfil",
-  "Mensajes",
-  "Notificaciones",
-  "Libreria",
-  "Ayuda",
-  "Configuraciones",
-  "Cerrar sesion",
+  ["Mi perfil", "/Perfil"],
+  ["Mensajes", "/Mensajes"],
+  ["Notificaciones", "/Notificaciones"],
+  ["Libreria", "/Libreria"],
+  ["Ayuda", "/Ayuda"],
+  ["Configuraciones", "/Configuraciones"]
 ];
 
 function WEncabezadoNavbar() {
@@ -203,12 +202,16 @@ function WEncabezadoNavbar() {
               }}
             >
               {settings.map((setting) => (
-                <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                  <LinkR to="/Perfil">
-                    <Typography textAlign="center">{setting}</Typography>
+                <MenuItem key={setting[0]} onClick={handleCloseUserMenu}>
+                  <LinkR to={setting[1]}>
+                    <Typography textAlign="center">{setting[0]}</Typography>
                   </LinkR>
                 </MenuItem>
               ))}
+
+              <MenuItem onClick={handleCloseUserMenu}>
+                <CerrarSesionBoton/>
+              </MenuItem>
             </Menu>
           </div>
         </Toolbar>

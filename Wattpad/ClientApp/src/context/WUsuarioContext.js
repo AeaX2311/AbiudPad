@@ -22,55 +22,79 @@ export function WUsuarioContextProvider(props) {
 
   //Cada vez que el usuario inicie o cierre sesion, se actualiza el estado de autenticacion
   useEffect(() => {
-    console.log("useEffect");
-    getUser();
-  }, isAuthenticated);
+    try {
+      getUserLogueado();
+    } catch (error) {
+      console.log("Usuario no autentificado, se usara usuario temporal");
+    }
+  }, [isAuthenticated]);
 
-  async function generarTokenInicioSesion(usuario) {
-    const response = await fetch("api/WUsuario/Login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(usuario),
-    });
-
-    if (response.ok) {
-      console.log("its ok");
-      const data = await response.json();
-      const tokenn = data.token;
-      // setToken(tokenn);
-      localStorage.setItem("accessToken", tokenn);
-
-      setIsAuthenticated(true);
-      //Setear usuario autentificado
-      // await getUser(tokenn);
-    } else {
-      setIsAuthenticated(false);
+  /**
+   * Inicia sesion en la aplicacion
+   * @param {WLoginUsuario} usuario 
+   */
+  async function iniciarSesion(usuario) {
+    try {
+      const response = await fetch("api/WUsuario/Login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(usuario),
+      });
+  
+      if (response.ok) {
+        const data = await response.json();
+        const tokenn = data.token;
+        localStorage.setItem("accessToken", tokenn);
+  
+        setIsAuthenticated(true);
+      } else {
+        setIsAuthenticated(false);
+      }
+    } catch (error) {
+      console.log("Usuario no autenticado, se usara usuario temporal");
     }
   }
 
-  async function getUser() {
-    var token = localStorage.getItem("accessToken");
-    console.log("getUser: " + token);
-    const response = await fetch("api/WUsuario/GetUsuarioLogeado", {
-      method: "GET",
-      headers: {
-        Authorization: "Bearer " + token,
-      },
-    });
-
-    const data = await response.json();
-    console.log(data);
-    setUsuarioAutentificado(data);
-    console.log("ya le setee data");
-
-    // .then((response) => response.json())
-    // .then((user) => {
-    //   setUsuarioAutentificado(user);
-    // });
+  /**
+   * Cierra sesion en la aplicacion
+   */
+  async function cerrarSesion() {
+    try {
+      localStorage.removeItem("accessToken");
+      setIsAuthenticated(false);      
+    } catch (error) {
+      console.log("Se cerro sesion");
+    }
   }
 
+  /**
+   * Obtiene un usuario en base a un token de autenticacion
+   */
+  async function getUserLogueado() {
+    if(localStorage.getItem("accessToken") == null) return;
+
+    try {
+      var token = localStorage.getItem("accessToken");
+      const response = await fetch("api/WUsuario/GetUsuarioLogeado", {
+        method: "GET",
+        headers: {
+          Authorization: "Bearer " + token,
+        },
+      });
+  
+      const data = await response.json();
+      setUsuarioAutentificado(data);
+    } catch (error) {
+      console.log("Usuario no autentificado, se usara usuario temporal");
+    }
+  }
+
+  /**
+   * Crea un nuevo usuario
+   * @param {WUsuario} usuario 
+   */
   function addUsuario(usuario) {
     fetch("api/WUsuario/", {
       method: "POST",
@@ -85,6 +109,10 @@ export function WUsuarioContextProvider(props) {
       });
   }
 
+  /**
+   * Actualiza un usuario
+   * @param {WUsuario} usuario 
+   */
   function updateUsuario(usuario) {
     fetch("api/WUsuario/" + usuario.id, {
       method: "PUT",
@@ -99,6 +127,10 @@ export function WUsuarioContextProvider(props) {
       });
   }
 
+  /**
+   * Elimina un usuario
+   * @param {Int16Array} id 
+   */
   function deleteUsuario(id) {
     fetch("api/WUsuario/" + id, {
       method: "DELETE",
@@ -112,13 +144,12 @@ export function WUsuarioContextProvider(props) {
   return (
     <WUsuarioContext.Provider
       value={{
-        // usuarios,
-        // iniciarSesion,
         usuarioAutentificado,
         addUsuario,
         updateUsuario,
         deleteUsuario,
-        generarTokenInicioSesion,
+        iniciarSesion,
+        cerrarSesion
       }}
     >
       {props.children}
