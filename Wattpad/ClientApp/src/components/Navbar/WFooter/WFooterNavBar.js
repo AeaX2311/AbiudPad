@@ -1,8 +1,8 @@
-﻿import Link from '@mui/material/Link';
+﻿import "../NavBar.css"
+
+import Link from '@mui/material/Link';
 import Container from '@mui/material/Container';
 import AppBar from '@mui/material/AppBar';
-
-import './NavBar.css'
 
 function WFooterNavBar() {
     const fakeLinks1 = [

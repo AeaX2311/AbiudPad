@@ -1,0 +1,68 @@
+import { useState } from "react";
+import { IconButton } from "@mui/material";
+import { Link as LinkR } from "react-router-dom";
+import Avatar from "@mui/material/Avatar";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import Typography from "@mui/material/Typography";
+import CrearUsuarioDialog from "../../Usuario/CrearDialogo";
+import IniciarSesionDialog from "../../Usuario/IniciarSesionDialog";
+import CerrarSesionBoton from "../../Usuario/CerrarSesionBoton";
+
+const settings = [
+  ["Mi perfil", "/Perfil"],
+  ["Mensajes", "/Mensajes"],
+  ["Notificaciones", "/Notificaciones"],
+  ["Libreria", "/Libreria"],
+  ["Ayuda", "/Ayuda"],
+  ["Configuraciones", "/Configuraciones"],
+];
+
+export default function UserR() {
+  const [anchorElUser, setAnchorElUser] = useState(null);
+  const handleOpenUserMenu = (event) => {
+    setAnchorElUser(event.currentTarget);
+  };
+  const handleCloseUserMenu = () => {
+    setAnchorElUser(null);
+  };
+
+  return (
+    <div className="divBotones">
+      <CrearUsuarioDialog />
+      <IniciarSesionDialog />
+
+      <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+        <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
+      </IconButton>
+      <Menu
+        id="menu-appbar"
+        sx={{ mt: "45px" }}
+        anchorEl={anchorElUser}
+        keepMounted
+        open={Boolean(anchorElUser)}
+        onClose={handleCloseUserMenu}
+        anchorOrigin={{
+          vertical: "top",
+          horizontal: "right",
+        }}
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "right",
+        }}
+      >
+        {settings.map((setting) => (
+          <MenuItem key={setting[0]} onClick={handleCloseUserMenu}>
+            <LinkR to={setting[1]}>
+              <Typography textAlign="center">{setting[0]}</Typography>
+            </LinkR>
+          </MenuItem>
+        ))}
+
+        <MenuItem onClick={handleCloseUserMenu}>
+          <CerrarSesionBoton />
+        </MenuItem>
+      </Menu>
+    </div>
+  );
+}
