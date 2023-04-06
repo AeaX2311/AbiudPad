@@ -7,6 +7,7 @@ export function WUsuarioContextProvider(props) {
   const [usuarios, setUsuarios] = useState([]); //Lista de usuarios, CRUD
   const [usuarioAutentificado, setUsuarioAutentificado] = useState([]); //Datos del usuario autentificado
   const [isAuthenticated, setIsAuthenticated] = useState(false); //Usuario autentificado
+  const [userRole, setUserRole] = useState("T"); //Rol del usuario autentificado: T = Temporal, A = Autor, L = Lector
 
   //TODO: ELIMINAR ESTO?????????????????????
   //Cuando inicies, carga los usuarios
@@ -31,7 +32,7 @@ export function WUsuarioContextProvider(props) {
 
   /**
    * Inicia sesion en la aplicacion
-   * @param {WLoginUsuario} usuario 
+   * @param {WLoginUsuario} usuario
    */
   async function iniciarSesion(usuario) {
     try {
@@ -42,18 +43,19 @@ export function WUsuarioContextProvider(props) {
         },
         body: JSON.stringify(usuario),
       });
-  
+
       if (response.ok) {
         const data = await response.json();
         const tokenn = data.token;
         localStorage.setItem("accessToken", tokenn);
-  
+
         setIsAuthenticated(true);
       } else {
         setIsAuthenticated(false);
       }
     } catch (error) {
-      console.log("Usuario no autenticado, se usara usuario temporal");
+      //TODO mostrar mensaje de error
+      console.log("Usuario no reconocido, se usara usuario temporal");
     }
   }
 
@@ -63,7 +65,8 @@ export function WUsuarioContextProvider(props) {
   async function cerrarSesion() {
     try {
       localStorage.removeItem("accessToken");
-      setIsAuthenticated(false);      
+      setIsAuthenticated(false);
+      setUserRole("T");
     } catch (error) {
       console.log("Se cerro sesion");
     }
@@ -73,7 +76,7 @@ export function WUsuarioContextProvider(props) {
    * Obtiene un usuario en base a un token de autenticacion
    */
   async function getUserLogueado() {
-    if(localStorage.getItem("accessToken") == null) return;
+    if (localStorage.getItem("accessToken") == null || isAuthenticated) return;
 
     try {
       var token = localStorage.getItem("accessToken");
@@ -83,17 +86,20 @@ export function WUsuarioContextProvider(props) {
           Authorization: "Bearer " + token,
         },
       });
-  
+
       const data = await response.json();
       setUsuarioAutentificado(data);
+      setIsAuthenticated(true);      
+      setUserRole(usuarioAutentificado.tipoUsuario);
     } catch (error) {
-      console.log("Usuario no autentificado, se usara usuario temporal");
+      setIsAuthenticated(false);
+      setUserRole("T");
     }
   }
 
   /**
    * Crea un nuevo usuario
-   * @param {WUsuario} usuario 
+   * @param {WUsuario} usuario
    */
   function addUsuario(usuario) {
     fetch("api/WUsuario/", {
@@ -111,7 +117,7 @@ export function WUsuarioContextProvider(props) {
 
   /**
    * Actualiza un usuario
-   * @param {WUsuario} usuario 
+   * @param {WUsuario} usuario
    */
   function updateUsuario(usuario) {
     fetch("api/WUsuario/" + usuario.id, {
@@ -129,7 +135,7 @@ export function WUsuarioContextProvider(props) {
 
   /**
    * Elimina un usuario
-   * @param {Int16Array} id 
+   * @param {Int16Array} id
    */
   function deleteUsuario(id) {
     fetch("api/WUsuario/" + id, {
@@ -144,12 +150,13 @@ export function WUsuarioContextProvider(props) {
   return (
     <WUsuarioContext.Provider
       value={{
+        isAuthenticated,
         usuarioAutentificado,
         addUsuario,
         updateUsuario,
         deleteUsuario,
         iniciarSesion,
-        cerrarSesion
+        cerrarSesion,
       }}
     >
       {props.children}

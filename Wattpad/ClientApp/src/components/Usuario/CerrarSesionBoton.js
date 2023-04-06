@@ -8,7 +8,7 @@ export default function CerrarSesionBoton() {
 
   const cerrarSesionActual = async () => {
     await cerrarSesion();
-    window.location.href = '/';
+    window.location.href = "/";
   };
 
   return (

@@ -6,7 +6,7 @@ import { WUsuarioContextProvider } from "./context/WUsuarioContext";
 import { WCategoriaContextProvider } from "./context/WCategoriaContext";
 import React from "react";
 import Container from "@mui/material/Container";
-import AppRoutes from "./Routes";
+import AppRoutes from "./components/Routes/Routes";
 import WEncabezadoNavbar from "./components/Navbar/WEncabezado/WEncabezadoNavbar";
 import WFooterNavBar from "./components/Navbar/WFooter/WFooterNavBar";
 

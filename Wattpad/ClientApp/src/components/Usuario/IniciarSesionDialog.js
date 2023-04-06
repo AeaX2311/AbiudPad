@@ -16,7 +16,9 @@ const modeloLoginUsuario = {
   contrasenia: "",
 };
 
-function IniciarSesionDialog() {
+export default function IniciarSesionDialog() {
+  const { isAuthenticated } = useContext(WUsuarioContext);
+
   //Dialogo
   const [open, setOpen] = useState(false);
   const handleClickOpen = () => {
@@ -38,12 +40,15 @@ function IniciarSesionDialog() {
 
   const handleSubmitForm = async (e) => {
     await iniciarSesion(usuario);
-    window.location.href = '/';
+    window.location.href = "/";
   };
 
   return (
     <div>
-      <Button onClick={handleClickOpen}>Iniciar sesión</Button>
+      {!isAuthenticated && (
+        <Button onClick={handleClickOpen}>Iniciar sesión</Button>
+      )}
+
       <Dialog open={open} onClose={handleClose}>
         <DialogTitle className="dialogTittle">
           Iniciar sesión en Wattpad
@@ -108,5 +113,3 @@ function IniciarSesionDialog() {
     </div>
   );
 }
-
-export default IniciarSesionDialog;

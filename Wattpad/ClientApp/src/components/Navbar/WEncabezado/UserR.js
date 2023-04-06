@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { IconButton } from "@mui/material";
 import { Link as LinkR } from "react-router-dom";
+import { WUsuarioContext } from "../../../context/WUsuarioContext";
 import Avatar from "@mui/material/Avatar";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
@@ -19,6 +20,8 @@ const settings = [
 ];
 
 export default function UserR() {
+  const { isAuthenticated } = useContext(WUsuarioContext);
+
   const [anchorElUser, setAnchorElUser] = useState(null);
   const handleOpenUserMenu = (event) => {
     setAnchorElUser(event.currentTarget);
@@ -30,11 +33,15 @@ export default function UserR() {
   return (
     <div className="divBotones">
       <CrearUsuarioDialog />
+
       <IniciarSesionDialog />
 
-      <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-        <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
-      </IconButton>
+      {isAuthenticated && (
+        <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+          <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
+        </IconButton>
+      )}
+
       <Menu
         id="menu-appbar"
         sx={{ mt: "45px" }}
