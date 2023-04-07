@@ -41,7 +41,12 @@ namespace Wattpad.Controllers
         public IActionResult Post([FromBody] WUsuario usuario)
         {
             if (usuario == null)
-                return BadRequest(new { mensaje = "Usuario no puede ser nulo." });
+                return BadRequest(new { message = "Usuario no puede ser nulo." });
+            
+            //Verificar que no haya un usuario duplicado
+            if (_context.WUsuarios.SingleOrDefault(u => u.CorreoElectronico == usuario.CorreoElectronico) != null)
+                return StatusCode(StatusCodes.Status409Conflict, new { message = "Ya existe un usuario con ese correo electronico." });
+
             _context.WUsuarios.Add(usuario);
             _context.SaveChanges();
             return StatusCode(StatusCodes.Status201Created, usuario);

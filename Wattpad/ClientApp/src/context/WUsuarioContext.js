@@ -52,10 +52,10 @@ export function WUsuarioContextProvider(props) {
         setIsAuthenticated(true);
       } else {
         setIsAuthenticated(false);
+        throw new Error("Lo sentimos, no podemos encontrar una cuenta para el usuario: " + usuario.correoElectronico + ".");
       }
     } catch (error) {
-      //TODO mostrar mensaje de error
-      console.log("Usuario no reconocido, se usara usuario temporal");
+      throw new Error("Lo sentimos, no podemos encontrar una cuenta para el usuario: " + usuario.correoElectronico + ".");
     }
   }
 
@@ -101,18 +101,26 @@ export function WUsuarioContextProvider(props) {
    * Crea un nuevo usuario
    * @param {WUsuario} usuario
    */
-  function addUsuario(usuario) {
-    fetch("api/WUsuario/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-      },
-      body: JSON.stringify(usuario),
-    })
-      .then((response) => response.json())
-      .then((data) => {
+  async function addUsuario(usuario) {
+    try {
+      const response = await fetch("api/WUsuario/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+        },
+        body: JSON.stringify(usuario),
+      })
+
+      if (response.ok) {
+        const data = await response.json();
         setUsuarios([...usuarios, data]);
-      });
+      } else {
+        const error = await response.json();
+        throw new Error(error.message);
+      }
+    } catch(error) {
+      throw new Error(error.message);
+    }
   }
 
   /**

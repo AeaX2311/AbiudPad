@@ -1,4 +1,5 @@
-﻿import { useState, useContext, useEffect } from "react";
+﻿import "./Usuario.css";
+import { useState, useContext, useEffect } from "react";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Dialog from "@mui/material/Dialog";
@@ -18,7 +19,7 @@ import Typography from "@mui/material/Typography";
 import Checkbox from "@mui/material/Checkbox";
 import { dias, meses, anios } from "./FechasData";
 import { WUsuarioContext } from "../../context/WUsuarioContext";
-import "./Usuario.css";
+import Alert from "../Alertas/Alert";
 
 const modeloUsuario = {
   idUsuario: null,
@@ -29,7 +30,8 @@ const modeloUsuario = {
   anioNacimiento: "",
   contrasenia: "",
   contraseniaConfirm: "",
-  fechaNacimiento: "",
+  fechaNacimiento: null,
+  tipoUsuario: "",
 };
 
 const MenuProps = {
@@ -41,7 +43,8 @@ const MenuProps = {
 };
 
 export default function CrearUsuarioDialog() {
-  const { isAuthenticated } = useContext(WUsuarioContext);
+  const { isAuthenticated, iniciarSesion } = useContext(WUsuarioContext);
+  const [error, setError] = useState(null);
 
   //Dialogo
   const [open, setOpen] = useState(false);
@@ -56,6 +59,14 @@ export default function CrearUsuarioDialog() {
   const { addUsuario } = useContext(WUsuarioContext);
   const [usuario, setUsuario] = useState(modeloUsuario);
 
+  //Checkbox
+  const [terminosCondiciones, setTerminosCondiciones] = useState(false);
+
+  const handleChange = (event) => {
+    setTerminosCondiciones(event.target.checked);
+  };
+
+
   useEffect(() => {
     setUsuario(modeloUsuario);
   }, [open]);
@@ -67,31 +78,46 @@ export default function CrearUsuarioDialog() {
     });
   };
 
-  const handleSubmitForm = (e) => {
+  function validarDatosUsuario() {
+    if(usuario.nombre === '')
+      throw new Error("El nombre de usuario no puede estar vacio");
+    if(usuario.correoElectronico === '')
+      throw new Error("El correo electronico no puede estar vacio");
+    if(usuario.diaNacimiento === '')
+      throw new Error("El dia de nacimiento no puede estar vacio");
+    if(usuario.mesNacimiento === '')
+      throw new Error("El mes de nacimiento no puede estar vacio");
+    if(usuario.anioNacimiento === '')
+      throw new Error("El año de nacimiento no puede estar vacio");
+    if(usuario.contrasenia === '')
+      throw new Error("La contraseña no puede estar vacia");    
+    if (!(usuario.contrasenia === usuario.contraseniaConfirm))
+      throw new Error("Las contraseñas no coinciden");
+    if(usuario.contrasenia.length < 6)
+      throw new Error("La contraseña debe tener al menos 6 caracteres");
+    if(!terminosCondiciones)
+      throw new Error("Debes aceptar los terminos y condiciones");      
+  }
+
+  const handleSubmitForm = async (e) => {
     e.preventDefault();
 
-    if (!usuario.contrasenia === usuario.contraseniaConfirm) {
-      return;
-    }
-
     try {
+      validarDatosUsuario();
+
       usuario.fechaNacimiento = new Date(
         usuario.anioNacimiento,
         usuario.mesNacimiento,
         usuario.diaNacimiento
       );
 
-      //TODO
-      //Validar que no exista un usuario con el mismo nombre o mismo correo
-
-      addUsuario(usuario);
-    } catch {
-      console.log("No se pudo agregar el usuario.");
+      await addUsuario(usuario);
+      handleClose();
+      await iniciarSesion(usuario);
+      window.location.href = "/";
+    } catch (error) {
+      setError(error.message);
     }
-
-    handleClose();
-
-    //Navegar a la pagina de inicio
   };
   //todo
   //- Mover tres seleccionables a otro componente
@@ -121,8 +147,7 @@ export default function CrearUsuarioDialog() {
           </div>
           <TextField
             name="nombre"
-            type="text"
-            helperText="No puede estar vacio."
+            type="text"            
             fullWidth
             value={usuario.nombre}
             onChange={(e) => handleChangeUser(e)}
@@ -132,8 +157,7 @@ export default function CrearUsuarioDialog() {
           <h3 className="h3Form">Correo electronico</h3>
           <TextField
             name="correoElectronico"
-            type="email"
-            helperText="El correo no es valido."
+            type="email"            
             fullWidth
             value={usuario.correoElectronico}
             onChange={(e) => handleChangeUser(e)}
@@ -143,8 +167,7 @@ export default function CrearUsuarioDialog() {
           <h3 className="h3Form">Contraseña</h3>
           <TextField
             name="contrasenia"
-            type="password"
-            helperText="Debe tener minimo ocho caracateres."
+            type="password"            
             fullWidth
             value={usuario.contrasenia}
             onChange={(e) => handleChangeUser(e)}
@@ -154,8 +177,7 @@ export default function CrearUsuarioDialog() {
           <h3 className="h3Form">Confirmar contraseña</h3>
           <TextField
             name="contraseniaConfirm"
-            type="password"
-            helperText="Debe tener minimo ocho caracateres."
+            type="password"            
             fullWidth
             value={usuario.contraseniaConfirm}
             onChange={(e) => handleChangeUser(e)}
@@ -213,8 +235,8 @@ export default function CrearUsuarioDialog() {
                   <em>Mes</em>
                 </MenuItem>
                 {meses.map((mes) => (
-                  <MenuItem value={mes} key={mes}>
-                    {mes}
+                  <MenuItem value={mes[1]} key={mes[1]}>
+                    {mes[0]}
                   </MenuItem>
                 ))}
               </Select>
@@ -246,7 +268,9 @@ export default function CrearUsuarioDialog() {
 
           <FormGroup>
             <FormControlLabel
-              control={<Checkbox size="small" />}
+              control={
+              <Checkbox size="small" checked={terminosCondiciones}
+              onChange={handleChange} />}
               label={
                 <Typography sx={{ fontSize: 12 }} color="textSecondary">
                   He leído y acepto los terminos de servicio y politica de
@@ -261,6 +285,8 @@ export default function CrearUsuarioDialog() {
           <Button onClick={handleClose}>Cancelar</Button>
           <Button onClick={handleSubmitForm}>Unirse con nuevo correo</Button>
         </DialogActions>
+
+        <Alert message={error} severity="error"/> 
       </Dialog>
     </div>
   );

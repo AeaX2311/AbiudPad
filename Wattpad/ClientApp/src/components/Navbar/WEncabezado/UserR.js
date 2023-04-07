@@ -6,7 +6,7 @@ import Avatar from "@mui/material/Avatar";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import Typography from "@mui/material/Typography";
-import CrearUsuarioDialog from "../../Usuario/CrearDialogo";
+import CrearUsuarioDialog from "../../Usuario/CrearUsuarioDialog";
 import IniciarSesionDialog from "../../Usuario/IniciarSesionDialog";
 import CerrarSesionBoton from "../../Usuario/CerrarSesionBoton";
 
