@@ -107,10 +107,8 @@ namespace Wattpad.Controllers
         {
             var usuario = await _context.WUsuarios.SingleOrDefaultAsync(u => u.Contrasenia == loginUsuario.Contrasenia && u.CorreoElectronico == loginUsuario.CorreoElectronico);
 
-            if (usuario == null)
-            {
-                return BadRequest(new { mensaje = "Nombre de usuario o contraseña incorrectos." });
-            }
+            if (usuario == null)            
+                return BadRequest(new { mensaje = "Nombre de usuario o contraseña incorrectos." });            
 
             // Generar token de acceso
             var token = GenerarToken(usuario);

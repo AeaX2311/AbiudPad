@@ -1,5 +1,4 @@
 ﻿import { createContext, useState, useEffect } from "react";
-import api from "./WAutenticacionContext";
 
 export const WUsuarioContext = createContext();
 
@@ -160,6 +159,7 @@ export function WUsuarioContextProvider(props) {
       value={{
         isAuthenticated,
         usuarioAutentificado,
+        userRole,
         addUsuario,
         updateUsuario,
         deleteUsuario,

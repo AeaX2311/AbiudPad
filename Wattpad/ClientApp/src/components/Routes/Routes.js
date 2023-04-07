@@ -16,8 +16,7 @@ import NotFound from "../Pages/NotFound";
 
 export default function AppRoutes() {
   const { userRole, isAuthenticated } = useContext(WUsuarioContext);
-  const isAutor = userRole != null && userRole.equals("A");
-
+  const isAutor = userRole != null && userRole === "A";
   return (
     <Routes>
       <Route path="/" element={<Home />} />
