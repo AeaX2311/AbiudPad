@@ -20,7 +20,7 @@ const settings = [
 ];
 
 export default function UserR() {
-  const { isAuthenticated } = useContext(WUsuarioContext);
+  const { isAuthenticated, usuarioAutentificado } = useContext(WUsuarioContext);
 
   const [anchorElUser, setAnchorElUser] = useState(null);
   const handleOpenUserMenu = (event) => {
@@ -38,7 +38,7 @@ export default function UserR() {
 
       {isAuthenticated && (
         <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-          <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
+          <Avatar>{usuarioAutentificado.nombre[0]} </Avatar>
         </IconButton>
       )}
 

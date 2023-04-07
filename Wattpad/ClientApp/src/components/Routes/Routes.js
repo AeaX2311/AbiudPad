@@ -6,7 +6,7 @@ import Home from "../Home/Home";
 import ListadoLibros from "../Libro/ListadoLibros";
 import AgregarLibro from "../Libro/AgregarLibro";
 import Comunidad from "../Comunidad/Comunidad";
-import Perfil from "../Configuracion/Perfil";
+import Perfil from "../Usuario/Perfil"
 import Mensajes from "../Configuracion/Mensajes";
 import Notificaciones from "../Configuracion/Notificaciones";
 import Libreria from "../Configuracion/Libreria";
