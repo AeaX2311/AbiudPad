@@ -102,7 +102,9 @@ public partial class WattpadContext : DbContext {
                 .HasColumnName("nombre");
             entity.Property(e => e.TipoUsuario)
                 .HasMaxLength(1)
-                .HasColumnName("tipo_usuario");
+                .IsUnicode(false)
+                .HasColumnName("tipo_usuario")
+                .HasDefaultValue("L");
         });
 
         OnModelCreatingPartial(modelBuilder);

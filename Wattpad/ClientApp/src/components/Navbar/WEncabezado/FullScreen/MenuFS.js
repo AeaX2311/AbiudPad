@@ -24,7 +24,7 @@ export default function MenuFS() {
     <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
       {isAuthenticated && (
         <>
-          {userRole != null && userRole.equals("A") && (
+          {userRole != null && userRole === "A" && (
             <LinkR
               to="/AgregarLibro"
               underline="none"

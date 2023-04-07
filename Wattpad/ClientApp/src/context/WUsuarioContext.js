@@ -88,8 +88,8 @@ export function WUsuarioContextProvider(props) {
 
       const data = await response.json();
       setUsuarioAutentificado(data);
-      setIsAuthenticated(true);      
-      setUserRole(usuarioAutentificado.tipoUsuario);
+      setIsAuthenticated(true);        
+      setUserRole(data.tipoUsuario);    
     } catch (error) {
       setIsAuthenticated(false);
       setUserRole("T");
