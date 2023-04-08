@@ -3,21 +3,25 @@
 export const WLibroContext = createContext();
 
 export function WLibroContextProvider(props) {
-    const [libros, setLibros] = useState([]);
+  const [libros, setLibros] = useState([]);
 
-    useEffect(() => {
-        fetch("api/WLibro/GetAll")
-            .then( response => {
-                return response.json()
-            })
-            .then( responseJson => {
-                setLibros(responseJson)
-            })     
-    }, []);
+  useEffect(() => {
+    fetch("api/WLibro/GetAll")
+      .then((response) => {
+        return response.json();
+      })
+      .then((responseJson) => {
+        setLibros(responseJson);
+      });
+  }, []);
 
-    return (
-        <WLibroContext.Provider value={{ libros }}>
-            {props.children}
-        </WLibroContext.Provider>
-    );        
+  function getLibroById(idLibro) {
+    return libros.find((libro) => libro.idLibro.toString() === idLibro);
+  }
+
+  return (
+    <WLibroContext.Provider value={{ libros, getLibroById }}>
+      {props.children}
+    </WLibroContext.Provider>
+  );
 }

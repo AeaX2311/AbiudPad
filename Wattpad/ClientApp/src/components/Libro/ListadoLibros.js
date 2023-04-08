@@ -11,7 +11,7 @@ function ListadoLibros() {
         <Grid container spacing={ { xs: 1, md: 3 } } columns={ { xs: 1, sm: 1, md: 12 } } id="listadoLibros">
             { libros.map( ( libro ) => (
                 <Grid item xs={ 1 } sm={ 1 } md={ 6 } key={ libro.idLibro } sx={ { height: 250 } }>
-                    <Tarjeta libro={ libro } />
+                    <Tarjeta libro={ libro } multiplicador={1} />
                 </Grid>
             ) ) }
         </Grid>

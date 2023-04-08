@@ -13,6 +13,7 @@ import Libreria from "../Configuracion/Libreria";
 import Ayuda from "../Configuracion/Ayuda";
 import Configuraciones from "../Configuracion/Configuraciones";
 import NotFound from "../Pages/NotFound";
+import DetalleLibro from "../Libro/DetalleLibro";
 
 export default function AppRoutes() {
   const { userRole, isAuthenticated } = useContext(WUsuarioContext);
@@ -93,6 +94,16 @@ export default function AppRoutes() {
           </ProtectedRoute>
         }
       ></Route>    
+      <Route
+        path="/DetalleLibro/:idLibro"
+        element={
+          <ProtectedRoute rendered={isAuthenticated}>
+            <DetalleLibro />
+          </ProtectedRoute>
+        }
+      ></Route>    
+
+
     </Routes>
   );
 }
