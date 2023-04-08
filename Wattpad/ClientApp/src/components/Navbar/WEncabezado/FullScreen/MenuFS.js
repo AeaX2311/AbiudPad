@@ -10,7 +10,7 @@ import Typography from "@mui/material/Typography";
 
 export default function MenuFS() {
   const { categorias } = useContext(WCategoriaContext);
-  const { isAuthenticated, userRole } = useContext(WUsuarioContext);
+  const { isAuthenticated} = useContext(WUsuarioContext);
 
   const [anchoCategorias, setAnchoCategorias] = useState(null);
   const handleOpenCategoriasMenu = (event) => {
@@ -24,15 +24,7 @@ export default function MenuFS() {
     <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
       {isAuthenticated && (
         <>
-          {userRole != null && userRole === "A" && (
-            <LinkR
-              to="/AgregarLibro"
-              underline="none"
-              className="btnLinkEncabezado"
-            >
-              Crear libro
-            </LinkR>
-          )}
+          
 
           <LinkR
             to="#"

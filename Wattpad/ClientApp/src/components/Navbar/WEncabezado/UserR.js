@@ -9,6 +9,7 @@ import Typography from "@mui/material/Typography";
 import CrearUsuarioDialog from "../../Usuario/CrearUsuarioDialog";
 import IniciarSesionDialog from "../../Usuario/IniciarSesionDialog";
 import CerrarSesionBoton from "../../Usuario/CerrarSesionBoton";
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 
 const settings = [
   ["Mi perfil", "/Perfil"],
@@ -20,7 +21,7 @@ const settings = [
 ];
 
 export default function UserR() {
-  const { isAuthenticated, usuarioAutentificado } = useContext(WUsuarioContext);
+  const { isAuthenticated, usuarioAutentificado, userRole } = useContext(WUsuarioContext);
 
   const [anchorElUser, setAnchorElUser] = useState(null);
   const handleOpenUserMenu = (event) => {
@@ -36,10 +37,25 @@ export default function UserR() {
 
       <IniciarSesionDialog />
 
+      {userRole != null && userRole === "A" && (
+            <LinkR
+              to="/AgregarLibro"
+              underline="none"
+              className="btnLinkEncabezado"
+            >
+              Escribir
+            </LinkR>
+          )}
+
       {isAuthenticated && (
-        <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-          <Avatar>{usuarioAutentificado.nombre[0]} </Avatar>
-        </IconButton>
+        <>
+          <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+            <Avatar>{usuarioAutentificado.nombre[0]}</Avatar>
+            <Typography variant="subtitle1" sx={{color:'black', paddingLeft: '7px', fontWeight: 'bold'}}>{usuarioAutentificado.nombre}</Typography>
+            <ArrowDropDownIcon/>
+
+          </IconButton>        
+        </>
       )}
 
       <Menu
