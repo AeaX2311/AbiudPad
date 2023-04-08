@@ -1,0 +1,37 @@
+import { useState } from "react";
+import Dialog from "@mui/material/Dialog";
+import Link from "@mui/material/Link";
+import Box from "@mui/material/Box";
+import Tarjeta from "./Tarjeta";
+
+export default function DetalleLibroDialog({ libro }) {
+  //Dialogo
+  const [open, setOpen] = useState(false);
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  return (
+    <>
+      <Box>
+        <Link
+          noWrap
+          variant="subtitle1"
+          sx={{ fontWeight: "600", overflow: "hidden", maxHeight: 20 }}
+          underline="hover"
+          color="#222"
+          onClick={handleClickOpen}
+        >
+          {libro.nombre}
+        </Link>
+      </Box>
+
+      <Dialog open={open} onClose={handleClose} sx={{width: '700px !important', marginLeft: 'calc((100% - 700px) / 2) !important'}}>
+        <Tarjeta libro={libro} multiplicador={2}/>
+      </Dialog>
+    </>
+  );
+}

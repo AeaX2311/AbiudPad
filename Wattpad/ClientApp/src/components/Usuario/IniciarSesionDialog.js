@@ -7,8 +7,10 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import Typography from "@mui/material/Typography";
+import CrearUsuarioDialog from "./CrearUsuarioDialog";
 import Link from "@mui/material/Link";
 import Grid from "@mui/material/Grid";
+import Alert from "../Alertas/Alert";
 import "./Usuario.css";
 
 const modeloLoginUsuario = {
@@ -16,7 +18,10 @@ const modeloLoginUsuario = {
   contrasenia: "",
 };
 
-function IniciarSesionDialog() {
+export default function IniciarSesionDialog() {
+  const { isAuthenticated } = useContext(WUsuarioContext);
+  const [error, setError] = useState(null);
+
   //Dialogo
   const [open, setOpen] = useState(false);
   const handleClickOpen = () => {
@@ -24,6 +29,7 @@ function IniciarSesionDialog() {
   };
   const handleClose = () => {
     setOpen(false);
+    setError(null);
   };
 
   //Usuario
@@ -37,13 +43,20 @@ function IniciarSesionDialog() {
   };
 
   const handleSubmitForm = async (e) => {
-    await iniciarSesion(usuario);
-    window.location.href = '/';
+    try {
+      await iniciarSesion(usuario);
+      window.location.href = "/";
+    } catch (error) {
+      setError(error.message);
+    }
   };
 
   return (
     <div>
-      <Button onClick={handleClickOpen}>Iniciar sesión</Button>
+      {!isAuthenticated && (
+        <Button onClick={handleClickOpen}>Iniciar sesión</Button>
+      )}
+
       <Dialog open={open} onClose={handleClose}>
         <DialogTitle className="dialogTittle">
           Iniciar sesión en Wattpad
@@ -98,15 +111,13 @@ function IniciarSesionDialog() {
               </Typography>
             </Grid>
             <Grid item xs={1}>
-              <Link to="/crear-cuenta" className="link">
-                Crear cuenta
-              </Link>
+              <CrearUsuarioDialog/>
             </Grid>
           </Grid>
-        </DialogActions>
+        </DialogActions>       
+
+        <Alert message={error} severity="error"/> 
       </Dialog>
     </div>
   );
 }
-
-export default IniciarSesionDialog;
