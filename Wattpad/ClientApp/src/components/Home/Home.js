@@ -1,8 +1,10 @@
+import Carrusel from './Carrusel';
 import './Home.css';
 
 function Home() {
     return <div id="app">
-        <h1>Inicio</h1>
+        <Carrusel/>
+        <h2>Bienvenido </h2>
     </div>
 }
 
