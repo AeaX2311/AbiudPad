@@ -2,12 +2,12 @@
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
-import CategoriaVisor from "../Categoria/CategoriaVisor";
 import { Link as LinkR } from "react-router-dom";
 import PropiedadesLibroStack from "./PropiedadesLibroStack";
 import DescripcionLibro from "./DescripcionLibro";
 import LinkAutor from "../Autor/LinkAutor";
 import DetalleLibroDialog from "./DetalleLibroDialog";
+import CategoriaVisorReducido from "../Categoria/CategoriaVisorReducido";
 
 export default function Tarjeta({ libro, multiplicador }) {
   return (
@@ -48,7 +48,7 @@ export default function Tarjeta({ libro, multiplicador }) {
             libro={libro}
           />
 
-          <CategoriaVisor key={libro.idLibro} categorias={libro.categorias} />
+          <CategoriaVisorReducido categorias={libro.categorias} />
         </CardContent>
       </Box>
     </Card>
