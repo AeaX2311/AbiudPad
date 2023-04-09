@@ -1,0 +1,8 @@
+.containerBanner {
+    background-color: #fff;
+    background-image: url(../../../../public/resources/topRightPortal.svg);
+    background-position: right top;
+    background-repeat: no-repeat;
+    background-size: auto 100%;
+    padding: 100px 0 40px;
+}
