@@ -53,3 +53,9 @@
     box-sizing: border-box !important;
     text-align: center !important;
 }
+
+.listaLectura {
+    display: flex;
+    justify-content: space-between;
+    max-width: 325px;
+}
