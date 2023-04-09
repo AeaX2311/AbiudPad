@@ -7,8 +7,8 @@ export default function Banner() {
     <div className="containerBanner">
       <Container maxWidth="lg">
         <Grid container spacing={2}>
-            <LeftContent />
-            <RightContent />
+          <LeftContent />
+          <RightContent />
         </Grid>
       </Container>
     </div>
@@ -26,14 +26,7 @@ function LeftContent() {
         Wattpad conecta a una comunidad global de 90 millones de lectores y
         escritores a través del poder de la historia.
       </h4>
-      <div>
-        <Button variant="contained" className="btnBanner">
-          Empezar a leer
-        </Button>
-        <Button variant="contained" className="btnBanner">
-          Empezar a escribir
-        </Button>
-      </div>
+      <BotonesLeerEscribir />
     </Grid>
   );
 }
@@ -49,5 +42,18 @@ function RightContent() {
         />
       </div>
     </Grid>
+  );
+}
+
+export function BotonesLeerEscribir() {
+  return (
+    <div style={{ marginBottom: "50px" }}>
+      <Button variant="contained" className="btnBanner">
+        Empezar a leer
+      </Button>
+      <Button variant="contained" className="btnBanner">
+        Empezar a escribir
+      </Button>
+    </div>
   );
 }
