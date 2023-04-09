@@ -1,5 +1,5 @@
+import '../Home.css';
 import Carrusel from './Carrusel';
-import './Home.css';
 
 function Home() {
     return <div id="app">

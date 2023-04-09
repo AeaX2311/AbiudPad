@@ -1,5 +1,6 @@
+import '../Home.css'
 import Banner from "./Banner";
-import Carrusel from "../Carrusel";
+import Carrusel from "../ConAuth/Carrusel";
 
 export default function HomeSinAuth() {
     return(
