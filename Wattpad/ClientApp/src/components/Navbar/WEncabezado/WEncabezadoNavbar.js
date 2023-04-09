@@ -15,7 +15,7 @@ export default function WEncabezadoNavbar() {
 
   return (
     <AppBar position="sticky">
-      <Container maxWidth="false">
+      <Container maxWidth="false" className="myNavbar">
         <Toolbar disableGutters>
           {/*Logo en pantalla grande*/}
           <LogoFS />

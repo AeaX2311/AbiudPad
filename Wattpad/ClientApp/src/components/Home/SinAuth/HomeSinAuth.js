@@ -1,14 +1,13 @@
-import '../Home.css'
+import "../Home.css";
+import "./SinAuth.css";
 import Banner from "./Banner";
-import Carrusel from "../ConAuth/Carrusel";
+import ContenidoCentral from "./ContenidoCentral";
 
 export default function HomeSinAuth() {
-    return(
-
-        <div>
-            <Banner/>
-                    <Carrusel/>
-
-        </div>
-    );
+  return (
+    <div>
+      <Banner />
+      <ContenidoCentral />
+    </div>
+  );
 }
