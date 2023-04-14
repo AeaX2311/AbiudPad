@@ -5,32 +5,21 @@ import Typography from "@mui/material/Typography";
 import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
 import { Button } from "@mui/material";
 
-const fileModel = {
-  title: "",//creo que estye badshfgsjkdlfh
-  url: null,
-  image: null,// CREO QUE ESTE SE BVA AQUYITAR
-};
-
-export default function ImageUpload({ refImagenPortada }) {
-  const [file, setFile] = useState(fileModel);
+export default function ImageUpload({ onChangeFile }) {
+  const [url, setUrl] = useState(null);
 
   const handleFileChange = (event) => {
-    setFile({
-      title: event.target.files[0].name,
-      url: URL.createObjectURL(event.target.files[0]),
-      image: event.target.files[0],
-    });
+    setUrl(URL.createObjectURL(event.target.files[0]));
+    onChangeFile(event.target.files[0]);
   };
 
   return (
     <Box sx={{ display: "flex", flexWrap: "wrap", width: 244, height: 400 }}>
-      <Button key={file.title} style={{ width: "100%" }} component="label">
-        <UploadedBackgroundImage
-          style={{ backgroundImage: `url(${file.url})` }}
-        />
+      <Button style={{ width: "100%" }} component="label">
+        <UploadedBackgroundImage style={{ backgroundImage: `url(${url})` }} />
         <UnuploadedBackground className="MuiImageBackdrop-root" />
         <Image>
-          {file.url == null && (
+          {url == null && (
             <div style={{ textAlign: "center" }}>
               <AddPhotoAlternateIcon sx={{ color: "#6f6f6f", fontSize: 70 }} />
               <Typography variant="subtitle1" color="#6f6f6f">
@@ -45,7 +34,6 @@ export default function ImageUpload({ refImagenPortada }) {
           hidden
           id="inputPortada"
           onChange={handleFileChange}
-          ref={ refImagenPortada }
         />
       </Button>
     </Box>
