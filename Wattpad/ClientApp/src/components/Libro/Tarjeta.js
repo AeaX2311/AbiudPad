@@ -15,7 +15,7 @@ export default function Tarjeta({ libro, multiplicador }) {
       <CardMedia
         component="img"
         sx={{ width: 151 * multiplicador }}
-        image={"/resources/" + libro.portadaNombreImagen}
+        image={"/resources/portadas/" + libro.portadaNombreImagen}
         alt={libro.nombre}
       />
 

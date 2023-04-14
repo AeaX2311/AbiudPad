@@ -4,7 +4,7 @@ import { BotonesLeerEscribir } from "./Banner";
 export default function Footer() {
   return (
     <div className="footerHome">
-      <Container maxWith="lg" style={{ textAlign: "center" }}>
+      <Container maxWidth="lg" style={{ textAlign: "center" }}>
         <h3 style={{ color: "white", fontWeight: "700" }}>
           Lleva a Wattpad contigo.
         </h3>

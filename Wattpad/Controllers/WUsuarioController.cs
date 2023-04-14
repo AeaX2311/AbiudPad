@@ -74,7 +74,6 @@ namespace Wattpad.Controllers
         /// <param name="usuario">Usuario actualizado</param>
         [HttpPut]
         [Authorize]
-        // [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme))]
         public IActionResult Put([FromBody] WUsuario usuario)
         {
             _context.WUsuarios.Update(usuario);
