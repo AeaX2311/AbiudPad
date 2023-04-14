@@ -1,4 +1,4 @@
-﻿import { useState, useRef } from "react";
+﻿import { useState } from "react";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
@@ -17,11 +17,12 @@ const modeloLibro = {
   horasLecturaEstimadas: "",
   vistas: 0,
   estrellas: 0,
+  portadaNombreImagen: "",
 };
 
-function AgregarLibro() {
+export default function AgregarLibro() {
   const [libro, setLibro] = useState(modeloLibro);
-  const refImagenPortada = useRef();
+  const [file, setFile] = useState(null);
 
   function handleChangeLibro(e) {
     setLibro({
@@ -30,18 +31,20 @@ function AgregarLibro() {
     });
   }
 
+  const onChangeFile = (newFile) => {
+    setFile(newFile);
+  };
+
   async function guardarArchivo() {
     const formData = new FormData();
-    const file = refImagenPortada.current.value;
-
-    console.log(refImagenPortada)
-    console.log(refImagenPortada.current)
-    console.log(refImagenPortada.current.files[0])
-    console.log(file)
-    console.log(libro.nombre)
-
     formData.append("image", file);
     formData.append("title", libro.nombre);
+    const nombreImagen = libro.nombre + "." + file.name.split(".").pop();
+
+    setLibro({
+      ...libro,
+      portadaNombreImagen: nombreImagen,
+    });
 
     try {
       const response = await fetch("api/WLibro/SubirImagen", {
@@ -74,7 +77,7 @@ function AgregarLibro() {
       <Grid container spacing={1} columns={{ xs: 1, sm: 3, md: 3 }}>
         <Grid item xs={1} sm={1} md={1}>
           <Item>
-            <ImageUpload refImagenPortada={refImagenPortada} />
+            <ImageUpload onChangeFile={onChangeFile} />
           </Item>
         </Grid>
         <Grid item xs={1} sm={2} md={2}>
@@ -126,5 +129,3 @@ function AgregarLibro() {
     </div>
   );
 }
-
-export default AgregarLibro;
