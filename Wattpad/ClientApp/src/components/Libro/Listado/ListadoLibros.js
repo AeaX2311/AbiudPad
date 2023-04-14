@@ -1,7 +1,7 @@
-﻿import './Libro.css'
+﻿import '../Libro.css'
 import { useContext } from 'react';
 import Tarjeta from './Tarjeta';
-import { WLibroContext } from '../../context/WLibroContext';
+import { WLibroContext } from '../../../context/WLibroContext';
 import Grid from '@mui/material/Grid';
 
 function ListadoLibros() {

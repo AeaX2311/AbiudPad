@@ -2,7 +2,7 @@ import { useState } from "react";
 import Dialog from "@mui/material/Dialog";
 import Link from "@mui/material/Link";
 import Box from "@mui/material/Box";
-import Tarjeta from "./Tarjeta";
+import Tarjeta from "../Listado/Tarjeta";
 
 export default function DetalleLibroDialog({ libro }) {
   //Dialogo

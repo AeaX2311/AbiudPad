@@ -1,5 +1,6 @@
-import AgregarLibro from "../../Libro/AgregarLibro";
-import ListadoLibros from "../../Libro/ListadoLibros";
+import AgregarLibro from "../../Libro/Agregar/AgregarLibro";
+import ListadoLibros from "../../Libro/Listado/ListadoLibros";
+import DetalleLibro from "../../Libro/Detalle/DetalleLibro";
 import Comunidad from "../../Comunidad/Comunidad";
 import Perfil from "../../Usuario/Perfil";
 import Mensajes from "../../Configuracion/Mensajes";
@@ -7,7 +8,6 @@ import Notificaciones from "../../Configuracion/Notificaciones";
 import Libreria from "../../Configuracion/Libreria";
 import Ayuda from "../../Configuracion/Ayuda";
 import Configuraciones from "../../Configuracion/Configuraciones";
-import DetalleLibro from "../../Libro/DetalleLibro";
 
 export const rutasProtegidas = [
   {

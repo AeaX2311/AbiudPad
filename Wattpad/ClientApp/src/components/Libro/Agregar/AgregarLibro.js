@@ -1,14 +1,14 @@
-﻿import { useState } from "react";
+﻿import "../Libro.css";
+import "../../Usuario/Usuario.css";
+import { useState } from "react";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import TextareaAutosize from "@mui/base/TextareaAutosize";
 import Grid from "@mui/material/Grid";
 import Item from "@mui/material/Grid";
-import "./Libro.css";
-import "../Usuario/Usuario.css";
-import ImageUpload from "../Image/ImageUpload";
-import CategoriasMultipleSelect from "../Categoria/MultipleSelect";
+import ImageUpload from "../../Image/ImageUpload";
+import CategoriasMultipleSelect from "../../Categoria/MultipleSelect";
 
 const modeloLibro = {
   nombre: "",
@@ -34,6 +34,25 @@ export default function AgregarLibro() {
   const onChangeFile = (newFile) => {
     setFile(newFile);
   };
+
+  function validarDatosLibro() {
+    if(libro.nombre === "")
+        throw new Error("El nombre del libro no puede estar vacio");
+    if(libro.descripcion === "")
+        throw new Error("La descripcion del libro no puede estar vacia");
+    if(libro.contenido === "")
+        throw new Error("El contenido del libro no puede estar vacio");
+    
+  }
+
+  function setearDatosPorDefecto() {
+    setLibro({
+      ...libro,
+      horasLecturaEstimadas: 1,
+      vistas: 0,
+      estrellas: 0,
+    });
+  }
 
   async function guardarArchivo() {
     const formData = new FormData();
@@ -66,9 +85,10 @@ export default function AgregarLibro() {
     // - comprobar que el titulo no exista
     //........
 
+    //Guardar libro
+
     //Guardar imagen
     await guardarArchivo();
-    //Guardar libro
     //Redireccionar a la pagina del libro
   }
 
