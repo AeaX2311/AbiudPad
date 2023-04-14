@@ -1,9 +1,9 @@
 import { useContext } from "react";
 import { Link as LinkR } from "react-router-dom";
 import { WUsuarioContext } from "../../../context/WUsuarioContext";
-import CrearUsuarioDialog from "../../Usuario/CrearUsuarioDialog";
-import IniciarSesionDialog from "../../Usuario/IniciarSesionDialog";
-import LabelIconUsuario from "../../Usuario/LabelIconUsuario";
+import CrearUsuarioDialog from "../../Usuario/Agregar/CrearUsuarioDialog";
+import IniciarSesionDialog from "../../Usuario/Sesion/IniciarSesionDialog";
+import LabelIconUsuario from "../../Usuario/Perfil/LabelIconUsuario";
 
 export default function UserR() {
   const { isAuthenticated, usuarioAutentificado, userRole } =

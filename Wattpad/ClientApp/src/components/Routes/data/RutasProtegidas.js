@@ -2,7 +2,7 @@ import AgregarLibro from "../../Libro/Agregar/AgregarLibro";
 import ListadoLibros from "../../Libro/Listado/ListadoLibros";
 import DetalleLibro from "../../Libro/Detalle/DetalleLibro";
 import Comunidad from "../../Comunidad/Comunidad";
-import Perfil from "../../Usuario/Perfil";
+import Perfil from "../../Usuario/Perfil/Perfil";
 import Mensajes from "../../Configuracion/Mensajes";
 import Notificaciones from "../../Configuracion/Notificaciones";
 import Libreria from "../../Configuracion/Libreria";
