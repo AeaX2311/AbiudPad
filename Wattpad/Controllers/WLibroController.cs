@@ -57,13 +57,13 @@ namespace Wattpad.Controllers
         }
 
         /// <summary>
-        /// Obtener un libro por su id -> api/WLibro/GetById?idLibro=1
+        /// Obtener un libro por su id -> api/WLibro/findById?idLibro=1
         /// </summary>
         /// <param name="idLibro">Id del libro a obtener</param>
         [HttpGet]
-        [Route("GetById")]
+        [Route("findById")]
         [Authorize]
-        public WLibro? GetById([FromQuery(Name = "idLibro")] int idLibro)
+        public WLibro? FindById([FromQuery(Name = "idLibro")] int idLibro)
         {
             var libro = _context.WLibros
                 .Where(l => l.IdLibro == idLibro)
@@ -100,16 +100,43 @@ namespace Wattpad.Controllers
         /// </summary>
         /// <param name="libro">Libro a agregar</param>
         [HttpPost]
-        [Authorize(Roles = "A")]
-        public IActionResult Post([FromBody] WLibro libro)
+        // [Authorize(Roles = "A")]
+        public IActionResult Post([FromBody] WLibroForAdd libro)
         {
-            if (libro == null)
-                return BadRequest(new { mensaje = "Libro no puede ser nulo." });
+            try
+            {
+                if (libro == null || libro.Nombre == null)
+                    return BadRequest(new { mensaje = "Libro no puede ser nulo." });
 
-            _context.WLibros.Add(libro);
-            _context.SaveChanges();
+                var miLibro = new WLibro
+                {
+                    Nombre = libro.Nombre,
+                    PortadaNombreImagen = libro.PortadaNombreImagen,
+                    Descripcion = libro.Descripcion,
+                    Contenido = libro.Contenido,
+                    Vistas = libro.Vistas,
+                    Estrellas = libro.Estrellas,
+                    HorasLecturaEstimadas = libro.HorasLecturaEstimadas,
+                    IdUsuarioAutor = libro.IdUsuarioAutor,
+                };
 
-            return Ok(libro);
+                _context.WLibros.Add(miLibro);
+                _context.SaveChanges();
+
+                var categorias = _context.WCategorias
+                    .Where(c => libro.Categorias.Contains(c.Nombre))
+                    .ToList();
+
+                miLibro.Categorias = categorias;
+                _context.WLibros.Update(miLibro);
+                _context.SaveChanges();
+
+                return Ok(libro);
+            }
+            catch (Exception e)
+            {
+                return BadRequest(new { mensaje = e.Message });
+            }
         }
 
         /// <summary>
@@ -167,6 +194,20 @@ namespace Wattpad.Controllers
         }
 
         /// <summary>
+        /// Buscar un libro por su titulo -> api/WLibro/findByTitulo?titulo=El nombre del libro
+        /// </summary>
+        /// <param name="titulo">Titulo del libro a buscar</param>     
+        /// <returns>True si el libro existe, false si no existe</returns>
+        [HttpGet]
+        [Route("exists")]
+        // [Authorize]
+        public IActionResult exists([FromQuery(Name = "titulo")] string titulo)
+        {
+            var libro = _context.WLibros.FirstOrDefault(l => l.Nombre == titulo);
+            return libro == null ? NotFound() : Ok();
+        }
+
+        /// <summary>
         /// Subir una imagen -> api/WLibro/SubirImagen
         /// El usuario debe estar autentificado para poder subir imagenes, de libros o de fotos de perfil.
         /// </summary>
@@ -176,7 +217,8 @@ namespace Wattpad.Controllers
         // [Authorize]
         public async Task<IActionResult> SubirImagen([FromForm] IFormFile image, [FromForm] string title)
         {
-            if (image == null || image.Length == 0) {
+            if (image == null || image.Length == 0)
+            {
                 return BadRequest("La imagen no se subio de manera correcta.");
             }
 
@@ -185,7 +227,8 @@ namespace Wattpad.Controllers
 
             var fullPath = Path.Combine(path, fileName);
 
-            using (var stream = new FileStream(fullPath, FileMode.Create)) {
+            using (var stream = new FileStream(fullPath, FileMode.Create))
+            {
                 await image.CopyToAsync(stream);
             }
 

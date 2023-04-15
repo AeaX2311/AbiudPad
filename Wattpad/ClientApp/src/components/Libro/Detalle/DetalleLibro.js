@@ -7,12 +7,12 @@ import CuerpoDetalleLibro from "./CuerpoDetalleLibro";
 
 export default function DetalleLibro() {
   const { idLibro } = useParams();
-  const { getLibroById } = useContext(WLibroContext);
+  const { findById } = useContext(WLibroContext);
 
   const [libro, setLibro] = useState(null);
 
   useEffect(() => {
-    setLibro(getLibroById(idLibro));
+    setLibro(findById(idLibro));
   }, []);
 
   return (

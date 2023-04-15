@@ -1,6 +1,8 @@
 ﻿import "../Libro.css";
 import "../../Usuario/Usuario.css";
-import { useState } from "react";
+import { useState, useContext, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { WUsuarioContext } from "../../../context/WUsuarioContext";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
@@ -9,20 +11,29 @@ import Grid from "@mui/material/Grid";
 import Item from "@mui/material/Grid";
 import ImageUpload from "../../Image/ImageUpload";
 import CategoriasMultipleSelect from "../../Categoria/MultipleSelect";
+import Alert from "../../Alertas/Alert";
+import { WLibroContext } from "../../../context/WLibroContext";
 
 const modeloLibro = {
   nombre: "",
+  portadaNombreImagen: "",
   descripcion: "",
   contenido: "",
-  horasLecturaEstimadas: "",
   vistas: 0,
   estrellas: 0,
-  portadaNombreImagen: "",
+  horasLecturaEstimadas: 0,
+  categorias: [],
+  idUsuarioAutor: 0,
 };
 
 export default function AgregarLibro() {
+  const navigate = useNavigate();
+  const { usuarioAutentificado } = useContext(WUsuarioContext);
+  const { addLibro, addPortada, exists } = useContext(WLibroContext);
   const [libro, setLibro] = useState(modeloLibro);
+  const [libroForSave, setLibroForSave] = useState(null);
   const [file, setFile] = useState(null);
+  const [error, setError] = useState(null);
 
   function handleChangeLibro(e) {
     setLibro({
@@ -35,61 +46,85 @@ export default function AgregarLibro() {
     setFile(newFile);
   };
 
-  function validarDatosLibro() {
-    if(libro.nombre === "")
-        throw new Error("El nombre del libro no puede estar vacio");
-    if(libro.descripcion === "")
-        throw new Error("La descripcion del libro no puede estar vacia");
-    if(libro.contenido === "")
-        throw new Error("El contenido del libro no puede estar vacio");
-    
-  }
-
-  function setearDatosPorDefecto() {
+  const onChangeCategorias = (newCategorias) => {
     setLibro({
       ...libro,
-      horasLecturaEstimadas: 1,
-      vistas: 0,
-      estrellas: 0,
+      categorias: newCategorias,
     });
+  };
+
+  async function validarDatosLibro() {
+    if (libro.nombre === "")
+      throw new Error("El nombre del libro no puede estar vacio");
+    if (libro.descripcion === "")
+      throw new Error("La descripcion del libro no puede estar vacia");
+    if (libro.categorias.length < 3)
+      throw new Error("El libro debe tener al menos 3 categorias");
+    if (libro.contenido === "")
+      throw new Error("El contenido del libro no puede estar vacio");
+    if (file === null) throw new Error("El libro debe contener una portada.");
+
+    const existeTitulo = await exists(libro.nombre);
+    if (existeTitulo)
+      throw new Error("Ya existe un libro con el mismo titulo.");
   }
 
-  async function guardarArchivo() {
-    const formData = new FormData();
-    formData.append("image", file);
-    formData.append("title", libro.nombre);
-    const nombreImagen = libro.nombre + "." + file.name.split(".").pop();
-
-    setLibro({
-      ...libro,
-      portadaNombreImagen: nombreImagen,
-    });
-
+  async function guardarLibro() {
     try {
-      const response = await fetch("api/WLibro/SubirImagen", {
-        method: "POST",
-        body: formData,
-      });
-
-      await response.json();
+      addLibro(libroForSave);
     } catch (error) {
-      console.log(error);
+      throw new Error("No se pudo crear el libro: " + error.message);
     }
   }
 
-  async function handleSubmitForm() {
-    ///........
-    //TODO
-    // - setear como autor el usuario que crea
-    // - realizar validaciones
-    // - comprobar que el titulo no exista
-    //........
+  async function guardarImagenPortada() {
+    try {
+      addPortada(file, libroForSave.nombre);
+    } catch (error) {
+      throw new Error("No se pudo guardar la imagen: " + error.message);
+    }
+  }
 
-    //Guardar libro
+  ////Guardara el libro y la imagen de portada
+  useEffect(() => {
+    if (libroForSave === null) return;
 
-    //Guardar imagen
-    await guardarArchivo();
-    //Redireccionar a la pagina del libro
+    const guardarTodo = async () => {
+      try {
+        await guardarLibro();
+        await guardarImagenPortada();
+        //Redireccionar al perfil del usuario
+        navigate("/Perfil");
+      } catch (error) {
+        setError(error.message);
+      }
+    };
+
+    guardarTodo();
+  }, [libroForSave]);
+
+  async function handleSubmitForm(e) {
+    e.preventDefault();
+
+    try {
+      await validarDatosLibro();
+
+      //Setear datos por defecto
+      const idAutor = usuarioAutentificado.idUsuario;
+      const nombreImagen = libro.nombre + "." + file.name.split(".").pop();
+
+      //De aqui te mueves al useEffect
+      setLibroForSave({
+        ...libro,
+        idUsuarioAutor: idAutor,
+        horasLecturaEstimadas: 1,
+        vistas: 0,
+        estrellas: 0,
+        portadaNombreImagen: nombreImagen,
+      });
+    } catch (error) {
+      setError(error.message);
+    }
   }
 
   return (
@@ -130,7 +165,7 @@ export default function AgregarLibro() {
             />
 
             <h3 className="h3Form">Categorías</h3>
-            <CategoriasMultipleSelect />
+            <CategoriasMultipleSelect onChangeCategorias={onChangeCategorias} />
 
             <h3 className="h3Form">Contenido</h3>
             <TextareaAutosize
@@ -146,6 +181,8 @@ export default function AgregarLibro() {
           </Item>
         </Grid>
       </Grid>
+
+      <Alert message={error} severity="error" />
     </div>
   );
 }
