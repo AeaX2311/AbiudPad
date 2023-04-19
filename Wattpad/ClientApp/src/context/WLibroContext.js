@@ -94,10 +94,27 @@ export function WLibroContextProvider(props) {
     }
   }
 
+  /**
+   * Obtiene los libros que pertenecen a una categoria
+   * @param {Int16Array} idCategoria
+   * @returns
+   */
+  function findByCategoria(idCategoria) {
+    try {
+      return libros.filter((libro) => {
+        return libro.categorias.some(
+          (categoria) => categoria.idCategoria == idCategoria
+        );
+      });
+    } catch (error) {
+      throw new Error(error.message);
+    }
+  }
+
   return (
     <WLibroContext.Provider
       value={{
-        libros,
+        findByCategoria,
         addLibro,
         addPortada,
         updateLibro,

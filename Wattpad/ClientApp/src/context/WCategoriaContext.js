@@ -16,8 +16,19 @@ export function WCategoriaContextProvider(props) {
     }
   }, []);
 
+  /**
+   * Busca una categoria por su id
+   * @param {Int16Array} idCategoria
+   * @returns
+   */
+  function findById(idCategoria) {
+    return categorias.find(
+      (categoria) => categoria.idCategoria.toString() === idCategoria
+    );
+  }
+
   return (
-    <WCategoriaContext.Provider value={{ categorias }}>
+    <WCategoriaContext.Provider value={{ categorias, findById }}>
       {props.children}
     </WCategoriaContext.Provider>
   );

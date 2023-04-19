@@ -68,7 +68,7 @@ export default function MenuFS() {
             key={categoria.idCategoria}
             onClick={handleCloseCategoriasMenu}
           >
-            <LinkR to="/Libros">
+            <LinkR to={`/Libros/${categoria.idCategoria}`}>
               <Typography textAlign="center">{categoria.nombre}</Typography>
             </LinkR>
           </MenuItem>
