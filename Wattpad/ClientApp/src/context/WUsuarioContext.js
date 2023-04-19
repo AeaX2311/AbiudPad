@@ -1,24 +1,14 @@
 ﻿import { createContext, useState, useEffect } from "react";
+import makeApiAuthenticatedRequest, {
+  makeApiRequest,
+} from "./AuthenticatedRequest";
 
 export const WUsuarioContext = createContext();
 
 export function WUsuarioContextProvider(props) {
-  const [usuarios, setUsuarios] = useState([]); //Lista de usuarios, CRUD
   const [usuarioAutentificado, setUsuarioAutentificado] = useState([]); //Datos del usuario autentificado
   const [isAuthenticated, setIsAuthenticated] = useState(false); //Usuario autentificado
   const [userRole, setUserRole] = useState("T"); //Rol del usuario autentificado: T = Temporal, A = Autor, L = Lector
-
-  //TODO: ELIMINAR ESTO?????????????????????
-  //Cuando inicies, carga los usuarios
-  useEffect(() => {
-    fetch("api/WUsuario", {
-      method: "GET",
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        setUsuarios(data);
-      });
-  }, []);
 
   //Cada vez que el usuario inicie o cierre sesion, se actualiza el estado de autenticacion
   useEffect(() => {
@@ -35,26 +25,19 @@ export function WUsuarioContextProvider(props) {
    */
   async function iniciarSesion(usuario) {
     try {
-      const response = await fetch("api/WUsuario/Login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(usuario),
-      });
+      const result = await makeApiAuthenticatedRequest(
+        "WUsuario/Login",
+        "POST",
+        JSON.stringify(usuario)
+      );
 
-      if (response.ok) {
-        const data = await response.json();
-        const tokenn = data.token;
-        localStorage.setItem("accessToken", tokenn);
-
-        setIsAuthenticated(true);
-      } else {
-        setIsAuthenticated(false);
-        throw new Error("Lo sentimos, no podemos encontrar una cuenta para el usuario: " + usuario.correoElectronico + ".");
-      }
+      localStorage.setItem("accessToken", result.token);
+      setIsAuthenticated(true);
     } catch (error) {
-      throw new Error("Lo sentimos, no podemos encontrar una cuenta para el usuario: " + usuario.correoElectronico + ".");
+      setIsAuthenticated(false);
+      throw new Error(
+        `Lo sentimos, no podemos encontrar una cuenta para el usuario: ${usuario.correoElectronico}.`
+      );
     }
   }
 
@@ -66,9 +49,7 @@ export function WUsuarioContextProvider(props) {
       localStorage.removeItem("accessToken");
       setIsAuthenticated(false);
       setUserRole("T");
-    } catch (error) {
-      console.log("Se cerro sesion");
-    }
+    } catch {} //Ignore
   }
 
   /**
@@ -78,18 +59,14 @@ export function WUsuarioContextProvider(props) {
     if (localStorage.getItem("accessToken") == null || isAuthenticated) return;
 
     try {
-      var token = localStorage.getItem("accessToken");
-      const response = await fetch("api/WUsuario/GetUsuarioLogeado", {
-        method: "GET",
-        headers: {
-          Authorization: "Bearer " + token,
-        },
-      });
+      const result = await makeApiAuthenticatedRequest(
+        "WUsuario/GetUsuarioLogeado",
+        "GET"
+      );
 
-      const data = await response.json();
-      setUsuarioAutentificado(data);
-      setIsAuthenticated(true);        
-      setUserRole(data.tipoUsuario);    
+      setUsuarioAutentificado(result);
+      setIsAuthenticated(true);
+      setUserRole(result.tipoUsuario);
     } catch (error) {
       setIsAuthenticated(false);
       setUserRole("T");
@@ -102,22 +79,12 @@ export function WUsuarioContextProvider(props) {
    */
   async function addUsuario(usuario) {
     try {
-      const response = await fetch("api/WUsuario/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-        },
-        body: JSON.stringify(usuario),
-      })
-
-      if (response.ok) {
-        const data = await response.json();
-        setUsuarios([...usuarios, data]);
-      } else {
-        const error = await response.json();
-        throw new Error(error.message);
-      }
-    } catch(error) {
+      const result = await makeApiRequest(
+        "WUsuario",
+        "POST",
+        JSON.stringify(usuario)
+      );
+    } catch (error) {
       throw new Error(error.message);
     }
   }
@@ -126,32 +93,28 @@ export function WUsuarioContextProvider(props) {
    * Actualiza un usuario
    * @param {WUsuario} usuario
    */
-  function updateUsuario(usuario) {
-    fetch("api/WUsuario/" + usuario.id, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(usuario),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        setUsuarios([...usuarios, data]);
-      });
+  async function updateUsuario(usuario) {
+    try {
+      const result = await makeApiRequest(
+        "WUsuario",
+        "PUT",
+        JSON.stringify(usuario)
+      );
+    } catch (error) {
+      throw new Error(error.message);
+    }
   }
 
   /**
    * Elimina un usuario
    * @param {Int16Array} id
    */
-  function deleteUsuario(id) {
-    fetch("api/WUsuario/" + id, {
-      method: "DELETE",
-    })
-      //.then(response => response.json())
-      .then(() => {
-        setUsuarios(usuarios.filter((usuario) => usuario.id !== id));
-      });
+  async function deleteUsuario(id) {
+    try {
+      await makeApiRequest("WUsuario/" + id, "DELETE");
+    } catch (error) {
+      throw new Error(error.message);
+    }
   }
 
   return (

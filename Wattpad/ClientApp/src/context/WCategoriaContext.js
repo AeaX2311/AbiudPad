@@ -1,23 +1,24 @@
 ﻿import { createContext, useState, useEffect } from "react";
+import { makeApiRequest } from "./AuthenticatedRequest";
 
 export const WCategoriaContext = createContext();
 
 export function WCategoriaContextProvider(props) {
-    const [categorias, setCategorias] = useState([]);
+  const [categorias, setCategorias] = useState([]);
 
-    useEffect(() => {
-        fetch("api/WCategoria/GetAll")
-            .then( response => {
-                return response.json()
-            })
-            .then( responseJson => {
-                setCategorias(responseJson)
-            })
-    }, []);
+  useEffect(() => {
+    try {
+      makeApiRequest("WCategoria/GetAll", "GET").then((result) => {
+        setCategorias(result);
+      });
+    } catch (error) {
+      console.log("No se pudo cargar las categorias");
+    }
+  }, []);
 
-    return (
-        <WCategoriaContext.Provider value={{ categorias }}>
-            {props.children}
-        </WCategoriaContext.Provider>
-    );        
+  return (
+    <WCategoriaContext.Provider value={{ categorias }}>
+      {props.children}
+    </WCategoriaContext.Provider>
+  );
 }

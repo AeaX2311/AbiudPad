@@ -25,6 +25,7 @@ namespace Wattpad.Controllers
         /// <returns>Listado completo. Todos los libros</returns>
         [HttpGet]
         [Route("GetAll")]
+        [Authorize]
         public List<WLibro> GetAll()
         {
             var libros = _context.WLibros
@@ -100,7 +101,7 @@ namespace Wattpad.Controllers
         /// </summary>
         /// <param name="libro">Libro a agregar</param>
         [HttpPost]
-        // [Authorize(Roles = "A")]
+        [Authorize(Roles = "A")]
         public IActionResult Post([FromBody] WLibroForAdd libro)
         {
             try
@@ -194,27 +195,13 @@ namespace Wattpad.Controllers
         }
 
         /// <summary>
-        /// Buscar un libro por su titulo -> api/WLibro/findByTitulo?titulo=El nombre del libro
-        /// </summary>
-        /// <param name="titulo">Titulo del libro a buscar</param>     
-        /// <returns>True si el libro existe, false si no existe</returns>
-        [HttpGet]
-        [Route("exists")]
-        // [Authorize]
-        public IActionResult exists([FromQuery(Name = "titulo")] string titulo)
-        {
-            var libro = _context.WLibros.FirstOrDefault(l => l.Nombre == titulo);
-            return libro == null ? NotFound() : Ok();
-        }
-
-        /// <summary>
         /// Subir una imagen -> api/WLibro/SubirImagen
         /// El usuario debe estar autentificado para poder subir imagenes, de libros o de fotos de perfil.
         /// </summary>
         /// <param name="image">Imagen a subir</param>        
         [HttpPost]
         [Route("SubirImagen")]
-        // [Authorize]
+        [Authorize]
         public async Task<IActionResult> SubirImagen([FromForm] IFormFile image, [FromForm] string title)
         {
             if (image == null || image.Length == 0)
