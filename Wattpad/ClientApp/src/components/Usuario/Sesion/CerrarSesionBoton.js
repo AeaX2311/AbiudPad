@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { WUsuarioContext } from "../../context/WUsuarioContext";
+import { WUsuarioContext } from "../../../context/WUsuarioContext";
 import { Link as LinkR } from "react-router-dom";
 import Typography from "@mui/material/Typography";
 

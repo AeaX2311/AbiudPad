@@ -1,69 +1,72 @@
 ﻿body {
-    margin: 0;
+  margin: 0;
 }
 
-.MuiContainer-root {
-    background: white;
-    box-shadow: 0 0 10px 1px #eee;
-    border-radius: 2px;
+.myNavbar {
+  background: white;
+  box-shadow: 0 0 10px 1px #eee;
+  border-radius: 2px;
 }
 
 .appContainer {
-    margin-top: 60px;
-    margin-bottom: 40px;
-    padding: 15px !important;
+  margin-top: 60px;
+  margin-bottom: 40px;
+  padding: 15px !important;
+  background: white;
+  box-shadow: 0 0 10px 1px #eee;
+  border-radius: 2px;
 }
 
 .btnLinkEncabezado {
-    font-size: 16px !important;
-    color: #222 !important;
-    font-weight: 600 !important;
-    text-align: center;
-    vertical-align: middle;
-    cursor: pointer;
-    display: inline-block;
-    margin-right: 22px !important;
-    text-decoration: none;
+  font-size: 16px !important;
+  color: #222 !important;
+  font-weight: 600 !important;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  display: inline-block;
+  margin-right: 22px !important;
+  text-decoration: none;
 }
 
 a {
-    font-size: 16px !important;
-    line-height: 18px !important;
-    color: #222 !important;
-    font-weight: 600 !important;
-    text-align: center;
-    vertical-align: middle;
-    cursor: pointer;
-    display: inline-block;
-    text-transform: none !important;
+  font-size: 16px !important;
+  line-height: 18px !important;
+  color: #222 !important;
+  font-weight: 600 !important;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  display: inline-block;
+  text-transform: none !important;
 }
 
 .MuiButtonBase-root {
-    text-transform: none !important;
-    font-size: 16px !important;
-    line-height: 18px !important;
-    color: #222 !important;
-    font-weight: 600 !important;
+  text-transform: none !important;
+  font-size: 16px !important;
+  line-height: 18px !important;
+  color: #222 !important;
+  font-weight: 600 !important;
 }
 
 .btnPrimary {
-    display: block !important;
-    width: 90% !important;
-    margin-left: 5% !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 0 24px !important;
-    font-size: 16px !important;
-    border-radius: 50vh !important;
-    font-weight: 700 !important;
-    white-space: nowrap !important;
-    user-select: none !important;
-    transition: all .1s ease-in-out !important;
-    position: relative !important;
-    border: none !important;
-    color: #fff !important;
-    background-color: #222 !important;
-    height: 42px !important;
+  display: block !important;
+  width: 90% !important;
+  margin-left: 5% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 24px !important;
+  font-size: 16px !important;
+  border-radius: 50vh !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  user-select: none !important;
+  transition: all 0.1s ease-in-out !important;
+  position: relative !important;
+  border: none !important;
+  color: #fff !important;
+  background-color: #222 !important;
+  height: 42px !important;
 }

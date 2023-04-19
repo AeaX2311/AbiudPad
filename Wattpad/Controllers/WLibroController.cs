@@ -2,17 +2,20 @@
 using Microsoft.AspNetCore.Mvc;
 using Wattpad.Models;
 
-namespace Wattpad.Controllers {
+namespace Wattpad.Controllers
+{
 
     /// <summary>
     /// api/WLibro
     /// </summary>
     [Route("api/[controller]")]
     [ApiController]
-    public class WLibroController : ControllerBase {
+    public class WLibroController : ControllerBase
+    {
         private readonly WattpadContext _context;
 
-        public WLibroController(WattpadContext context) {
+        public WLibroController(WattpadContext context)
+        {
             _context = context;
         }
 
@@ -22,10 +25,12 @@ namespace Wattpad.Controllers {
         /// <returns>Listado completo. Todos los libros</returns>
         [HttpGet]
         [Route("GetAll")]
-        public List<WLibro> GetAll() {
+        public List<WLibro> GetAll()
+        {
             var libros = _context.WLibros
                 //.Where(l => l != null)
-                .Select(l => new WLibro() {
+                .Select(l => new WLibro()
+                {
                     IdLibro = l.IdLibro,
                     Nombre = l.Nombre,
                     PortadaNombreImagen = l.PortadaNombreImagen,
@@ -35,7 +40,8 @@ namespace Wattpad.Controllers {
                     Estrellas = l.Estrellas,
                     HorasLecturaEstimadas = l.HorasLecturaEstimadas,
                     IdUsuarioAutor = l.IdUsuarioAutor,
-                    UsuarioAutor = new WUsuario() {
+                    UsuarioAutor = new WUsuario()
+                    {
                         IdUsuario = l.UsuarioAutor.IdUsuario,
                         Nombre = l.UsuarioAutor.Nombre
                     },
@@ -49,18 +55,20 @@ namespace Wattpad.Controllers {
 
             return libros;
         }
-        
+
         /// <summary>
-        /// Obtener un libro por su id -> api/WLibro/GetById?idLibro=1
+        /// Obtener un libro por su id -> api/WLibro/findById?idLibro=1
         /// </summary>
         /// <param name="idLibro">Id del libro a obtener</param>
         [HttpGet]
-        [Route("GetById")]
+        [Route("findById")]
         [Authorize]
-        public WLibro? GetById([FromQuery(Name = "idLibro")] int idLibro) {
+        public WLibro? FindById([FromQuery(Name = "idLibro")] int idLibro)
+        {
             var libro = _context.WLibros
                 .Where(l => l.IdLibro == idLibro)
-                .Select(l => new WLibro() {
+                .Select(l => new WLibro()
+                {
                     IdLibro = l.IdLibro,
                     Nombre = l.Nombre,
                     PortadaNombreImagen = l.PortadaNombreImagen,
@@ -70,7 +78,8 @@ namespace Wattpad.Controllers {
                     Estrellas = l.Estrellas,
                     HorasLecturaEstimadas = l.HorasLecturaEstimadas,
                     IdUsuarioAutor = l.IdUsuarioAutor,
-                    UsuarioAutor = new WUsuario() {
+                    UsuarioAutor = new WUsuario()
+                    {
                         IdUsuario = l.UsuarioAutor.IdUsuario,
                         Nombre = l.UsuarioAutor.Nombre
                     },
@@ -91,15 +100,43 @@ namespace Wattpad.Controllers {
         /// </summary>
         /// <param name="libro">Libro a agregar</param>
         [HttpPost]
-        [Authorize(Roles = "A")]
-        public IActionResult Post([FromBody] WLibro libro) {
-            if (libro == null)
-                return BadRequest(new { mensaje = "Libro no puede ser nulo." });
+        // [Authorize(Roles = "A")]
+        public IActionResult Post([FromBody] WLibroForAdd libro)
+        {
+            try
+            {
+                if (libro == null || libro.Nombre == null)
+                    return BadRequest(new { mensaje = "Libro no puede ser nulo." });
 
-            _context.WLibros.Add(libro);
-            _context.SaveChanges();
+                var miLibro = new WLibro
+                {
+                    Nombre = libro.Nombre,
+                    PortadaNombreImagen = libro.PortadaNombreImagen,
+                    Descripcion = libro.Descripcion,
+                    Contenido = libro.Contenido,
+                    Vistas = libro.Vistas,
+                    Estrellas = libro.Estrellas,
+                    HorasLecturaEstimadas = libro.HorasLecturaEstimadas,
+                    IdUsuarioAutor = libro.IdUsuarioAutor,
+                };
 
-            return Ok(libro);
+                _context.WLibros.Add(miLibro);
+                _context.SaveChanges();
+
+                var categorias = _context.WCategorias
+                    .Where(c => libro.Categorias.Contains(c.Nombre))
+                    .ToList();
+
+                miLibro.Categorias = categorias;
+                _context.WLibros.Update(miLibro);
+                _context.SaveChanges();
+
+                return Ok(libro);
+            }
+            catch (Exception e)
+            {
+                return BadRequest(new { mensaje = e.Message });
+            }
         }
 
         /// <summary>
@@ -109,7 +146,8 @@ namespace Wattpad.Controllers {
         /// <param name="libro">Libro con los datos actualizados</param>
         [HttpPut]
         [Authorize(Roles = "A")]
-        public IActionResult Put([FromBody] WLibro libro) {
+        public IActionResult Put([FromBody] WLibro libro)
+        {
             if (libro == null)
                 return BadRequest(new { mensaje = "Libro no puede ser nulo." });
 
@@ -142,7 +180,8 @@ namespace Wattpad.Controllers {
         /// <param name="idLibro">Id del libro que se quiere eliminar</param>
         [HttpDelete("{idLibro}")]
         [Authorize(Roles = "A")]
-        public IActionResult Delete(int idLibro) {
+        public IActionResult Delete(int idLibro)
+        {
             var libroEncontrado = _context.WLibros.FirstOrDefault(l => l.IdLibro == idLibro);
 
             if (libroEncontrado == null)
@@ -152,6 +191,48 @@ namespace Wattpad.Controllers {
             _context.SaveChanges();
 
             return Ok(new { mensaje = "Libro eliminado." });
+        }
+
+        /// <summary>
+        /// Buscar un libro por su titulo -> api/WLibro/findByTitulo?titulo=El nombre del libro
+        /// </summary>
+        /// <param name="titulo">Titulo del libro a buscar</param>     
+        /// <returns>True si el libro existe, false si no existe</returns>
+        [HttpGet]
+        [Route("exists")]
+        // [Authorize]
+        public IActionResult exists([FromQuery(Name = "titulo")] string titulo)
+        {
+            var libro = _context.WLibros.FirstOrDefault(l => l.Nombre == titulo);
+            return libro == null ? NotFound() : Ok();
+        }
+
+        /// <summary>
+        /// Subir una imagen -> api/WLibro/SubirImagen
+        /// El usuario debe estar autentificado para poder subir imagenes, de libros o de fotos de perfil.
+        /// </summary>
+        /// <param name="image">Imagen a subir</param>        
+        [HttpPost]
+        [Route("SubirImagen")]
+        // [Authorize]
+        public async Task<IActionResult> SubirImagen([FromForm] IFormFile image, [FromForm] string title)
+        {
+            if (image == null || image.Length == 0)
+            {
+                return BadRequest("La imagen no se subio de manera correcta.");
+            }
+
+            var fileName = $"{title}{Path.GetExtension(image.FileName)}";
+            string path = $"{Directory.GetCurrentDirectory()}\\ClientApp\\public\\resources\\portadas\\";
+
+            var fullPath = Path.Combine(path, fileName);
+
+            using (var stream = new FileStream(fullPath, FileMode.Create))
+            {
+                await image.CopyToAsync(stream);
+            }
+
+            return Ok(new { mensaje = "Imagen guardada correctamente" });
         }
 
     }

@@ -1,4 +1,4 @@
-import "../Libro/Libro.css";
+import "../Libro.css";
 import ListItemButton from "@mui/material/ListItemButton";
 import Container from "@mui/material/Container";
 import Link from "@mui/material/Link";

@@ -2,8 +2,8 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
-import PropiedadesLibroStack from "./PropiedadesLibroStack";
-import BotonLeer from "./Leer/BotonLeer";
+import PropiedadesLibroStack from "../Listado/PropiedadesLibroStack";
+import BotonLeer from "../Leer/BotonLeer";
 
 export default function EncabezadoDetalleLibro({ libro }) {
   return (

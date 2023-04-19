@@ -1,6 +1,6 @@
-﻿import "./Usuario.css";
+﻿import "../Usuario.css";
 import { useState, useContext, useEffect } from "react";
-import { WUsuarioContext } from "../../context/WUsuarioContext";
+import { WUsuarioContext } from "../../../context/WUsuarioContext";
 import { dias, meses, anios } from "./FechasData";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
@@ -10,7 +10,7 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import InfoSharpIcon from "@mui/icons-material/InfoSharp";
-import BootstrapTooltip from "../Tooltip/BootstrapTooltip";
+import BootstrapTooltip from "../../Tooltip/BootstrapTooltip";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
@@ -19,9 +19,8 @@ import FormGroup from "@mui/material/FormGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Typography from "@mui/material/Typography";
 import Checkbox from "@mui/material/Checkbox";
-import FormLabel from "@mui/material/FormLabel";
 import { RadioGroup, Radio } from "@mui/material";
-import Alert from "../Alertas/Alert";
+import Alert from "../../Alertas/Alert";
 
 const modeloUsuario = {
   idUsuario: null,

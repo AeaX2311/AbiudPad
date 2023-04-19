@@ -1,8 +1,8 @@
 import Grid from "@mui/material/Grid";
-import LabelIconUsuario from "../Usuario/LabelIconUsuario";
+import LabelIconUsuario from "../../Usuario/Perfil/LabelIconUsuario";
 import { IconButton, Typography } from "@mui/material";
 import CopyrightIcon from "@mui/icons-material/Copyright";
-import CategoriaVisorCompleto from "../Categoria/CategoriaVisorCompleto";
+import CategoriaVisorCompleto from "../../Categoria/CategoriaVisorCompleto";
 import ListadoCapitulos from "./ListadoCapitulos";
 import NavigateNextOutlinedIcon from "@mui/icons-material/NavigateNextOutlined";
 import OutlinedFlagIcon from "@mui/icons-material/OutlinedFlag";

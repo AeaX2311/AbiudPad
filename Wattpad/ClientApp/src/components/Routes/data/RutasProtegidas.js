@@ -1,0 +1,73 @@
+import AgregarLibro from "../../Libro/Agregar/AgregarLibro";
+import ListadoLibros from "../../Libro/Listado/ListadoLibros";
+import DetalleLibro from "../../Libro/Detalle/DetalleLibro";
+import Comunidad from "../../Comunidad/Comunidad";
+import Perfil from "../../Usuario/Perfil/Perfil";
+import Mensajes from "../../Configuracion/Mensajes";
+import Notificaciones from "../../Configuracion/Notificaciones";
+import Libreria from "../../Configuracion/Libreria";
+import Ayuda from "../../Configuracion/Ayuda";
+import Configuraciones from "../../Configuracion/Configuraciones";
+
+export const rutasProtegidas = [
+  {
+    path: "/AgregarLibro",
+    component: <AgregarLibro />,
+    withAutorRol: true,
+    container: true,
+  },
+  {
+    path: "/Libros",
+    component: <ListadoLibros />,
+    withAutorRol: false,
+    container: true,
+  },
+  {
+    path: "/Comunidad",
+    component: <Comunidad />,
+    withAutorRol: false,
+    container: true,
+  },
+  {
+    path: "/Perfil",
+    component: <Perfil />,
+    withAutorRol: false,
+    container: false,
+  },
+  {
+    path: "/Mensajes",
+    component: <Mensajes />,
+    withAutorRol: false,
+    container: true,
+  },
+  {
+    path: "/Notificaciones",
+    component: <Notificaciones />,
+    withAutorRol: false,
+    container: true,
+  },
+  {
+    path: "/Libreria",
+    component: <Libreria />,
+    withAutorRol: false,
+    container: true,
+  },
+  {
+    path: "/Ayuda",
+    component: <Ayuda />,
+    withAutorRol: false,
+    container: true,
+  },
+  {
+    path: "/Configuraciones",
+    component: <Configuraciones />,
+    withAutorRol: false,
+    container: true,
+  },
+  {
+    path: "/DetalleLibro/:idLibro",
+    component: <DetalleLibro />,
+    withAutorRol: false,
+    container: false,
+  },
+];

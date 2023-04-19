@@ -1,5 +1,6 @@
-﻿import { useState, useContext } from "react";
-import { WUsuarioContext } from "../../context/WUsuarioContext";
+﻿import "../Usuario.css";
+import { useState, useContext } from "react";
+import { WUsuarioContext } from "../../../context/WUsuarioContext";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Dialog from "@mui/material/Dialog";
@@ -7,11 +8,9 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import Typography from "@mui/material/Typography";
-import CrearUsuarioDialog from "./CrearUsuarioDialog";
-import Link from "@mui/material/Link";
+import CrearUsuarioDialog from "../Agregar/CrearUsuarioDialog";
 import Grid from "@mui/material/Grid";
-import Alert from "../Alertas/Alert";
-import "./Usuario.css";
+import Alert from "../../Alertas/Alert";
 
 const modeloLoginUsuario = {
   correoElectronico: "",

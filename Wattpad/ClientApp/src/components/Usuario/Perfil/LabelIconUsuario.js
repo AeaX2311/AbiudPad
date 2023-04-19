@@ -6,7 +6,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Avatar from "@mui/material/Avatar";
 import Typography from "@mui/material/Typography";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
-import CerrarSesionBoton from "./CerrarSesionBoton";
+import CerrarSesionBoton from "../Sesion/CerrarSesionBoton";
 import Skeleton from "@mui/material/Skeleton";
 
 const settings = [
