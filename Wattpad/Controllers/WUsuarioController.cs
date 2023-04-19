@@ -26,9 +26,10 @@ namespace Wattpad.Controllers
         /// <summary>
         /// Obtiene todos los usuarios.
         /// Este metodo solo sera utilizado como auxiliar para CRUD de usuarios.
-        /// </summary>        
+        /// </summary>            
         [HttpGet]
-        public IActionResult Get() {
+        [Route("GetAll")]
+        public IActionResult GetAll() {
             List<WUsuario> usuarios = _context.WUsuarios.ToList();
             return StatusCode(StatusCodes.Status200OK, usuarios);
         }

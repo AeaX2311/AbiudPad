@@ -62,10 +62,9 @@ export default function AgregarLibro() {
       throw new Error("El libro debe tener al menos 3 categorias");
     if (libro.contenido === "")
       throw new Error("El contenido del libro no puede estar vacio");
-    if (file === null) throw new Error("El libro debe contener una portada.");
-
-    const existeTitulo = await exists(libro.nombre);
-    if (existeTitulo)
+    if (file === null) 
+      throw new Error("El libro debe contener una portada.");
+    if (exists(libro.nombre))
       throw new Error("Ya existe un libro con el mismo titulo.");
   }
 

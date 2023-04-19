@@ -1,18 +1,18 @@
 ﻿import { createContext, useState, useEffect } from "react";
-
+import makeApiAuthenticatedRequest from "./AuthenticatedRequest";
 export const WLibroContext = createContext();
 
 export function WLibroContextProvider(props) {
   const [libros, setLibros] = useState([]);
 
   useEffect(() => {
-    fetch("api/WLibro/GetAll")
-      .then((response) => {
-        return response.json();
-      })
-      .then((responseJson) => {
-        setLibros(responseJson);
+    try {
+      makeApiAuthenticatedRequest("WLibro/GetAll", "GET").then((result) => {
+        setLibros(result);
       });
+    } catch (error) {
+      console.log("No se pudo cargar los libros");
+    }
   }, []);
 
   /**
@@ -30,25 +30,13 @@ export function WLibroContextProvider(props) {
    */
   async function addLibro(libro) {
     try {
-      console.log(libro)
-      console.log(JSON.stringify(libro))
+      const result = await makeApiAuthenticatedRequest(
+        "WLibro",
+        "POST",
+        JSON.stringify(libro)
+      );
 
-      const response = await fetch("api/WLibro", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json;charset=UTF-8",
-        },
-        body: JSON.stringify(libro),
-      });
-
-      console.log("respuesta", response)
-      if (response.ok) {
-        const data = await response.json();
-        setLibros([...libros, data]);
-      } else {
-        const error = await response.json();
-        throw new Error(error.message);
-      }
+      setLibros([...libros, result]);
     } catch (error) {
       throw new Error(error.message);
     }
@@ -60,21 +48,13 @@ export function WLibroContextProvider(props) {
    */
   async function updateLibro(libro) {
     try {
-      const response = await fetch("api/WLibro/" + libro.idLibro, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json;charset=UTF-8",
-        },
-        body: JSON.stringify(libro),
-      });
+      const result = await makeApiAuthenticatedRequest(
+        `WLibro/${libro.idLibro}`,
+        "PUT",
+        JSON.stringify(libro)
+      );
 
-      if (response.ok) {
-        const data = await response.json();
-        setLibros([...libros, data]);
-      } else {
-        const error = await response.json();
-        throw new Error(error.message);
-      }
+      setLibros([...libros, result]);
     } catch (error) {
       throw new Error(error.message);
     }
@@ -86,18 +66,16 @@ export function WLibroContextProvider(props) {
    * @param {String} name
    */
   async function addPortada(image, name) {
-    const formData = new FormData();
-    formData.append("image", image);
-    formData.append("title", name);
-
     try {
-      const response = await fetch("api/WLibro/SubirImagen", {
-        method: "POST",
-        body: formData,
-      });
-
-      await response.json();
-      if (!response.ok) throw new Error(response.message);
+      const formData = new FormData();
+      formData.append("image", image);
+      formData.append("title", name);
+      await makeApiAuthenticatedRequest(
+        "WLibro/SubirImagen",
+        "POST",
+        formData,
+        ""
+      );
     } catch (error) {
       throw new Error(error.message);
     }
@@ -105,13 +83,15 @@ export function WLibroContextProvider(props) {
 
   /**
    * Determina si el titulo de un libro se encuentra actualmenente en uso. (Titulo repetido)
-   * @param {String} titulo 
+   * @param {String} titulo
    * @returns true si el titulo se encuentra en uso, false en caso contrario
    */
-  async function exists(titulo) {
-    const response = await fetch(`api/WLibro/exists?titulo=${titulo}`);
-    console.log(response)
-    return response.ok;
+  function exists(titulo) {
+    try {
+      return libros.some((libro) => libro.nombre === titulo);
+    } catch (error) {
+      throw new Error(error.message);
+    }
   }
 
   return (
