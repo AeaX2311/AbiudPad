@@ -10,7 +10,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Typography from "@mui/material/Typography";
 import CrearUsuarioDialog from "../Agregar/CrearUsuarioDialog";
 import Grid from "@mui/material/Grid";
-import Alert from "../../Alertas/Alert";
+import ErrorAlert from "../../Alertas/ErrorAlert";
 
 const modeloLoginUsuario = {
   correoElectronico: "",
@@ -115,7 +115,7 @@ export default function IniciarSesionDialog() {
           </Grid>
         </DialogActions>       
 
-        <Alert message={error} severity="error"/> 
+        <ErrorAlert message={error}/> 
       </Dialog>
     </div>
   );

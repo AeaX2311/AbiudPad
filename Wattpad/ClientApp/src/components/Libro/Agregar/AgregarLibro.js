@@ -11,8 +11,8 @@ import Grid from "@mui/material/Grid";
 import Item from "@mui/material/Grid";
 import ImageUpload from "../../Image/ImageUpload";
 import CategoriasMultipleSelect from "../../Categoria/MultipleSelect";
-import Alert from "../../Alertas/Alert";
 import { WLibroContext } from "../../../context/WLibroContext";
+import ErrorAlert from "../../Alertas/ErrorAlert";
 
 const modeloLibro = {
   nombre: "",
@@ -181,7 +181,7 @@ export default function AgregarLibro() {
         </Grid>
       </Grid>
 
-      <Alert message={error} severity="error" />
+      <ErrorAlert message={error}/>
     </div>
   );
 }
