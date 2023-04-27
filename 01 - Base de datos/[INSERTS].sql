@@ -2,7 +2,7 @@ USE [Wattpad]
 GO
 
 --------------------------------------------USUARIOS QUE SON AUTORES
-INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Esther A.', 'esther@wp.com', GETDATE(), 'qwerty123', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Esther A.', 'esther@wp.com', GETDATE(), 'qwerty123', 'L')
 INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Genesis V.', 'genesis@wp.com', GETDATE(), 'qwerty123', 'A')
 INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Juan S.', 'juan@wp.com', GETDATE(), 'qwerty123', 'A')
 INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Ximena B.', 'ximena@wp.com', GETDATE(), 'qwerty123', 'A')

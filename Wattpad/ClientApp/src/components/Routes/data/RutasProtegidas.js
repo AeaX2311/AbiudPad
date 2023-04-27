@@ -17,7 +17,7 @@ export const rutasProtegidas = [
     container: true,
   },
   {
-    path: "/Libros",
+    path: "/Libros/:idCategoria",
     component: <ListadoLibros />,
     withAutorRol: false,
     container: true,

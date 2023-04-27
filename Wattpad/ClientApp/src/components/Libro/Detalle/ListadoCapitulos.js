@@ -5,7 +5,7 @@ import Link from "@mui/material/Link";
 
 export default function ListadoCapitulos({ capitulos }) {
   return (
-    <Container>
+    <Container className="appContainer">
       <br />
       <div className="divInfo">
         <h2>Tabla de contenidos</h2>

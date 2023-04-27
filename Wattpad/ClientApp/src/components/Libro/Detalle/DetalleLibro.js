@@ -4,6 +4,7 @@ import { WLibroContext } from "../../../context/WLibroContext";
 import Skeleton from "@mui/material/Skeleton";
 import EncabezadoDetalleLibro from "./EncabezadoDetalleLibro";
 import CuerpoDetalleLibro from "./CuerpoDetalleLibro";
+import { Container } from "@mui/material";
 
 export default function DetalleLibro() {
   const { idLibro } = useParams();
@@ -18,9 +19,11 @@ export default function DetalleLibro() {
   return (
     <>
       {libro ? (
-        <>            
-        <EncabezadoDetalleLibro libro={libro} />
-        <CuerpoDetalleLibro libro={libro} />
+        <>
+          <EncabezadoDetalleLibro libro={libro} />
+          <Container maxWidth="lg">
+            <CuerpoDetalleLibro libro={libro} />
+          </Container>
         </>
       ) : (
         <Skeleton variant="rectangular" height={1000} />

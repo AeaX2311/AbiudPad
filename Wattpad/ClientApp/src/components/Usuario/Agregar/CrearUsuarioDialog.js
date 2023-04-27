@@ -20,7 +20,7 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Typography from "@mui/material/Typography";
 import Checkbox from "@mui/material/Checkbox";
 import { RadioGroup, Radio } from "@mui/material";
-import Alert from "../../Alertas/Alert";
+import ErrorAlert from "../../Alertas/ErrorAlert";
 
 const modeloUsuario = {
   idUsuario: null,
@@ -304,7 +304,7 @@ export default function CrearUsuarioDialog() {
           <Button onClick={handleSubmitForm}>Unirse con nuevo correo</Button>
         </DialogActions>
 
-        <Alert message={error} severity="error" />
+        <ErrorAlert message={error}/>
       </Dialog>
     </div>
   );

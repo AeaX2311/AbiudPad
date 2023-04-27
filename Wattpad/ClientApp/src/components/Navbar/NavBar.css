@@ -25,6 +25,7 @@
     padding: 0;
     margin: 0 40px 8px;
     list-style-type: none;
+    align-items: center;
 }
 
 .ulFooter li:first-child {

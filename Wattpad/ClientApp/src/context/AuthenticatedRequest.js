@@ -1,6 +1,6 @@
 const apiBaseUrl = "api";
 
-export default async function makeApiAuthenticatedRequest (
+export default async function makeApiAuthenticatedRequest(
   url,
   method,
   body = null,
@@ -13,7 +13,7 @@ export default async function makeApiAuthenticatedRequest (
   }
 }
 
-export async function makeApiRequest (
+export async function makeApiRequest(
   url,
   method,
   body = null,
@@ -32,14 +32,11 @@ export async function makeApiRequest (
       ...(body != null ? { body: body } : {}),
     };
 
-    console.log(config);
     const response = await fetch(`${apiBaseUrl}/${url}`, config);
-
     if (!response.ok) {
       throw new Error(`${response.status} ${response.statusText}`);
     }
 
-    console.log("intent", response);
     return await response.json();
   } catch (error) {
     throw new Error(`Error en la petición HTTP: ${error.message}`);

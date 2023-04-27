@@ -1,21 +1,47 @@
-﻿import '../Libro.css'
-import { useContext } from 'react';
-import Tarjeta from './Tarjeta';
-import { WLibroContext } from '../../../context/WLibroContext';
-import Grid from '@mui/material/Grid';
+﻿import "../Libro.css";
+import { useContext } from "react";
+import { useParams } from "react-router-dom";
+import { WCategoriaContext } from "../../../context/WCategoriaContext";
+import { WLibroContext } from "../../../context/WLibroContext";
+import TarjetaLibro from "./TarjetaLibro";
+import Grid from "@mui/material/Grid";
 
 function ListadoLibros() {
-    const { libros } = useContext(WLibroContext);
+  const { idCategoria } = useParams();
+  const { findByCategoria } = useContext(WLibroContext);
+  const { findById } = useContext(WCategoriaContext);
 
-    return (
-        <Grid container spacing={ { xs: 1, md: 3 } } columns={ { xs: 1, sm: 1, md: 12 } } id="listadoLibros">
-            { libros.map( ( libro ) => (
-                <Grid item xs={ 1 } sm={ 1 } md={ 6 } key={ libro.idLibro } sx={ { height: 250 } }>
-                    <Tarjeta libro={ libro } multiplicador={1} />
-                </Grid>
-            ) ) }
-        </Grid>
-    );
+  const libros = findByCategoria(idCategoria);
+  const categoria = findById(idCategoria);
+
+  return (
+    <>
+      <h1>Historias de {categoria.nombre}</h1>
+      <Grid
+        container
+        spacing={{ xs: 1, md: 3 }}
+        columns={{ xs: 1, sm: 1, md: 12 }}
+        id="listadoLibros"
+      >
+        {libros?.length ?? 0 !== 0 ? (
+          libros.map((libro) => (
+            <Grid
+              item
+              xs={1}
+              sm={1}
+              md={6}
+              key={libro.idLibro}
+              sx={{ height: 250 }}
+            >
+              <TarjetaLibro libro={libro} multiplicador={1} />
+            </Grid>
+          ))
+        ) : (
+          <h1>No hay libros con esta categoria aún.</h1>
+        )}
+      </Grid>
+    </>
+  );
 }
 
 export default ListadoLibros;

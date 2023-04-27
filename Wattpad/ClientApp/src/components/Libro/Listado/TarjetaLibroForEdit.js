@@ -1,4 +1,4 @@
-﻿import Box from "@mui/material/Box";
+import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
@@ -9,12 +9,12 @@ import LinkAutor from "../../Autor/LinkAutor";
 import DetalleLibroDialog from "../Detalle/DetalleLibroDialog";
 import CategoriaVisorReducido from "../../Categoria/CategoriaVisorReducido";
 
-export default function Tarjeta({ libro, multiplicador }) {
+export default function TarjetaLibroForEdit({ libro }) {
   return (
-    <Card sx={{ display: "flex", height: 222 * multiplicador }}>
+    <Card sx={{ display: "flex", height: 222 }}>
       <CardMedia
         component="img"
-        sx={{ width: 151 * multiplicador }}
+        sx={{ width: 151 }}
         image={"/resources/portadas/" + libro.portadaNombreImagen}
         alt={libro.nombre}
       />
@@ -23,32 +23,16 @@ export default function Tarjeta({ libro, multiplicador }) {
         sx={{
           display: "flex",
           flexDirection: "column",
-          height: 200 * multiplicador,
+          height: 200,
         }}
       >
         <CardContent sx={{ flex: "1 0 auto" }}>
-          {multiplicador === 1 ? (
             <DetalleLibroDialog libro={libro} />
-          ) : (
-            <LinkR
-              to={"/DetalleLibro/" + libro.idLibro}
-              underline="none"
-              className="btnLinkEncabezado"
-            >
-              {libro.nombre}
-            </LinkR>
-          )}
-
-          <LinkAutor libro={libro} />
 
           <PropiedadesLibroStack libro={libro} />
 
-          <DescripcionLibro
-            maxHeight={multiplicador === 1 ? 85 : 220}
-            libro={libro}
-          />
 
-          <CategoriaVisorReducido categorias={libro.categorias} />
+
         </CardContent>
       </Box>
     </Card>

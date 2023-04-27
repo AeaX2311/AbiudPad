@@ -7,6 +7,7 @@ import BotonLeer from "../Leer/BotonLeer";
 
 export default function EncabezadoDetalleLibro({ libro }) {
   return (
+    <div style={{width: '100%', marginBottom: '40px',  boxShadow: '0 8px 12px rgba(18,18,18,.16)', padding: '20px'}}>
     <center>
       <Card
         sx={{
@@ -19,7 +20,7 @@ export default function EncabezadoDetalleLibro({ libro }) {
         <CardMedia
           component="img"
           sx={{ width: 183 }}
-          image={"/resources/" + libro.portadaNombreImagen}
+          image={"/resources/portadas/" + libro.portadaNombreImagen}
           alt={libro.nombre}
         />
 
@@ -39,5 +40,6 @@ export default function EncabezadoDetalleLibro({ libro }) {
         </Box>
       </Card>
     </center>
+    </div>
   );
 }
