@@ -111,10 +111,24 @@ export function WLibroContextProvider(props) {
     }
   }
 
+  /**
+   * Obtiene los libros que pertenecen a un autor
+   * @param {Int16Array} idAutor 
+   * @returns 
+   */
+  function findByAutor(idAutor) {
+    try {
+      return libros.filter((libro) => libro.idUsuarioAutor == idAutor);
+    } catch (error) {
+      throw new Error(error.message);
+    }
+  }
+
   return (
     <WLibroContext.Provider
       value={{
         findByCategoria,
+        findByAutor,
         addLibro,
         addPortada,
         updateLibro,

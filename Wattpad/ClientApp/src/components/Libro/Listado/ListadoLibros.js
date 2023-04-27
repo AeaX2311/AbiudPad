@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { useParams } from "react-router-dom";
 import { WCategoriaContext } from "../../../context/WCategoriaContext";
 import { WLibroContext } from "../../../context/WLibroContext";
-import Tarjeta from "./Tarjeta";
+import TarjetaLibro from "./TarjetaLibro";
 import Grid from "@mui/material/Grid";
 
 function ListadoLibros() {
@@ -33,7 +33,7 @@ function ListadoLibros() {
               key={libro.idLibro}
               sx={{ height: 250 }}
             >
-              <Tarjeta libro={libro} multiplicador={1} />
+              <TarjetaLibro libro={libro} multiplicador={1} />
             </Grid>
           ))
         ) : (

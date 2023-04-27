@@ -1,5 +1,9 @@
-import { Skeleton, Grid, Typography, Button } from "@mui/material";
-import { Divider } from "@mui/material";
+import { useContext } from "react";
+import { WLibroContext } from "../../../context/WLibroContext";
+import { WUsuarioContext } from "../../../context/WUsuarioContext";
+import { Skeleton, Grid, Typography, Button, Divider } from "@mui/material";
+import { Link as LinkR } from "react-router-dom";
+import TarjetaLibroForEdit from "../../Libro/Listado/TarjetaLibroForEdit";
 import IconButton from "@mui/material/IconButton";
 import FacebookOutlinedIcon from "@mui/icons-material/FacebookOutlined";
 import TwitterIcon from "@mui/icons-material/Twitter";
@@ -7,13 +11,15 @@ import PinterestIcon from "@mui/icons-material/Pinterest";
 import EmailIcon from "@mui/icons-material/Email";
 
 export default function PerfilDetalle() {
+  const { userRole } = useContext(WUsuarioContext);
+
   return (
     <Grid container spacing={2}>
       <Grid item xs={4}>
         <LeftContent />
       </Grid>
       <Grid item xs={8}>
-        <RightContent1 />
+        {userRole != null && userRole === "A" && <RightContent1 />}
         <RightContent2 />
       </Grid>
     </Grid>
@@ -71,11 +77,52 @@ function LeftContent() {
 }
 
 function RightContent1() {
+  const { usuarioAutentificado } = useContext(WUsuarioContext);
+
   return (
     <div className="appContainer">
-      <h1>Mis historias..</h1>
-      <p>2 historias creadas</p>
+      <center>
+        <h1>Historias por {usuarioAutentificado.nombre}</h1>
+        <LinkR to="/AgregarLibro" underline="none" className="btnBanner">
+          Escribir
+        </LinkR>
+      </center>
+      <ListadoLibrosAutor idUsuario={usuarioAutentificado.idUsuario} />
     </div>
+  );
+}
+
+function ListadoLibrosAutor({ idUsuario }) {
+  const { findByAutor } = useContext(WLibroContext);
+  const libros = findByAutor(idUsuario);
+
+  return (
+    <>
+      <p>{libros?.length ?? 0} historias creadas.</p>
+      <Grid
+        container
+        spacing={{ xs: 1, md: 3 }}
+        columns={{ xs: 1, sm: 1, md: 1 }}
+        id="listadoLibros"
+      >
+        {libros?.length ?? 0 !== 0 ? (
+          libros.map((libro) => (
+            <Grid
+              item
+              xs={1}
+              sm={1}
+              md={6}
+              key={libro.idLibro}
+              sx={{ height: 250 }}
+            >
+              <TarjetaLibroForEdit libro={libro} />
+            </Grid>
+          ))
+        ) : (
+          <></>
+        )}
+      </Grid>
+    </>
   );
 }
 

@@ -2,7 +2,7 @@ import { useState } from "react";
 import Dialog from "@mui/material/Dialog";
 import Link from "@mui/material/Link";
 import Box from "@mui/material/Box";
-import Tarjeta from "../Listado/Tarjeta";
+import TarjetaLibro from "../Listado/TarjetaLibro";
 
 export default function DetalleLibroDialog({ libro }) {
   //Dialogo
@@ -30,7 +30,7 @@ export default function DetalleLibroDialog({ libro }) {
       </Box>
 
       <Dialog open={open} onClose={handleClose} sx={{width: '700px !important', marginLeft: 'calc((100% - 700px) / 2) !important'}}>
-        <Tarjeta libro={libro} multiplicador={2}/>
+        <TarjetaLibro libro={libro} multiplicador={2}/>
       </Dialog>
     </>
   );
