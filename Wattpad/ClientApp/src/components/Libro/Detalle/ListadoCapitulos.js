@@ -1,9 +1,10 @@
 import "../Libro.css";
 import ListItemButton from "@mui/material/ListItemButton";
 import Container from "@mui/material/Container";
-import Link from "@mui/material/Link";
+import Typography from "@mui/material/Typography";
+import { Link as LinkR } from "react-router-dom";
 
-export default function ListadoCapitulos({ capitulos }) {
+export default function ListadoCapitulos({ libro }) {
   return (
     <Container className="appContainer">
       <br />
@@ -14,14 +15,17 @@ export default function ListadoCapitulos({ capitulos }) {
           Abril 2023
         </h4>
       </div>
-      {capitulos.map((item, it) => (
+      {libro.capitulos.map((capitulo, it) => (
         <ListItemButton
           key={it}
           sx={{ py: 0, minHeight: 32, color: "rgba(255,255,255,.8)" }}
         >
-          <Link underline="none" variant="body1" className="linkCapitulo">
+          <LinkR to={`/LeerCapitulo/${libro.idLibro}/${capitulo.idCapitulo}`}>
+              <Typography textAlign="center">{capitulo.titulo}</Typography>
+            </LinkR>
+          {/* <Link underline="none" variant="body1" className="linkCapitulo">
             {item}
-          </Link>
+          </Link> */}
         </ListItemButton>
       ))}
     </Container>

@@ -12,7 +12,7 @@ public partial class WLibro {
 
     public string Descripcion { get; set; } = null!;
 
-    public string Contenido { get; set; } = null!;
+    public DateTime? FechaModifica { get; set; } = null!;
 
     public int Vistas { get; set; }
 
@@ -25,4 +25,6 @@ public partial class WLibro {
     public virtual WUsuario UsuarioAutor { get; set; } = null!;
 
     public virtual List<WCategoria> Categorias { get; set; } = new List<WCategoria>();
+
+    public virtual List<WCapitulo> Capitulos { get; set; } = new List<WCapitulo>();
 }

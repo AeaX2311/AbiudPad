@@ -8,21 +8,6 @@ import NavigateNextOutlinedIcon from "@mui/icons-material/NavigateNextOutlined";
 import OutlinedFlagIcon from "@mui/icons-material/OutlinedFlag";
 import InsertLinkOutlinedIcon from "@mui/icons-material/InsertLinkOutlined";
 
-const capitulosFake = [
-  "Capitulo 1",
-  "Capitulo 2",
-  "Capitulo 3",
-  "Capitulo 4",
-  "Capitulo 5",
-  "Capitulo 6",
-  "Capitulo 7",
-  "Capitulo 8",
-  "Capitulo 9",
-  "Capitulo 10",
-  "Capitulo 11",
-  "Capitulo 12",
-];
-
 export default function CuerpoDetalleLibro({ libro }) {
   return (
     <Grid container spacing={2}>
@@ -49,7 +34,7 @@ function LeftContent({ libro }) {
       <br />
       <CategoriaVisorCompleto categorias={libro.categorias} />
       <br />
-      <ListadoCapitulos capitulos={capitulosFake} />
+      <ListadoCapitulos libro={libro} />
     </>
   );
 }

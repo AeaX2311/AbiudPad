@@ -34,6 +34,7 @@ export default function TarjetaLibro({ libro, multiplicador }) {
               to={"/DetalleLibro/" + libro.idLibro}
               underline="none"
               className="btnLinkEncabezado"
+              onClick={()=>{console.log("click")}}
             >
               {libro.nombre}
             </LinkR>
