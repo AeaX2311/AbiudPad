@@ -1,0 +1,52 @@
+import { Divider, Grid } from "@mui/material";
+import PropiedadesLibroStack from "../Listado/PropiedadesLibroStack";
+import FollowAutor from "../../Autor/FollowAutor";
+import ContenidoPorLineas from "./ContenidoPorLineas";
+
+export default function ContenidoCapitulo({ capitulo, libro }) {
+  console.log(libro);
+  return (
+    <Grid container spacing={2} maxWidth="lg">
+      <Grid item xs={3}>
+        <LeftContent autor={libro.usuarioAutor} />
+      </Grid>
+      <Grid item xs={6}>
+        <MiddleContent capitulo={capitulo} libro={libro} />
+      </Grid>
+      <Grid item xs={3}>
+        <RightContent />
+      </Grid>
+    </Grid>
+  );
+}
+
+function LeftContent({ autor }) {
+  return (
+    <div style={{ marginTop: "200px" }}>
+      <FollowAutor autor={autor} />
+    </div>
+  );
+}
+
+function MiddleContent({ capitulo, libro }) {
+  return (
+    <>
+      <h1>{capitulo.titulo}</h1>
+      <div style={{ width: "fit-content" }}>
+        <PropiedadesLibroStack libro={libro} />
+      </div>
+      <Divider sx={{ marginTop: "60px", marginBottom: "60px" }} />
+      <ContenidoPorLineas contenido={capitulo.contenido} />
+    </>
+  );
+}
+
+function RightContent() {
+  return (
+    <img
+      src="/resources/Anuncio2.png"
+      alt="Anuncio"
+      style={{ marginTop: "200px" }}
+    />
+  );
+}
