@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { WLibroContext } from "../../../context/WLibroContext";
 import Skeleton from "@mui/material/Skeleton";
 import ContenidoCapitulo from "./ContenidoCapitulo";
+import Funbar from "../../Navbar/Funbar/Funbar";
 
 export default function LeerCapitulo() {
   const { findById } = useContext(WLibroContext);
@@ -26,7 +27,11 @@ export default function LeerCapitulo() {
     <>
       {capitulo ? (
         <>
+          <Funbar libro={libro}/>
           <center>
+            <div
+              style={{ background: "#9f8c8c", width: "100%", height: "340px" }}
+            />
             <ContenidoCapitulo capitulo={capitulo} libro={libro} />
           </center>
         </>

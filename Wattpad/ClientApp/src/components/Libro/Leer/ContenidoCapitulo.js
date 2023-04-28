@@ -4,7 +4,6 @@ import FollowAutor from "../../Autor/FollowAutor";
 import ContenidoPorLineas from "./ContenidoPorLineas";
 
 export default function ContenidoCapitulo({ capitulo, libro }) {
-  console.log(libro);
   return (
     <Grid container spacing={2} maxWidth="lg">
       <Grid item xs={3}>
@@ -31,7 +30,9 @@ function LeftContent({ autor }) {
 function MiddleContent({ capitulo, libro }) {
   return (
     <>
-      <h1>{capitulo.titulo}</h1>
+      <h2 style={{ fontWeight: 600, color: "#222", margin: "48px 30px 24px" }}>
+        {capitulo.titulo}
+      </h2>
       <div style={{ width: "fit-content" }}>
         <PropiedadesLibroStack libro={libro} />
       </div>

@@ -82,3 +82,39 @@
   border: none;
   background: none !important;
 }
+
+.btnCapitulos {
+  float: left;
+  position: relative !important;
+  border-right: 1px solid #e7e7e7 !important;
+  margin: 0 !important;
+  height: 60px;
+  padding-left: 0 !important;
+  padding-right: 45px !important;
+  padding-bottom: 10px !important;
+  min-width: 300px !important;
+  text-align: left;
+  background: 0 0;
+  border-radius: 0 !important;
+}
+
+.titleButtonCapitulos {
+  display: block;
+  font-size: 15px;
+  line-height: 17px;
+  margin: 0;
+  font-weight: 600;
+  color: #383737;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 340px;
+}
+
+.subtitleButtonCapitulos {
+  font-size: 12px;
+  line-height: 15px;
+  margin: 0;
+  font-weight: 400;
+  color: #6f6f6f;
+}

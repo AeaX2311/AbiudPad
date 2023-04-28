@@ -7,10 +7,8 @@ export default function ContenidoPorLineas({ contenido }) {
   return (
     <>
       {parrafos.map((parrafo, index) => (
-        <div className="renglonContenido">
-          <p key={index} className="renglonContenidoP">
-            {parrafo}
-          </p>
+        <div key={index} className="renglonContenido">
+          <p className="renglonContenidoP">{parrafo}</p>
           <IconButton className="renglonContenidoB">
             <ChatBubbleIcon />
           </IconButton>
