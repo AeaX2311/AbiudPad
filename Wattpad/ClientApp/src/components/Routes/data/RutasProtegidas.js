@@ -8,6 +8,7 @@ import Notificaciones from "../../Configuracion/Notificaciones";
 import Libreria from "../../Configuracion/Libreria";
 import Ayuda from "../../Configuracion/Ayuda";
 import Configuraciones from "../../Configuracion/Configuraciones";
+import LeerCapitulo from "../../Libro/Leer/LeerCapitulo";
 
 export const rutasProtegidas = [
   {
@@ -67,6 +68,12 @@ export const rutasProtegidas = [
   {
     path: "/DetalleLibro/:idLibro",
     component: <DetalleLibro />,
+    withAutorRol: false,
+    container: false,
+  },
+  {
+    path: "/LeerCapitulo/:idLibro/:idCapitulo",
+    component: <LeerCapitulo />,
     withAutorRol: false,
     container: false,
   },

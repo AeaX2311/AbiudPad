@@ -36,7 +36,6 @@ namespace Wattpad.Controllers
                     Nombre = l.Nombre,
                     PortadaNombreImagen = l.PortadaNombreImagen,
                     Descripcion = l.Descripcion,
-                    Contenido = l.Contenido,
                     Vistas = l.Vistas,
                     Estrellas = l.Estrellas,
                     HorasLecturaEstimadas = l.HorasLecturaEstimadas,
@@ -51,6 +50,14 @@ namespace Wattpad.Controllers
                                 .Select(c => new WCategoria(
                                     c.IdCategoria,
                                     c.Nombre
+                                )).ToList(),
+                    Capitulos = _context.WCapitulos
+                                .Where(c => l.Capitulos.Contains(c))
+                                .Select(c => new WCapitulo(
+                                    c.IdLibro,
+                                    c.IdCapitulo,
+                                    c.Titulo,
+                                    c.Contenido
                                 )).ToList()
                 }).ToList();
 
@@ -61,39 +68,39 @@ namespace Wattpad.Controllers
         /// Obtener un libro por su id -> api/WLibro/findById?idLibro=1
         /// </summary>
         /// <param name="idLibro">Id del libro a obtener</param>
-        [HttpGet]
-        [Route("findById")]
-        [Authorize]
-        public WLibro? FindById([FromQuery(Name = "idLibro")] int idLibro)
-        {
-            var libro = _context.WLibros
-                .Where(l => l.IdLibro == idLibro)
-                .Select(l => new WLibro()
-                {
-                    IdLibro = l.IdLibro,
-                    Nombre = l.Nombre,
-                    PortadaNombreImagen = l.PortadaNombreImagen,
-                    Descripcion = l.Descripcion,
-                    Contenido = l.Contenido,
-                    Vistas = l.Vistas,
-                    Estrellas = l.Estrellas,
-                    HorasLecturaEstimadas = l.HorasLecturaEstimadas,
-                    IdUsuarioAutor = l.IdUsuarioAutor,
-                    UsuarioAutor = new WUsuario()
-                    {
-                        IdUsuario = l.UsuarioAutor.IdUsuario,
-                        Nombre = l.UsuarioAutor.Nombre
-                    },
-                    Categorias = _context.WCategorias
-                                .Where(c => l.Categorias.Contains(c))
-                                .Select(c => new WCategoria(
-                                    c.IdCategoria,
-                                    c.Nombre
-                                )).ToList()
-                }).FirstOrDefault();
+        // [HttpGet]
+        // [Route("findById")]
+        // [Authorize]
+        // public WLibro? FindById([FromQuery(Name = "idLibro")] int idLibro)
+        // {
+        //     var libro = _context.WLibros
+        //         .Where(l => l.IdLibro == idLibro)
+        //         .Select(l => new WLibro()
+        //         {
+        //             IdLibro = l.IdLibro,
+        //             Nombre = l.Nombre,
+        //             PortadaNombreImagen = l.PortadaNombreImagen,
+        //             Descripcion = l.Descripcion,
+        //             Contenido = l.Contenido,
+        //             Vistas = l.Vistas,
+        //             Estrellas = l.Estrellas,
+        //             HorasLecturaEstimadas = l.HorasLecturaEstimadas,
+        //             IdUsuarioAutor = l.IdUsuarioAutor,
+        //             UsuarioAutor = new WUsuario()
+        //             {
+        //                 IdUsuario = l.UsuarioAutor.IdUsuario,
+        //                 Nombre = l.UsuarioAutor.Nombre
+        //             },
+        //             Categorias = _context.WCategorias
+        //                         .Where(c => l.Categorias.Contains(c))
+        //                         .Select(c => new WCategoria(
+        //                             c.IdCategoria,
+        //                             c.Nombre
+        //                         )).ToList()
+        //         }).FirstOrDefault();
 
-            return libro;
-        }
+        //     return libro;
+        // }
 
         /// <summary>
         /// Agregar un libro -> api/WLibro/Post
@@ -114,11 +121,11 @@ namespace Wattpad.Controllers
                     Nombre = libro.Nombre,
                     PortadaNombreImagen = libro.PortadaNombreImagen,
                     Descripcion = libro.Descripcion,
-                    Contenido = libro.Contenido,
                     Vistas = libro.Vistas,
                     Estrellas = libro.Estrellas,
                     HorasLecturaEstimadas = libro.HorasLecturaEstimadas,
                     IdUsuarioAutor = libro.IdUsuarioAutor,
+                    FechaModifica = DateTime.Now,
                 };
 
                 _context.WLibros.Add(miLibro);
@@ -160,13 +167,14 @@ namespace Wattpad.Controllers
             libroEncontrado.Nombre = libro.Nombre;
             libroEncontrado.PortadaNombreImagen = libro.PortadaNombreImagen;
             libroEncontrado.Descripcion = libro.Descripcion;
-            libroEncontrado.Contenido = libro.Contenido;
             libroEncontrado.Vistas = libro.Vistas;
             libroEncontrado.Estrellas = libro.Estrellas;
             libroEncontrado.HorasLecturaEstimadas = libro.HorasLecturaEstimadas;
             libroEncontrado.IdUsuarioAutor = libro.IdUsuarioAutor;
             libroEncontrado.UsuarioAutor = libro.UsuarioAutor;
             libroEncontrado.Categorias = libro.Categorias;
+            libroEncontrado.Capitulos = libro.Capitulos;
+            libroEncontrado.FechaModifica = DateTime.Now;
 
             _context.WLibros.Update(libroEncontrado);
             _context.SaveChanges();

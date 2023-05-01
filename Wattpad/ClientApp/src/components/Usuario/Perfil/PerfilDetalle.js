@@ -1,14 +1,11 @@
 import { useContext } from "react";
 import { WLibroContext } from "../../../context/WLibroContext";
 import { WUsuarioContext } from "../../../context/WUsuarioContext";
-import { Skeleton, Grid, Typography, Button, Divider } from "@mui/material";
+import { Skeleton, Grid, Button, Divider } from "@mui/material";
 import { Link as LinkR } from "react-router-dom";
 import TarjetaLibroForEdit from "../../Libro/Listado/TarjetaLibroForEdit";
 import IconButton from "@mui/material/IconButton";
-import FacebookOutlinedIcon from "@mui/icons-material/FacebookOutlined";
-import TwitterIcon from "@mui/icons-material/Twitter";
-import PinterestIcon from "@mui/icons-material/Pinterest";
-import EmailIcon from "@mui/icons-material/Email";
+import CompartirPerfil from "./CompartirPerfil";
 
 export default function PerfilDetalle() {
   const { userRole } = useContext(WUsuarioContext);
@@ -43,35 +40,7 @@ function LeftContent() {
 
       <Divider />
       <p style={{ marginBottom: "0" }}>COMPARTIR PERFIL</p>
-      <div>
-        <IconButton className="btnJustIcon" aria-label="facebook">
-          <FacebookOutlinedIcon
-            style={{ width: "100%", height: "100%", color: "#3b5998" }}
-          />
-        </IconButton>
-        <IconButton className="btnJustIcon" aria-label="twitter">
-          <TwitterIcon
-            style={{ width: "100%", height: "100%", color: "#55acee" }}
-          />
-        </IconButton>
-        <IconButton className="btnJustIcon" aria-label="pinterest">
-          <PinterestIcon
-            style={{ width: "100%", height: "100%", color: "#bd081c" }}
-          />
-        </IconButton>
-        <IconButton
-          className="btnJustIcon"
-          aria-label="tumblr"
-          sx={{ backgroundColor: "#35465c" }}
-        >
-          <Typography color="white">T</Typography>
-        </IconButton>
-        <IconButton className="btnJustIcon" aria-label="mail">
-          <EmailIcon
-            style={{ width: "100%", height: "100%", color: "#b333a8" }}
-          />
-        </IconButton>
-      </div>
+      <CompartirPerfil horizontalmente={true} />
     </div>
   );
 }

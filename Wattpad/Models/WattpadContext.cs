@@ -13,6 +13,7 @@ public partial class WattpadContext : DbContext {
     public virtual DbSet<WCategoria> WCategorias { get; set; } = null!;
     public virtual DbSet<WLibro> WLibros { get; set; } = null!;
     public virtual DbSet<WUsuario> WUsuarios { get; set; } = null!;
+    public virtual DbSet<WCapitulo> WCapitulos { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) {
         modelBuilder.Entity<WCategoria>(entity => {
@@ -27,15 +28,28 @@ public partial class WattpadContext : DbContext {
                 .HasColumnName("nombre");
         });
 
+        modelBuilder.Entity<WCapitulo>(entity => {
+            entity.HasKey(e => new { e.IdLibro, e.IdCapitulo }).HasName("PK_capitulos");
+
+            entity.ToTable("w_capitulos");
+
+            entity.Property(e => e.IdLibro).HasColumnName( "id_libro");
+            entity.Property(e => e.IdCapitulo).HasColumnName("id_capitulo");
+            entity.Property(e => e.Titulo)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("titulo");
+            entity.Property(e => e.Contenido)
+                .HasColumnType("text")
+                .HasColumnName("contenido");
+        });
+
         modelBuilder.Entity<WLibro>(entity => {
             entity.HasKey(e => e.IdLibro).HasName("PK_WLibro");
 
             entity.ToTable("w_libros");
 
             entity.Property(e => e.IdLibro).HasColumnName("id_libro").ValueGeneratedOnAdd();
-            entity.Property(e => e.Contenido)
-                .IsUnicode(false)
-                .HasColumnName("contenido");
             entity.Property(e => e.Descripcion)
                 .HasMaxLength(500)
                 .IsUnicode(false)
@@ -47,6 +61,9 @@ public partial class WattpadContext : DbContext {
                 .HasDefaultValueSql("((1))")
                 .HasColumnType("decimal(6, 1)")
                 .HasColumnName("horas_lectura_estimadas");
+            entity.Property(e => e.FechaModifica)
+                .HasColumnType("datetime")
+                .HasColumnName("fecha_modifica");
             entity.Property(e => e.IdUsuarioAutor).HasColumnName("id_usuario_autor");
             entity.Property(e => e.Nombre)
                 .HasMaxLength(100)
@@ -77,6 +94,10 @@ public partial class WattpadContext : DbContext {
                         j.IndexerProperty<int>("IdLibro").HasColumnName("id_libro");
                         j.IndexerProperty<int>("IdCategoria").HasColumnName("id_categoria");
                     });
+            
+            entity.HasMany(d => d.Capitulos).WithOne(p => p.Libro)
+                .HasForeignKey(d => d.IdLibro)
+                .HasConstraintName("FK_LibroCapitulos");
         });
 
         modelBuilder.Entity<WUsuario>(entity => {

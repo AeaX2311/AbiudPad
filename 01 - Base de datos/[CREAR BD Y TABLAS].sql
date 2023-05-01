@@ -1,6 +1,11 @@
 USE master
 GO
+
+/*
+USE master
+GO
 DROP DATABASE Wattpad
+*/
 
 CREATE DATABASE [Wattpad]
 GO
@@ -31,11 +36,11 @@ CREATE TABLE w_libros(
 	nombre VARCHAR(100) NOT NULL,
 	portada_nombre_imagen VARCHAR(200) NULL,
 	descripcion VARCHAR(500) NOT NULL,
-	contenido VARCHAR(MAX) NOT NULL,
 	vistas INT NOT NULL DEFAULT 0,
 	estrellas DECIMAL(2, 1) NOT NULL DEFAULT 0,
 	horas_lectura_estimadas DECIMAL(6, 1) NOT NULL DEFAULT 1,
 	id_usuario_autor INT NOT NULL,
+	fecha_modifica DATETIME NOT NULL,
 		
 	CONSTRAINT PK_WLibro PRIMARY KEY CLUSTERED(id_libro),
 	CONSTRAINT FK_IdUsuarioAutor FOREIGN KEY (id_usuario_autor) REFERENCES w_usuarios (id_usuario)
@@ -54,4 +59,16 @@ CREATE TABLE w_libro_categoria_r(
 	CONSTRAINT FK_Categoria FOREIGN KEY(id_categoria) REFERENCES w_categorias (id_categoria)
 		ON DELETE CASCADE
 		ON UPDATE CASCADE
+);
+
+CREATE TABLE w_capitulos(
+	id_capitulo INT NOT NULL,
+	id_libro INT NOT NULL,
+	titulo VARCHAR(50) NOT NULL,
+	contenido VARCHAR(MAX) NOT NULL,
+
+	CONSTRAINT PK_capitulos PRIMARY KEY (id_capitulo, id_libro),
+	CONSTRAINT FK_LibroCapitulos FOREIGN KEY(id_libro) REFERENCES w_libros (id_libro)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE,
 );

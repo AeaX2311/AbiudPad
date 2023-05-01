@@ -1,59 +1,90 @@
 ﻿.footer {
-    margin-top: 20px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    max-width: 100%;
-    padding: 21px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding: 21px;
 }
 
 .btnFooter {
-    color: black;
-    display: block;
-    font-size: 13px;
+  color: black;
+  display: block;
+  font-size: 13px;
 }
 
 .ulFooter {
-    display: flex;
-    -webkit-box-orient: horizontal;
-    -webkit-box-direction: normal;
-    -ms-flex-direction: row;
-    flex-direction: row;
-    -webkit-box-pack: center;
-    -ms-flex-pack: center;
-    justify-content: center;
-    padding: 0;
-    margin: 0 40px 8px;
-    list-style-type: none;
-    align-items: center;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0 40px 8px;
+  list-style-type: none;
+  align-items: center;
 }
 
 .ulFooter li:first-child {
-    margin-left: 0;
-
+  margin-left: 0;
 }
 .ulFooter li {
-    color: #6f6f6f;
-    font-size: 13px;
-    display: block;
-    margin-left: 16px;
+  color: #6f6f6f;
+  font-size: 13px;
+  display: block;
+  margin-left: 16px;
 }
 
 .ulFooter:hover {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .divBotones {
-    display: flex;
-    -webkit-box-orient: horizontal;
-    -webkit-box-direction: normal;
-    -ms-flex-direction: row;
-    flex-direction: row;
-    -webkit-box-pack: center;
-    -ms-flex-pack: center;
-    justify-content: center;
-    padding: 0;
-    margin: 0 40px 8px;
-    list-style-type: none;
-    align-items: center;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0 40px 8px;
+  list-style-type: none;
+  align-items: center;
+}
+
+.funbar {
+  position: fixed;
+  top: 54px;
+  width: 97%;
+  height: 60px;
+  z-index: 1020;
+  padding: 20px 30px 0px 30px;
+  background-color: #fff;
+  border-bottom: 2px solid #eee;
+}
+
+.progressBarContainer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+.progressBar {
+  float: left;
+  width: 0.5%;
+  background-color: #00b2b2;
+  height: 6.5px;
+  transition: width 0.2s ease-in;
+}
+
+.funbarButtons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
