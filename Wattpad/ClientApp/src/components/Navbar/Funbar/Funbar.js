@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import Progressbar from "./Progressbar";
-import { Button } from "@mui/material";
 import BotonCapitulos from "../../Libro/Leer/BotonCapitulos";
+import VotarLibro from "../../Libro/Agregar/VotarLibro";
+import AgregarALista from "../../Libro/Agregar/AgregarALista";
 
-export default function Funbar({ libro }) {
+export default function Funbar({ libro, selectedIdCapitulo }) {
   const [progress, setProgress] = useState(0.5);
 
   useEffect(() => {
@@ -26,8 +27,11 @@ export default function Funbar({ libro }) {
   return (
     <div className="funbar">
       <div className="funbarButtons">
-        <BotonCapitulos libro={libro} />
-        <Button>dsfd</Button>
+        <BotonCapitulos libro={libro} selectedIdCapitulo={selectedIdCapitulo}/>
+        <div>
+          <AgregarALista />
+          <VotarLibro />
+        </div>
       </div>
       <div className="progressBarContainer">
         <Progressbar progress={progress} />

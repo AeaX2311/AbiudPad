@@ -118,3 +118,27 @@
   font-weight: 400;
   color: #6f6f6f;
 }
+
+.btnVotar {
+  font-weight: 600;
+  font-size: 16px;
+  color: #e64809 !important;
+  border-radius: 0;
+}
+
+.btnVotar:hover {
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.btnAgregarLista {
+  color: #fff !important;
+  background-color: #ff6122 !important;
+  border-color: transparent !important;
+  padding: 5px 15px !important;
+  line-height: 18px !important;
+  border-radius: 6px !important;
+  margin: 3px 15px !important;
+  width: 46px;
+  height: 41px;
+}

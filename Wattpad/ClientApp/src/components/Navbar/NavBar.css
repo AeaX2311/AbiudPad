@@ -60,10 +60,10 @@
 .funbar {
   position: fixed;
   top: 54px;
-  width: 100%;
+  width: 97%;
   height: 60px;
   z-index: 1020;
-  padding: 6px 30px;
+  padding: 20px 30px 0px 30px;
   background-color: #fff;
   border-bottom: 2px solid #eee;
 }
@@ -84,6 +84,7 @@
 }
 
 .funbarButtons {
-    display: flex;
-    justify-content: space-between;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
