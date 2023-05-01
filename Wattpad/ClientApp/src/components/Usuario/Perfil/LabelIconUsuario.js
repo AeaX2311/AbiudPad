@@ -32,7 +32,7 @@ export default function LabelIconUsuario({ usuario, esEncabezado }) {
     <>
       {usuario ? (
         <IconButton
-          onClick={esEncabezado ? () => {} : handleOpenUserMenu}
+          onClick={esEncabezado ? handleOpenUserMenu : () => {}}
           sx={{ p: 0 }}
         >
           <Avatar>{usuario.nombre[0]}</Avatar>

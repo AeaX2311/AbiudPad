@@ -171,9 +171,13 @@ namespace Wattpad.Controllers
             libroEncontrado.Estrellas = libro.Estrellas;
             libroEncontrado.HorasLecturaEstimadas = libro.HorasLecturaEstimadas;
             libroEncontrado.IdUsuarioAutor = libro.IdUsuarioAutor;
-            libroEncontrado.UsuarioAutor = libro.UsuarioAutor;
-            libroEncontrado.Categorias = libro.Categorias;
-            libroEncontrado.Capitulos = libro.Capitulos;
+
+
+            var categorias = _context.WCategorias
+                    .Where(c => libro.Categorias.Contains(c))
+                    .ToList();
+
+            libroEncontrado.Categorias = categorias;
             libroEncontrado.FechaModifica = DateTime.Now;
 
             _context.WLibros.Update(libroEncontrado);

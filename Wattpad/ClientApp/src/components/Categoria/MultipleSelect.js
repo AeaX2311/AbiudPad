@@ -6,11 +6,19 @@ import Select from "@mui/material/Select";
 import Chip from "@mui/material/Chip";
 import { WCategoriaContext } from "../../context/WCategoriaContext";
 
-export default function CategoriasMultipleSelect({ onChangeCategorias }) {
+export default function CategoriasMultipleSelect({
+  categoriasSelecteds,
+  onChangeCategorias,
+}) {
   const { categorias } = useContext(WCategoriaContext);
   const [categoriasSelected, setCategoriasSelected] = useState([]);
 
   const categoriasList = categorias.map((categoria) => categoria.nombre);
+
+  useEffect(() => {
+    if(!categoriasSelecteds) return;
+    setCategoriasSelected(categoriasSelecteds);
+  }, [categoriasSelecteds]);
 
   useEffect(() => {
     onChangeCategorias(categoriasSelected);

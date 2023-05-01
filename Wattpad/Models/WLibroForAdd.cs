@@ -8,8 +8,6 @@ public class WLibroForAdd
 
     public string Descripcion { get; set; } = null!;
 
-    public string Contenido { get; set; } = null!;
-
     public int Vistas { get; set; }
 
     public decimal Estrellas { get; set; }

@@ -18,7 +18,6 @@ const modeloLibro = {
   nombre: "",
   portadaNombreImagen: "",
   descripcion: "",
-  contenido: "",
   vistas: 0,
   estrellas: 0,
   horasLecturaEstimadas: 0,
@@ -60,8 +59,6 @@ export default function AgregarLibro() {
       throw new Error("La descripcion del libro no puede estar vacia");
     if (libro.categorias.length < 3)
       throw new Error("El libro debe tener al menos 3 categorias");
-    if (libro.contenido === "")
-      throw new Error("El contenido del libro no puede estar vacio");
     if (file === null) 
       throw new Error("El libro debe contener una portada.");
     if (exists(libro.nombre))
@@ -166,17 +163,7 @@ export default function AgregarLibro() {
             <h3 className="h3Form">Categorías</h3>
             <CategoriasMultipleSelect onChangeCategorias={onChangeCategorias} />
 
-            <h3 className="h3Form">Contenido</h3>
-            <TextareaAutosize
-              placeholder="Preludio o introduccion al libro.."
-              minRows={40}
-              style={{ width: "100%" }}
-              value={libro.contenido}
-              onChange={(e) => handleChangeLibro(e)}
-              name="contenido"
-            />
-
-            <Button onClick={handleSubmitForm}>Crear libro</Button>
+            <Button onClick={handleSubmitForm} type="button">Crear libro</Button>
           </Item>
         </Grid>
       </Grid>

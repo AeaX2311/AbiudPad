@@ -9,6 +9,8 @@ import Libreria from "../../Configuracion/Libreria";
 import Ayuda from "../../Configuracion/Ayuda";
 import Configuraciones from "../../Configuracion/Configuraciones";
 import LeerCapitulo from "../../Libro/Leer/LeerCapitulo";
+import EditarLibro from "../../Libro/Editar/EditarLibro";
+import VerMisHistorias from "../../Libro/Editar/VerMisHistorias";
 
 export const rutasProtegidas = [
   {
@@ -77,4 +79,16 @@ export const rutasProtegidas = [
     withAutorRol: false,
     container: false,
   },
+  {
+    path: "/EditarLibro/:idLibro",
+    component: <EditarLibro />,
+    withAutorRol: true,
+    container: true,
+  },
+  {
+    path: "/VerMisHistorias",
+    component: <VerMisHistorias/>,
+    withAutorRol: true,
+    container: true,
+  }
 ];
