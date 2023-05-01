@@ -31,7 +31,10 @@ export default function LabelIconUsuario({ usuario, esEncabezado }) {
   return (
     <>
       {usuario ? (
-        <IconButton onClick={esEncabezado && handleOpenUserMenu} sx={{ p: 0 }}>
+        <IconButton
+          onClick={esEncabezado ? () => {} : handleOpenUserMenu}
+          sx={{ p: 0 }}
+        >
           <Avatar>{usuario.nombre[0]}</Avatar>
           <Typography
             variant="subtitle1"

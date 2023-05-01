@@ -31,14 +31,14 @@ export default function TarjetaLibro({ libro, multiplicador }) {
             <DetalleLibroDialog libro={libro} />
           ) : (
             <LinkR
-              to={"/DetalleLibro/" + libro.idLibro}
+              to={`/DetalleLibro/${libro.idLibro}`}
               className="btnLinkEncabezado"
             >
               {libro.nombre}
             </LinkR>
           )}
 
-          <LinkAutor autor={libro.usuarioAutor} />
+          <LinkAutor autor={libro.usuarioAutor} onClick={() => {}} />
 
           <PropiedadesLibroStack libro={libro} />
 
