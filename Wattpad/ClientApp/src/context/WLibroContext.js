@@ -113,8 +113,8 @@ export function WLibroContextProvider(props) {
 
   /**
    * Obtiene los libros que pertenecen a un autor
-   * @param {Int16Array} idAutor 
-   * @returns 
+   * @param {Int16Array} idAutor
+   * @returns
    */
   function findByAutor(idAutor) {
     try {
@@ -124,15 +124,30 @@ export function WLibroContextProvider(props) {
     }
   }
 
+  /**
+   * Obtiene el id del siguiente capitulo de un libro
+   * @param {WLibro} libro
+   * @param {Int16Array} idCapitulo
+   * @returns ID del siguiente capitulo, null si no existe
+   */
+  function findNextCap(libro, idCapitulo) {
+    try {
+      return libro.capitulos[parseInt(idCapitulo)].idCapitulo;
+    } catch (error) {
+      return null;
+    }
+  }
+
   return (
     <WLibroContext.Provider
       value={{
         findByCategoria,
         findByAutor,
+        findById,
+        findNextCap,
         addLibro,
         addPortada,
         updateLibro,
-        findById,
         exists,
       }}
     >

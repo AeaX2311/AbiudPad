@@ -8,6 +8,17 @@
   margin-top: 40px !important;
 }
 
+.btnLeerSiguiente {
+  background-color: black !important;
+  color: white !important;
+  width: 100%;
+  box-shadow: none !important;
+  border-color: white !important;
+  margin-top: 40px !important;
+  border-radius: 20px !important;
+  height: 40px;
+}
+
 .btnLeerRight {
   background-color: black !important;
   color: white !important;

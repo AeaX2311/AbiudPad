@@ -35,7 +35,7 @@ export default function LeerCapitulo() {
     <>
       {capitulo ? (
         <>
-          <Funbar libro={libro} selectedIdCapitulo={capitulo.idCapitulo}/>
+          <Funbar libro={libro} selectedIdCapitulo={capitulo.idCapitulo} />
           <center>
             <div
               style={{ background: "#9f8c8c", width: "100%", height: "340px" }}
