@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Primitives;
 using Wattpad.Models;
 
 namespace Wattpad.Controllers
@@ -109,7 +111,7 @@ namespace Wattpad.Controllers
         /// <param name="libro">Libro a agregar</param>
         [HttpPost]
         [Authorize(Roles = "A")]
-        public IActionResult Post([FromBody] WLibroForAdd libro)
+        public IActionResult Post([FromBody] WLibroForAPI libro)
         {
             try
             {
@@ -154,36 +156,45 @@ namespace Wattpad.Controllers
         /// <param name="libro">Libro con los datos actualizados</param>
         [HttpPut]
         [Authorize(Roles = "A")]
-        public IActionResult Put([FromBody] WLibro libro)
+        public IActionResult Put([FromBody] WLibroForAPI libro)
         {
             if (libro == null)
                 return BadRequest(new { mensaje = "Libro no puede ser nulo." });
 
-            var libroEncontrado = _context.WLibros.FirstOrDefault(l => l.IdLibro == libro.IdLibro);
+            if (Request.Headers.TryGetValue("idLibro", out StringValues headerValues))
+            {
+                int idLibro = int.Parse(headerValues.FirstOrDefault() ?? "0");
+                var libroEncontrado = _context.WLibros
+                    .Include(l => l.Categorias)
+                    .FirstOrDefault(l => l.IdLibro == idLibro);
 
-            if (libroEncontrado == null)
-                return NotFound(new { mensaje = "Libro no encontrado." });
+                if (libroEncontrado == null)
+                    return NotFound(new { mensaje = "Libro no encontrado." });
 
-            libroEncontrado.Nombre = libro.Nombre;
-            libroEncontrado.PortadaNombreImagen = libro.PortadaNombreImagen;
-            libroEncontrado.Descripcion = libro.Descripcion;
-            libroEncontrado.Vistas = libro.Vistas;
-            libroEncontrado.Estrellas = libro.Estrellas;
-            libroEncontrado.HorasLecturaEstimadas = libro.HorasLecturaEstimadas;
-            libroEncontrado.IdUsuarioAutor = libro.IdUsuarioAutor;
+                libroEncontrado.Nombre = libro.Nombre;
+                libroEncontrado.PortadaNombreImagen = libro.PortadaNombreImagen;
+                libroEncontrado.Descripcion = libro.Descripcion;
+                libroEncontrado.Vistas = libro.Vistas;
+                libroEncontrado.Estrellas = libro.Estrellas;
+                libroEncontrado.HorasLecturaEstimadas = libro.HorasLecturaEstimadas;
+                libroEncontrado.IdUsuarioAutor = libro.IdUsuarioAutor;
 
+                var categorias = _context.WCategorias
+                        .Where(c => libro.Categorias.Contains(c.Nombre))
+                        .ToList();
 
-            var categorias = _context.WCategorias
-                    .Where(c => libro.Categorias.Contains(c))
-                    .ToList();
+                libroEncontrado.Categorias = categorias;
 
-            libroEncontrado.Categorias = categorias;
-            libroEncontrado.FechaModifica = DateTime.Now;
+                _context.WLibros.Update(libroEncontrado);
+                _context.SaveChanges();
 
-            _context.WLibros.Update(libroEncontrado);
-            _context.SaveChanges();
+                return Ok(new { mensaje = "Libro actualizado." });
+            }
+            else
+            {
+                return BadRequest(new { mensaje = "No se ha enviado el id del libro." });
+            }
 
-            return Ok(libroEncontrado);
         }
 
         /// <summary>

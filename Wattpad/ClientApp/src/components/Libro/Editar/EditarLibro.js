@@ -15,6 +15,7 @@ import { WLibroContext } from "../../../context/WLibroContext";
 import ErrorAlert from "../../Alertas/ErrorAlert";
 
 const modeloLibro = {
+  idLibro: 0,
   nombre: "",
   portadaNombreImagen: "",
   descripcion: "",
@@ -46,9 +47,8 @@ export default function EditarLibro() {
         if (libro.idUsuarioAutor !== usuarioAutentificado.idUsuario)
           throw new Error("No tienes permisos para editar este libro.");
 
-        //Setear portada
-        // const portada = await getPortada(libro.portadaNombreImagen);
         const ml = {
+          idLibro: libro.idLibro,
           nombre: libro.nombre,
           portadaNombreImagen: libro.portadaNombreImagen,
           descripcion: libro.descripcion,
@@ -90,7 +90,6 @@ export default function EditarLibro() {
       throw new Error("La descripcion del libro no puede estar vacia");
     if (libro.categorias.length < 3)
       throw new Error("El libro debe tener al menos 3 categorias");
-    if (file === null) throw new Error("El libro debe contener una portada.");
     if (exists(libro.nombre))
       throw new Error("Ya existe un libro con el mismo titulo.");
   }
@@ -105,7 +104,7 @@ export default function EditarLibro() {
 
   async function guardarImagenPortada() {
     try {
-      addPortada(file, libroForSave.nombre);
+      if (file) addPortada(file, libroForSave.nombre);
     } catch (error) {
       throw new Error("No se pudo guardar la imagen: " + error.message);
     }
@@ -137,7 +136,9 @@ export default function EditarLibro() {
 
       //Setear datos por defecto
       const idAutor = usuarioAutentificado.idUsuario;
-      const nombreImagen = libro.nombre + "." + file.name.split(".").pop();
+      const nombreImagen = file
+        ? libro.nombre + "." + file.name.split(".").pop()
+        : libro.portadaNombreImagen;
 
       //De aqui te mueves al useEffect
       setLibroForSave({
@@ -160,7 +161,10 @@ export default function EditarLibro() {
           <Grid container spacing={1} columns={{ xs: 1, sm: 3, md: 3 }}>
             <Grid item xs={1} sm={1} md={1}>
               <Item>
-                <ImageUpload currentFile={libro.portadaNombreImagen} onChangeFile={onChangeFile} />
+                <ImageUpload
+                  currentFile={libro.portadaNombreImagen}
+                  onChangeFile={onChangeFile}
+                />
               </Item>
             </Grid>
             <Grid item xs={1} sm={2} md={2}>

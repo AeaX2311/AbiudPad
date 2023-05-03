@@ -49,9 +49,11 @@ export function WLibroContextProvider(props) {
   async function updateLibro(libro) {
     try {
       const result = await makeApiAuthenticatedRequest(
-        `WLibro/${libro.idLibro}`,
+        `WLibro`,
         "PUT",
-        JSON.stringify(libro)
+        JSON.stringify(libro),
+        "application/json; charset=UTF-8",
+        { idLibro: libro.idLibro }
       );
 
       setLibros([...libros, result]);

@@ -1,6 +1,6 @@
 namespace Wattpad.Models;
 
-public class WLibroForAdd
+public class WLibroForAPI
 {
     public string? Nombre { get; set; } = null!;
 
