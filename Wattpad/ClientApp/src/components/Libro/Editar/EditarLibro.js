@@ -1,11 +1,9 @@
-import "../Libro.css";
 import "../../Usuario/Usuario.css";
 import { useState, useContext, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { WUsuarioContext } from "../../../context/WUsuarioContext";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
 import TextareaAutosize from "@mui/base/TextareaAutosize";
 import Grid from "@mui/material/Grid";
 import Item from "@mui/material/Grid";
@@ -13,30 +11,21 @@ import ImageUpload from "../../Image/ImageUpload";
 import CategoriasMultipleSelect from "../../Categoria/MultipleSelect";
 import { WLibroContext } from "../../../context/WLibroContext";
 import ErrorAlert from "../../Alertas/ErrorAlert";
-
-const modeloLibro = {
-  idLibro: 0,
-  nombre: "",
-  portadaNombreImagen: "",
-  descripcion: "",
-  vistas: 0,
-  estrellas: 0,
-  horasLecturaEstimadas: 0,
-  categorias: [],
-  idUsuarioAutor: 0,
-};
+import PropTypes from "prop-types";
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
+import Typography from "@mui/material/Typography";
+import Box from "@mui/material/Box";
+import TabPanel from "./Tabs/TabPanel";
+import TabController from "./Tabs/TabController";
+import { Skeleton } from "@mui/material";
 
 export default function EditarLibro() {
   const { idLibro } = useParams();
-
-  const navigate = useNavigate();
+  const { findById } = useContext(WLibroContext);
   const { usuarioAutentificado } = useContext(WUsuarioContext);
-  const { updateLibro, addPortada, exists, findById } =
-    useContext(WLibroContext);
+
   const [libro, setLibro] = useState(modeloLibro);
-  const [libroForSave, setLibroForSave] = useState(null);
-  const [file, setFile] = useState(null);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
     const getLibro = async () => {
@@ -65,155 +54,35 @@ export default function EditarLibro() {
     getLibro();
   }, [idLibro]);
 
-  function handleChangeLibro(e) {
-    setLibro({
-      ...libro,
-      [e.target.name]: e.target.value,
-    });
-  }
-
-  const onChangeFile = (newFile) => {
-    setFile(newFile);
-  };
-
-  const onChangeCategorias = (newCategorias) => {
-    setLibro({
-      ...libro,
-      categorias: newCategorias,
-    });
-  };
-
-  async function validarDatosLibro() {
-    if (libro.nombre === "")
-      throw new Error("El nombre del libro no puede estar vacio");
-    if (libro.descripcion === "")
-      throw new Error("La descripcion del libro no puede estar vacia");
-    if (libro.categorias.length < 3)
-      throw new Error("El libro debe tener al menos 3 categorias");
-    if (exists(libro.nombre))
-      throw new Error("Ya existe un libro con el mismo titulo.");
-  }
-
-  async function guardarLibro() {
-    try {
-      await updateLibro(libroForSave);
-    } catch (error) {
-      throw new Error("No se pudo crear el libro: " + error.message);
-    }
-  }
-
-  async function guardarImagenPortada() {
-    try {
-      if (file) addPortada(file, libroForSave.nombre);
-    } catch (error) {
-      throw new Error("No se pudo guardar la imagen: " + error.message);
-    }
-  }
-
-  ////Guardara el libro y la imagen de portada
-  useEffect(() => {
-    if (libroForSave === null) return;
-
-    const guardarTodo = async () => {
-      try {
-        await guardarLibro();
-        await guardarImagenPortada();
-        //Redireccionar al perfil del usuario
-        navigate("/Perfil");
-      } catch (error) {
-        setError(error.message);
-      }
-    };
-
-    guardarTodo();
-  }, [libroForSave]);
-
-  async function handleSubmitForm(e) {
-    e.preventDefault();
-
-    try {
-      await validarDatosLibro();
-
-      //Setear datos por defecto
-      const idAutor = usuarioAutentificado.idUsuario;
-      const nombreImagen = file
-        ? libro.nombre + "." + file.name.split(".").pop()
-        : libro.portadaNombreImagen;
-
-      //De aqui te mueves al useEffect
-      setLibroForSave({
-        ...libro,
-        idUsuarioAutor: idAutor,
-        horasLecturaEstimadas: 1,
-        vistas: 0,
-        estrellas: 0,
-        portadaNombreImagen: nombreImagen,
-      });
-    } catch (error) {
-      setError(error.message);
-    }
-  }
-
-  return (
+  return libro.idLibro ? (
+    <Grid container spacing={1} columns={{ xs: 1, sm: 3, md: 3 }}>
+      <Grid item xs={1} sm={1} md={1}>
+        <Item>
+          <ImageUpload
+            currentFile={libro.portadaNombreImagen}
+            onChangeFile={() => {}}
+          />
+        </Item>
+      </Grid>
+      <Grid item xs={1} sm={2} md={2}>
+        <TabController libro={libro} />
+      </Grid>
+    </Grid>
+  ) : (
     <>
-      {libro ? (
-        <div id="formEditarLibro">
-          <Grid container spacing={1} columns={{ xs: 1, sm: 3, md: 3 }}>
-            <Grid item xs={1} sm={1} md={1}>
-              <Item>
-                <ImageUpload
-                  currentFile={libro.portadaNombreImagen}
-                  onChangeFile={onChangeFile}
-                />
-              </Item>
-            </Grid>
-            <Grid item xs={1} sm={2} md={2}>
-              <Item>
-                <Typography variant="h2" component="h2">
-                  Editar libro
-                </Typography>
-
-                <h3 className="h3Form">Nombre libro</h3>
-                <TextField
-                  name="nombre"
-                  type="text"
-                  fullWidth
-                  value={libro.nombre}
-                  onChange={(e) => handleChangeLibro(e)}
-                  placeholder="Sin titulo"
-                  size="small"
-                />
-
-                <h3 className="h3Form">Descripción</h3>
-                <TextareaAutosize
-                  name="descripcion"
-                  minRows={5}
-                  type="text"
-                  style={{ width: "100%" }}
-                  placeholder="Sin descripcion"
-                  value={libro.descripcion}
-                  onChange={(e) => handleChangeLibro(e)}
-                  size="small"
-                />
-
-                <h3 className="h3Form">Categorías</h3>
-                <CategoriasMultipleSelect
-                  categoriasSelecteds={libro.categorias}
-                  onChangeCategorias={onChangeCategorias}
-                />
-
-                <Button onClick={handleSubmitForm} type="button">
-                  Guardar cambios
-                </Button>
-              </Item>
-            </Grid>
-          </Grid>
-
-          <ErrorAlert message={error} />
-        </div>
-      ) : (
-        <>CVdsfj</>
-      )}
+      <h1>No encontrado:/</h1>
     </>
   );
 }
+
+const modeloLibro = {
+  idLibro: 0,
+  nombre: "",
+  portadaNombreImagen: "",
+  descripcion: "",
+  vistas: 0,
+  estrellas: 0,
+  horasLecturaEstimadas: 0,
+  categorias: [],
+  idUsuarioAutor: 0,
+};

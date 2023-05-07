@@ -59,7 +59,8 @@ export function WLibroContextProvider(props) {
         { idLibro: libro.idLibro }
       );
 
-      setLibros([...libros, result]);
+      const index = libros.findIndex((l) => l.idLibro === result.idLibro);
+      libros[index] = result;
     } catch (error) {
       throw new Error(error.message);
     }
