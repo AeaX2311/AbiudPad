@@ -59,15 +59,14 @@ export default function AgregarLibro() {
       throw new Error("La descripcion del libro no puede estar vacia");
     if (libro.categorias.length < 3)
       throw new Error("El libro debe tener al menos 3 categorias");
-    if (file === null) 
-      throw new Error("El libro debe contener una portada.");
+    if (file === null) throw new Error("El libro debe contener una portada.");
     if (exists(libro.nombre))
       throw new Error("Ya existe un libro con el mismo titulo.");
   }
 
   async function guardarLibro() {
     try {
-      addLibro(libroForSave);
+      return await addLibro(libroForSave);
     } catch (error) {
       throw new Error("No se pudo crear el libro: " + error.message);
     }
@@ -75,7 +74,7 @@ export default function AgregarLibro() {
 
   async function guardarImagenPortada() {
     try {
-      addPortada(file, libroForSave.nombre);
+      await addPortada(file, libroForSave.nombre);
     } catch (error) {
       throw new Error("No se pudo guardar la imagen: " + error.message);
     }
@@ -87,11 +86,16 @@ export default function AgregarLibro() {
 
     const guardarTodo = async () => {
       try {
-        await guardarLibro();
+        const idLibroCreado = await guardarLibro();
         await guardarImagenPortada();
+
         //Redireccionar al perfil del usuario
-        navigate("/Perfil");
+        setTimeout(() => {
+console.log("idLibroCreado: ", idLibroCreado);
+        navigate(`/AgregarCapitulo/${idLibroCreado}`);
+        }, 3000);
       } catch (error) {
+        console.log("Error al guardar todo: ", error.message);
         setError(error.message);
       }
     };
@@ -163,12 +167,14 @@ export default function AgregarLibro() {
             <h3 className="h3Form">Categorías</h3>
             <CategoriasMultipleSelect onChangeCategorias={onChangeCategorias} />
 
-            <Button onClick={handleSubmitForm} type="button">Crear libro</Button>
+            <Button onClick={handleSubmitForm} type="button">
+              Crear libro
+            </Button>
           </Item>
         </Grid>
       </Grid>
 
-      <ErrorAlert message={error}/>
+      <ErrorAlert message={error} />
     </div>
   );
 }

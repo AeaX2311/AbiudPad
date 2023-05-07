@@ -27,6 +27,7 @@ export function WLibroContextProvider(props) {
   /**
    * Agrega un nuevo libro a la lista de libros
    * @param {WLibro} libro
+   * @returns id del libro creado
    */
   async function addLibro(libro) {
     try {
@@ -37,6 +38,8 @@ export function WLibroContextProvider(props) {
       );
 
       setLibros([...libros, result]);
+
+      return result.idLibro;
     } catch (error) {
       throw new Error(error.message);
     }
@@ -72,12 +75,15 @@ export function WLibroContextProvider(props) {
       const formData = new FormData();
       formData.append("image", image);
       formData.append("title", name);
+
       await makeApiAuthenticatedRequest(
         "WLibro/SubirImagen",
         "POST",
         formData,
         ""
       );
+
+      return true;
     } catch (error) {
       throw new Error(error.message);
     }

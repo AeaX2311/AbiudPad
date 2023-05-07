@@ -96,7 +96,7 @@ export default function EditarLibro() {
 
   async function guardarLibro() {
     try {
-      updateLibro(libroForSave);
+      await updateLibro(libroForSave);
     } catch (error) {
       throw new Error("No se pudo crear el libro: " + error.message);
     }

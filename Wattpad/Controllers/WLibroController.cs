@@ -67,48 +67,11 @@ namespace Wattpad.Controllers
         }
 
         /// <summary>
-        /// Obtener un libro por su id -> api/WLibro/findById?idLibro=1
-        /// </summary>
-        /// <param name="idLibro">Id del libro a obtener</param>
-        // [HttpGet]
-        // [Route("findById")]
-        // [Authorize]
-        // public WLibro? FindById([FromQuery(Name = "idLibro")] int idLibro)
-        // {
-        //     var libro = _context.WLibros
-        //         .Where(l => l.IdLibro == idLibro)
-        //         .Select(l => new WLibro()
-        //         {
-        //             IdLibro = l.IdLibro,
-        //             Nombre = l.Nombre,
-        //             PortadaNombreImagen = l.PortadaNombreImagen,
-        //             Descripcion = l.Descripcion,
-        //             Contenido = l.Contenido,
-        //             Vistas = l.Vistas,
-        //             Estrellas = l.Estrellas,
-        //             HorasLecturaEstimadas = l.HorasLecturaEstimadas,
-        //             IdUsuarioAutor = l.IdUsuarioAutor,
-        //             UsuarioAutor = new WUsuario()
-        //             {
-        //                 IdUsuario = l.UsuarioAutor.IdUsuario,
-        //                 Nombre = l.UsuarioAutor.Nombre
-        //             },
-        //             Categorias = _context.WCategorias
-        //                         .Where(c => l.Categorias.Contains(c))
-        //                         .Select(c => new WCategoria(
-        //                             c.IdCategoria,
-        //                             c.Nombre
-        //                         )).ToList()
-        //         }).FirstOrDefault();
-
-        //     return libro;
-        // }
-
-        /// <summary>
         /// Agregar un libro -> api/WLibro/Post
         /// Solo los autores pueden agregar libros.
         /// </summary>
         /// <param name="libro">Libro a agregar</param>
+        /// <returns>libro agregado</returns>
         [HttpPost]
         [Authorize(Roles = "A")]
         public IActionResult Post([FromBody] WLibroForAPI libro)
@@ -140,7 +103,8 @@ namespace Wattpad.Controllers
                 miLibro.Categorias = categorias;
                 _context.WLibros.Update(miLibro);
                 _context.SaveChanges();
-
+        
+                libro.IdLibro = miLibro.IdLibro;
                 return Ok(libro);
             }
             catch (Exception e)
