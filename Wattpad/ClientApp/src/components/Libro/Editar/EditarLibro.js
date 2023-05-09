@@ -1,24 +1,12 @@
 import "../../Usuario/Usuario.css";
 import { useState, useContext, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { WUsuarioContext } from "../../../context/WUsuarioContext";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
-import TextareaAutosize from "@mui/base/TextareaAutosize";
 import Grid from "@mui/material/Grid";
 import Item from "@mui/material/Grid";
 import ImageUpload from "../../Image/ImageUpload";
-import CategoriasMultipleSelect from "../../Categoria/MultipleSelect";
 import { WLibroContext } from "../../../context/WLibroContext";
-import ErrorAlert from "../../Alertas/ErrorAlert";
-import PropTypes from "prop-types";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import TabPanel from "./Tabs/TabPanel";
 import TabController from "./Tabs/TabController";
-import { Skeleton } from "@mui/material";
 
 export default function EditarLibro() {
   const { idLibro } = useParams();
@@ -46,6 +34,7 @@ export default function EditarLibro() {
           horasLecturaEstimadas: libro.horasLecturaEstimadas,
           categorias: libro.categorias.map((c) => c.nombre),
           idUsuarioAutor: libro.idUsuarioAutor,
+          capitulos: libro.capitulos,
         };
 
         setLibro(ml);
@@ -61,6 +50,7 @@ export default function EditarLibro() {
           <ImageUpload
             currentFile={libro.portadaNombreImagen}
             onChangeFile={() => {}}
+            clickable={false}
           />
         </Item>
       </Grid>

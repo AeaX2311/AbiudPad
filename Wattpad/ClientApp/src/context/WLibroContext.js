@@ -147,6 +147,82 @@ export function WLibroContextProvider(props) {
     }
   }
 
+  /**
+   * Obtiene un capitulo de un libro
+   * @param {Int16Array} idLibro
+   * @param {Int16Array} idCapitulo
+   * @returns WCapitulo
+   */
+  function findCap(idLibro, idCapitulo) {
+    try {
+      return findById(idLibro).capitulos.find(
+        (capitulo) => capitulo.idCapitulo == idCapitulo
+      );
+    } catch (error) {
+      return null;
+    }
+  }
+
+  /**
+   * Actualiza un capitulo de un libro
+   * @param {WCapituloForAPI} capitulo
+   */
+  function updateCap(capitulo) {
+    try {
+      makeApiAuthenticatedRequest(
+        "WLibro/UpdateCapitulo",
+        "PUT",
+        JSON.stringify(capitulo)
+      );
+
+      const libro = findById(capitulo.idLibro.toString());
+      const index = libro.capitulos.findIndex(
+        (cap) => cap.idCapitulo === capitulo.idCapitulo
+      );
+      libro.capitulos[index].titulo = capitulo.titulo;
+      libro.capitulos[index].contenido = capitulo.contenido;
+    } catch (error) {
+      throw new Error(error.message);
+    }
+  }
+
+  /**
+   * Agrega un nuevo capitulo a un libro
+   * @param {WCapituloForAPI} capitulo
+   */
+  async function addCap(capitulo) {
+    try {
+      const result = await makeApiAuthenticatedRequest(
+        "WLibro/AddCapitulo",
+        "POST",
+        JSON.stringify(capitulo)
+      );
+
+      const libro = findById(capitulo.idLibro.toString());
+      libro.capitulos.push(result);
+    } catch (error) {
+      throw new Error(error.message);
+    }
+  }
+
+  function deleteCap(capitulo) {
+    try {
+      makeApiAuthenticatedRequest(
+        "WLibro/DeleteCapitulo",
+        "DELETE",
+        JSON.stringify(capitulo)
+      );
+
+      const libro = findById(capitulo.idLibro.toString());
+      const index = libro.capitulos.findIndex(
+        (cap) => cap.idCapitulo === capitulo.idCapitulo
+      );
+      libro.capitulos.splice(index, 1);
+    } catch (error) {
+      throw new Error(error.message);
+    }
+  }
+
   return (
     <WLibroContext.Provider
       value={{
@@ -154,10 +230,14 @@ export function WLibroContextProvider(props) {
         findByAutor,
         findById,
         findNextCap,
+        findCap,
         addLibro,
         addPortada,
+        addCap,
         updateLibro,
+        updateCap,
         exists,
+        deleteCap,
       }}
     >
       {props.children}

@@ -91,8 +91,7 @@ export default function AgregarLibro() {
 
         //Redireccionar al perfil del usuario
         setTimeout(() => {
-console.log("idLibroCreado: ", idLibroCreado);
-        navigate(`/AgregarCapitulo/${idLibroCreado}`);
+          navigate(`/AgregarCapitulo/${idLibroCreado}`);
         }, 3000);
       } catch (error) {
         console.log("Error al guardar todo: ", error.message);

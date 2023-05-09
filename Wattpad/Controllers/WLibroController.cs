@@ -103,7 +103,7 @@ namespace Wattpad.Controllers
                 miLibro.Categorias = categorias;
                 _context.WLibros.Update(miLibro);
                 _context.SaveChanges();
-        
+
                 libro.IdLibro = miLibro.IdLibro;
                 return Ok(libro);
             }
@@ -209,5 +209,84 @@ namespace Wattpad.Controllers
             return Ok(new { mensaje = "Imagen guardada correctamente" });
         }
 
+        /// <summary>
+        /// Actualiza un capitulo de un libro -> api/WLibro/UpdateCapitulo
+        /// </summary>
+        /// <param name="idLibro">Id del libro que se quiere obtener</param>
+        [HttpPut]
+        [Route("UpdateCapitulo")]
+        [Authorize(Roles = "A")]
+        public IActionResult UpdateCapitulo([FromBody] WCapituloForAPI capitulo)
+        {
+            if (capitulo == null)
+                return BadRequest(new { mensaje = "Capitulo no puede ser nulo." });
+
+            var capituloEncontrado = _context.WCapitulos
+                .FirstOrDefault(c => c.IdCapitulo == capitulo.IdCapitulo && c.IdLibro == capitulo.IdLibro);
+
+            if (capituloEncontrado == null)
+                return NotFound(new { mensaje = "Capitulo no encontrado." });
+
+            capituloEncontrado.Titulo = capitulo.Titulo;
+            capituloEncontrado.Contenido = capitulo.Contenido;
+
+            _context.WCapitulos.Update(capituloEncontrado);
+            _context.SaveChanges();
+
+            return Ok(new { mensaje = "Capitulo actualizado." });
+        }
+
+        /// <summary>
+        /// Agrega un nuevo capitulo a un libro -> api/WLibro/AddCapitulo
+        /// </summary>
+        /// <param name="capitulo">capitulo</param>        
+        [HttpPost]
+        [Route("AddCapitulo")]
+        [Authorize(Roles = "A")]
+        public IActionResult AddCapitulo([FromBody] WCapituloForAPI capitulo)
+        {
+            if (capitulo == null)
+                return BadRequest(new { mensaje = "Capitulo no puede ser nulo." });
+
+
+            var idCapitulo = _context.WCapitulos
+                .Where(c => c.IdLibro == capitulo.IdLibro)
+                .Select(c => c.IdCapitulo)
+                .Max() ?? 0;
+
+            var miCapitulo = new WCapitulo
+            {
+                IdLibro = capitulo.IdLibro ?? 0,
+                IdCapitulo = idCapitulo + 1,
+                Titulo = capitulo.Titulo,
+                Contenido = capitulo.Contenido
+            };
+
+            _context.WCapitulos.Add(miCapitulo);
+            _context.SaveChanges();
+
+            capitulo.IdCapitulo = miCapitulo.IdCapitulo;
+            return Ok(capitulo);
+        }
+
+        [HttpDelete]
+        [Route("DeleteCapitulo")]
+        [Authorize(Roles = "A")]
+        public IActionResult DeleteCapitulo([FromBody] WCapituloForAPI capitulo)
+        {
+            if (capitulo == null)
+                return BadRequest(new { mensaje = "Capitulo no puede ser nulo." });
+
+            var capituloEncontrado = _context.WCapitulos
+                .FirstOrDefault(c => c.IdCapitulo == capitulo.IdCapitulo && c.IdLibro == capitulo.IdLibro);
+
+            if (capituloEncontrado == null)
+                return NotFound(new { mensaje = "Capitulo no encontrado." });
+
+            _context.WCapitulos.Remove(capituloEncontrado);
+            _context.SaveChanges();
+
+            return Ok(new { mensaje = "Capitulo eliminado." });
+        }
     }
 }

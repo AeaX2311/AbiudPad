@@ -5,7 +5,11 @@ import Typography from "@mui/material/Typography";
 import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
 import { Button } from "@mui/material";
 
-export default function ImageUpload({ currentFile, onChangeFile }) {
+export default function ImageUpload({
+  currentFile,
+  onChangeFile,
+  clickable = true,
+}) {
   const [url, setUrl] = useState(null);
 
   useEffect(() => {
@@ -34,13 +38,15 @@ export default function ImageUpload({ currentFile, onChangeFile }) {
             </div>
           )}
         </Image>
-        <input
-          type="file"
-          accept="image/*"
-          hidden
-          id="inputPortada"
-          onChange={handleFileChange}
-        />
+        {clickable && (
+          <input
+            type="file"
+            accept="image/*"
+            hidden
+            id="inputPortada"
+            onChange={handleFileChange}
+          />
+        )}
       </Button>
     </Box>
   );

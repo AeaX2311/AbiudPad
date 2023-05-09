@@ -153,3 +153,36 @@
   width: 46px;
   height: 41px;
 }
+
+.titleInput > div > input {
+  text-align: center !important;
+  font-size: 32px !important;
+}
+
+.titleInput > div > fieldset {
+  text-align: center !important;
+  border: 0 !important;
+  font-size: 32px !important;
+}
+
+.txtContenidoWithSpaces {
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  resize: none;
+  border: none;
+  margin-top: 40px;
+  overflow: hidden;
+
+
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  font-size: 18px;
+  line-height: 2;
+  font-family: "Source Sans Pro","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+
+.txtContenidoWithSpaces:focus {
+  outline: none;
+}

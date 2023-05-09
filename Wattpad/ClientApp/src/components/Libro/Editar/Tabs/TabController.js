@@ -26,7 +26,7 @@ export default function TabController({ libro }) {
         <LibroTab libroOriginal={libro} />
       </TabPanel>
       <TabPanel value={value} index={1}>
-        <CapituloTab />
+        <CapituloTab idLibro={libro.idLibro} capitulos={libro.capitulos} />
       </TabPanel>
       <TabPanel value={value} index={2}>
         <NotasTab />

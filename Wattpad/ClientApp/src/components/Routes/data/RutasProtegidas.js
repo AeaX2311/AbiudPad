@@ -12,6 +12,7 @@ import LeerCapitulo from "../../Libro/Leer/LeerCapitulo";
 import EditarLibro from "../../Libro/Editar/EditarLibro";
 import VerMisHistorias from "../../Libro/Editar/VerMisHistorias";
 import AgregarCapitulo from "../../Libro/Agregar/AgregarCapitulo";
+import EditarCapitulo from "../../Libro/Editar/EditarCapitulo";
 
 export const rutasProtegidas = [
   {
@@ -96,6 +97,12 @@ export const rutasProtegidas = [
     path: "/AgregarCapitulo/:idLibro",
     component: <AgregarCapitulo />,
     withAutorRol: true,
+    container: false,
+  },
+  {
+    path: "/EditarCapitulo/:idLibro/:idCapitulo",
+    component: <EditarCapitulo />,
+    withAutorRol: false,
     container: false,
   },
 ];
