@@ -3,9 +3,9 @@ import { WLibroContext } from "../../../context/WLibroContext";
 import { WUsuarioContext } from "../../../context/WUsuarioContext";
 import { Skeleton, Grid, Button, Divider } from "@mui/material";
 import { Link as LinkR } from "react-router-dom";
-import TarjetaLibroForEdit from "../../Libro/Listado/TarjetaLibroForEdit";
 import IconButton from "@mui/material/IconButton";
 import CompartirPerfil from "./CompartirPerfil";
+import TarjetaLibroForEditJV from "../../Libro/Listado/TarjetaLibroForEditJV";
 
 export default function PerfilDetalle() {
   const { userRole } = useContext(WUsuarioContext);
@@ -84,7 +84,7 @@ function ListadoLibrosAutor({ idUsuario }) {
               key={libro.idLibro}
               sx={{ height: 250 }}
             >
-              <TarjetaLibroForEdit libro={libro} />
+              <TarjetaLibroForEditJV libro={libro} />
             </Grid>
           ))
         ) : (

@@ -27,7 +27,7 @@ export default function Funbar({ libro, selectedIdCapitulo }) {
   return (
     <div className="funbar">
       <div className="funbarButtons">
-        <BotonCapitulos libro={libro} selectedIdCapitulo={selectedIdCapitulo}/>
+        <BotonCapitulos libro={libro} selectedIdCapitulo={selectedIdCapitulo} />
         <div>
           <AgregarALista />
           <VotarLibro />

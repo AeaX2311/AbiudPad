@@ -1,12 +1,22 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { styled } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
 import { Button } from "@mui/material";
 
-export default function ImageUpload({ onChangeFile }) {
+export default function ImageUpload({
+  currentFile,
+  onChangeFile,
+  clickable = true,
+}) {
   const [url, setUrl] = useState(null);
+
+  useEffect(() => {
+    if (currentFile != null) {
+      setUrl(`resources/portadas/${currentFile}`);
+    }
+  }, [currentFile]);
 
   const handleFileChange = (event) => {
     setUrl(URL.createObjectURL(event.target.files[0]));
@@ -28,13 +38,15 @@ export default function ImageUpload({ onChangeFile }) {
             </div>
           )}
         </Image>
-        <input
-          type="file"
-          accept="image/*"
-          hidden
-          id="inputPortada"
-          onChange={handleFileChange}
-        />
+        {clickable && (
+          <input
+            type="file"
+            accept="image/*"
+            hidden
+            id="inputPortada"
+            onChange={handleFileChange}
+          />
+        )}
       </Button>
     </Box>
   );

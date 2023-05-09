@@ -10,7 +10,6 @@ export default function BotonCapitulos({ libro, selectedIdCapitulo }) {
   const capitulos = libro.capitulos;
   const navigate = useNavigate();
 
-
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -18,8 +17,8 @@ export default function BotonCapitulos({ libro, selectedIdCapitulo }) {
   };
   const handleClose = (idCapitulo) => {
     setAnchorEl(null);
-    navigate(`/LeerCapitulo/${libro.idLibro}/${idCapitulo}`);
-    
+    if (!isNaN(parseInt(idCapitulo)))
+      navigate(`/LeerCapitulo/${libro.idLibro}/${idCapitulo}`);
   };
 
   return (

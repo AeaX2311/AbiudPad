@@ -9,6 +9,10 @@ import Libreria from "../../Configuracion/Libreria";
 import Ayuda from "../../Configuracion/Ayuda";
 import Configuraciones from "../../Configuracion/Configuraciones";
 import LeerCapitulo from "../../Libro/Leer/LeerCapitulo";
+import EditarLibro from "../../Libro/Editar/EditarLibro";
+import VerMisHistorias from "../../Libro/Editar/VerMisHistorias";
+import AgregarCapitulo from "../../Libro/Agregar/AgregarCapitulo";
+import EditarCapitulo from "../../Libro/Editar/EditarCapitulo";
 
 export const rutasProtegidas = [
   {
@@ -74,6 +78,30 @@ export const rutasProtegidas = [
   {
     path: "/LeerCapitulo/:idLibro/:idCapitulo",
     component: <LeerCapitulo />,
+    withAutorRol: false,
+    container: false,
+  },
+  {
+    path: "/EditarLibro/:idLibro",
+    component: <EditarLibro />,
+    withAutorRol: true,
+    container: true,
+  },
+  {
+    path: "/VerMisHistorias",
+    component: <VerMisHistorias />,
+    withAutorRol: true,
+    container: true,
+  },
+  {
+    path: "/AgregarCapitulo/:idLibro",
+    component: <AgregarCapitulo />,
+    withAutorRol: true,
+    container: false,
+  },
+  {
+    path: "/EditarCapitulo/:idLibro/:idCapitulo",
+    component: <EditarCapitulo />,
     withAutorRol: false,
     container: false,
   },

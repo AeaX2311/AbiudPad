@@ -4,10 +4,18 @@ export default async function makeApiAuthenticatedRequest(
   url,
   method,
   body = null,
-  contentType = "application/json; charset=UTF-8"
+  contentType = "application/json; charset=UTF-8",
+  extraHeaders = {}
 ) {
   try {
-    return await makeApiRequest(url, method, body, contentType, true);
+    return await makeApiRequest(
+      url,
+      method,
+      body,
+      contentType,
+      true,
+      extraHeaders
+    );
   } catch (error) {
     throw new Error(error.message);
   }
@@ -18,7 +26,8 @@ export async function makeApiRequest(
   method,
   body = null,
   contentType = "application/json; charset=UTF-8",
-  withAuth = false
+  withAuth = false,
+  extraHeaders = {}
 ) {
   try {
     const config = {
@@ -28,6 +37,7 @@ export async function makeApiRequest(
           ? { Authorization: `Bearer ${localStorage.getItem("accessToken")}` }
           : {}),
         ...(contentType !== "" ? { "Content-Type": contentType } : {}),
+        ...extraHeaders,
       },
       ...(body != null ? { body: body } : {}),
     };
