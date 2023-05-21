@@ -7,6 +7,7 @@ import ListadoCapitulos from "./ListadoCapitulos";
 import NavigateNextOutlinedIcon from "@mui/icons-material/NavigateNextOutlined";
 import OutlinedFlagIcon from "@mui/icons-material/OutlinedFlag";
 import InsertLinkOutlinedIcon from "@mui/icons-material/InsertLinkOutlined";
+import LabelIconButton from "../../common/LabelIconButton";
 
 export default function CuerpoDetalleLibro({ libro }) {
   return (
@@ -48,20 +49,5 @@ function RightContent() {
       <LabelIconButton text="Guia de contenido" icon={InsertLinkOutlinedIcon} />
       <LabelIconButton text="Reportar esta historia" icon={OutlinedFlagIcon} />
     </center>
-  );
-}
-
-function LabelIconButton(props) {
-  return (
-    <IconButton className="btnExpanded">
-      <props.icon />
-      <Typography
-        variant="subtitle1"
-        sx={{ color: "black", paddingLeft: "7px", fontWeight: "bold" }}
-      >
-        {props.text}
-      </Typography>
-      <NavigateNextOutlinedIcon />
-    </IconButton>
   );
 }

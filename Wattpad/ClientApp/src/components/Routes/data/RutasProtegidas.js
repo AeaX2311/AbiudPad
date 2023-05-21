@@ -1,7 +1,6 @@
 import AgregarLibro from "../../Libro/Agregar/AgregarLibro";
 import ListadoLibros from "../../Libro/Listado/ListadoLibros";
 import DetalleLibro from "../../Libro/Detalle/DetalleLibro";
-import Comunidad from "../../Comunidad/Comunidad";
 import Perfil from "../../Usuario/Perfil/Perfil";
 import Mensajes from "../../Configuracion/Mensajes";
 import Notificaciones from "../../Configuracion/Notificaciones";
@@ -24,12 +23,6 @@ export const rutasProtegidas = [
   {
     path: "/Libros/:idCategoria",
     component: <ListadoLibros />,
-    withAutorRol: false,
-    container: true,
-  },
-  {
-    path: "/Comunidad",
-    component: <Comunidad />,
     withAutorRol: false,
     container: true,
   },
