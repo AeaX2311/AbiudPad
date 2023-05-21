@@ -18,6 +18,10 @@ namespace Wattpad.Controllers {
         [Route("GetAll")]
         public IActionResult Get() {
             List<WCategoria> categorias = _context.WCategorias.ToList();
+
+            //Eliminar de mi listado las categorias con id 16 al 20 (Son exclusivas de la app)
+            categorias.RemoveAll(c => c.IdCategoria >= 16 && c.IdCategoria <= 20);
+
             return StatusCode(StatusCodes.Status200OK, categorias);
         }
     }
