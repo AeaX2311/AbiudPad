@@ -17,11 +17,12 @@ export default function Ayuda() {
       <EncabezadoAyuda />
       <Container maxWidth="lg">
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }}>
-          {buttons.map((button) => (
+          {buttons.map((button, it) => (
             <StyledButton
               title={button.title}
               content={button.content}
               icon={button.icon}
+              key={it}
             />
           ))}
         </div>
