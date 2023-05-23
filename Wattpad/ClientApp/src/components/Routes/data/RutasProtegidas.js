@@ -4,7 +4,7 @@ import DetalleLibro from "../../Libro/Detalle/DetalleLibro";
 import Perfil from "../../Usuario/Perfil/Perfil";
 import Mensajes from "../../Configuracion/Mensajes";
 import Notificaciones from "../../Configuracion/Notificaciones";
-import Libreria from "../../Configuracion/Libreria";
+import Libreria from "../../Configuracion/Libreria/Libreria";
 import Ayuda from "../../Configuracion/Ayuda";
 import Configuraciones from "../../Configuracion/Configuraciones";
 import LeerCapitulo from "../../Libro/Leer/LeerCapitulo";
@@ -54,7 +54,7 @@ export const rutasProtegidas = [
     path: "/Ayuda",
     component: <Ayuda />,
     withAutorRol: false,
-    container: true,
+    container: false,
   },
   {
     path: "/Configuraciones",
