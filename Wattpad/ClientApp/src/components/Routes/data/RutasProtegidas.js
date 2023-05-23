@@ -5,7 +5,7 @@ import Perfil from "../../Usuario/Perfil/Perfil";
 import Mensajes from "../../Configuracion/Mensajes";
 import Notificaciones from "../../Configuracion/Notificaciones";
 import Libreria from "../../Configuracion/Libreria/Libreria";
-import Ayuda from "../../Configuracion/Ayuda";
+import Ayuda from "../../Configuracion/Ayuda/Ayuda";
 import Configuraciones from "../../Configuracion/Configuraciones";
 import LeerCapitulo from "../../Libro/Leer/LeerCapitulo";
 import EditarLibro from "../../Libro/Editar/EditarLibro";

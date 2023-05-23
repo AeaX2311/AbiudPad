@@ -26,3 +26,43 @@
   font-weight: 400;
   font-size: 12px;
 }
+
+.btnStyled {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  border: solid 1px #eeeeee;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  width: 240px;
+  height: 240px;
+  margin-bottom: 24px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.btnStyled svg {
+  color: #ff4b46;
+  width: 62px;
+  height: 62px;
+}
+
+.btnStyled h4 {
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.btnStyled p {
+  margin-top: 0;
+  text-align: center;
+  color: #5e5e5e;
+}
+
+.btnStyled:hover {
+  color: #ff4b46;
+}
+
+.btnStyled:hover p {
+  color: #ff4b46;
+}
