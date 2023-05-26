@@ -1,17 +1,41 @@
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { WLibroContext } from "../../../context/WLibroContext";
 import { WUsuarioContext } from "../../../context/WUsuarioContext";
 import { Skeleton, Grid, Button, Divider } from "@mui/material";
 import { Link as LinkR } from "react-router-dom";
 import IconButton from "@mui/material/IconButton";
 import CompartirPerfil from "./CompartirPerfil";
+import Alert from "../../Alertas/Alert";
 import TarjetaLibroForEditJV from "../../Libro/Listado/TarjetaLibroForEditJV";
 
 export default function PerfilDetalle() {
-  const { userRole } = useContext(WUsuarioContext);
+  const { userRole, getTipoMembresia, setTipoMembresia } =
+    useContext(WUsuarioContext);
+  const [membresia, setMembresia] = useState("Básica");
+  const [alerta, setAlerta] = useState(null);
+
+  useEffect(() => {
+    setMembresia(getTipoMembresia);
+  }, []);
 
   return (
     <Grid container spacing={2}>
+      <Grid item xs={12}>
+        <center>
+          <h3>Tu membresia actual es: {membresia}</h3>
+          <Button
+            variant="outlined"
+            color="error"
+            security="warning"
+            onClick={async () => {
+              setAlerta("Membresia cancelada");
+              setTipoMembresia(1);
+            }}
+          >
+            Cancelar suscripción
+          </Button>
+        </center>
+      </Grid>
       <Grid item xs={4}>
         <LeftContent />
       </Grid>
@@ -19,6 +43,8 @@ export default function PerfilDetalle() {
         {userRole != null && userRole === "A" && <RightContent1 />}
         <RightContent2 />
       </Grid>
+
+      <Alert message={alerta} severity="success" />
     </Grid>
   );
 }

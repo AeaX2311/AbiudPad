@@ -12,6 +12,7 @@ import EditarLibro from "../../Libro/Editar/EditarLibro";
 import VerMisHistorias from "../../Libro/Editar/VerMisHistorias";
 import AgregarCapitulo from "../../Libro/Agregar/AgregarCapitulo";
 import EditarCapitulo from "../../Libro/Editar/EditarCapitulo";
+import Premium from "../../Usuario/Premium/Premium";
 
 export const rutasProtegidas = [
   {
@@ -98,4 +99,10 @@ export const rutasProtegidas = [
     withAutorRol: false,
     container: false,
   },
+  {
+    path: "/Premium",
+    component: <Premium />,
+    withAutorRol: false,
+    container: false,
+  }
 ];

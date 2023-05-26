@@ -56,7 +56,7 @@ export function WUsuarioContextProvider(props) {
    * Obtiene un usuario en base a un token de autenticacion
    */
   async function getUserLogueado() {
-    if (localStorage.getItem("accessToken") == null || isAuthenticated) return;
+    if (localStorage.getItem("accessToken") == null) return;
 
     try {
       const result = await makeApiAuthenticatedRequest(
@@ -79,11 +79,7 @@ export function WUsuarioContextProvider(props) {
    */
   async function addUsuario(usuario) {
     try {
-      const result = await makeApiRequest(
-        "WUsuario",
-        "POST",
-        JSON.stringify(usuario)
-      );
+      await makeApiRequest("WUsuario", "POST", JSON.stringify(usuario));
     } catch (error) {
       throw new Error(error.message);
     }
@@ -95,11 +91,16 @@ export function WUsuarioContextProvider(props) {
    */
   async function updateUsuario(usuario) {
     try {
-      const result = await makeApiRequest(
+      const result = await makeApiAuthenticatedRequest(
         "WUsuario",
         "PUT",
-        JSON.stringify(usuario)
+        JSON.stringify(usuario),
+        "application/json charset=utf-8",
+        { idUsuario: usuario.idUsuario }
       );
+
+      await cerrarSesion();
+      await iniciarSesion(result);
     } catch (error) {
       throw new Error(error.message);
     }
@@ -117,12 +118,46 @@ export function WUsuarioContextProvider(props) {
     }
   }
 
+  /**
+   * Genera el nombre del tipo de membresia del usuario autentificado, en base a su id
+   * @returns {String} Tipo de membresia del usuario autentificado
+   */
+  function getTipoMembresia() {
+    if (usuarioAutentificado == null) return "Básica";
+
+    switch (
+      usuarioAutentificado.idTipoMembresia //It should be with a relation in w_tipos_membresias... xdd
+    ) {
+      case 1:
+        return "Básica";
+      case 2:
+        return "Premium";
+      case 3:
+        return "Premium+";
+      default:
+        return "Básica";
+    }
+  }
+
+  /**
+   * Cambia el tipo de membresia del usuario autentificado
+   * @param {Int16Array} idTipoMembresia ...
+   * @returns
+   */
+  async function setTipoMembresia(idTipoMembresia) {
+    if (usuarioAutentificado == null) return;
+    usuarioAutentificado.idTipoMembresia = idTipoMembresia;
+    await updateUsuario(usuarioAutentificado);
+  }
+
   return (
     <WUsuarioContext.Provider
       value={{
         isAuthenticated,
         usuarioAutentificado,
         userRole,
+        getTipoMembresia,
+        setTipoMembresia,
         addUsuario,
         updateUsuario,
         deleteUsuario,

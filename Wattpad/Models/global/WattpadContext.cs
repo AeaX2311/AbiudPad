@@ -126,6 +126,7 @@ public partial class WattpadContext : DbContext {
                 .IsUnicode(false)
                 .HasColumnName("tipo_usuario")
                 .HasDefaultValue("L");
+            entity.Property(e => e.IdTipoMembresia).HasColumnName("id_tipo_membresia");
         });
 
         OnModelCreatingPartial(modelBuilder);
