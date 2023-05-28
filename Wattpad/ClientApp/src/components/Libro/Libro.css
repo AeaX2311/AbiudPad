@@ -213,6 +213,24 @@
   margin-left: 20px;
 }
 
+.editTarjetaLibro {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+
+.editTarjetaLibro > div {
+  display: flex;
+  flex-direction: column;
+  height: 200px;
+}
+
+.tarjetaLibroEdit {
+  display: flex;
+  height: 125px;
+}
+
 @media screen and (max-width: 576px) {
   .detalleLibroHeader {
     width: 90%;
@@ -224,5 +242,19 @@
   .btnCapitulos {
     max-width: calc(100% - 158px) !important;
     min-width: 10px !important;
+  }
+  .editTarjetaLibro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .editTarjetaLibro > div {
+    height: 400px;
+  }
+  .tarjetaLibroEdit {
+    display: flex;
+    height: 170px;
+  }
+  .editTarjetaLibro > button {
+    display: none;
   }
 }
