@@ -15,7 +15,11 @@ export default function LecturasActuales() {
     <>
       <h1>Lecturas actuales</h1>
       <Divider />
-      <TarjetaLibro libro={libro} multiplicador={2} />
+      <TarjetaLibro
+        libro={libro}
+        multiplicador={window.matchMedia("(max-width: 767px)").matches ? 1 : 2}
+        directoADetalle={true}
+      />
     </>
   );
 }
