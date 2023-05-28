@@ -12,8 +12,12 @@ export default function CerrarSesionBoton() {
   };
 
   return (
-    <LinkR to="/" onClick={cerrarSesionActual}>
-      <Typography textAlign="center">Cerrar Sesion</Typography>
+    <LinkR
+      to="/"
+      onClick={cerrarSesionActual}
+      className="containerSelectionMenu"
+    >
+      <Typography className="itemSelectionMenu">Cerrar Sesion</Typography>
     </LinkR>
   );
 }

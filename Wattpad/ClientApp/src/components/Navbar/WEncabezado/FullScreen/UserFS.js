@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { Link as LinkR } from "react-router-dom";
 import { WUsuarioContext } from "../../../../context/WUsuarioContext";
 import Menu from "@mui/material/Menu";
-import { MenuItem } from "@mui/material";
+import { MenuItem, Typography } from "@mui/material";
 import CrearUsuarioDialog from "../../../Usuario/Agregar/CrearUsuarioDialog";
 import IniciarSesionDialog from "../../../Usuario/Sesion/IniciarSesionDialog";
 import LabelIconUsuario from "../../../Usuario/Perfil/LabelIconUsuario";
@@ -67,18 +67,22 @@ export default function UserFS() {
           <LinkR
             to="/AgregarLibro"
             underline="none"
-            className="btnLinkEncabezado"
+            className="btnLinkEncabezado containerSelectionMenu"
           >
-            Crear nueva historia
+            <Typography className="itemSelectionMenu">
+              Crear nueva historia
+            </Typography>
           </LinkR>
         </MenuItem>
         <MenuItem onClick={handleCloseEscribirMenu}>
           <LinkR
             to="/VerMisHistorias"
             underline="none"
-            className="btnLinkEncabezado"
+            className="btnLinkEncabezado containerSelectionMenu"
           >
-            Ver mis historias
+            <Typography className="itemSelectionMenu">
+              Ver mis historias
+            </Typography>
           </LinkR>
         </MenuItem>
       </Menu>

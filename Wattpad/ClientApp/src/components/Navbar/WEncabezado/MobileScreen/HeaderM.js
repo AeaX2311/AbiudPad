@@ -13,7 +13,6 @@ export default function HeaderM() {
       <ComunidadM />
       <EscribirM />
       <UsuarioM />
-      {/* {isAuthenticated && <PremiumBoton />} */}
     </Box>
   );
 }

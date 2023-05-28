@@ -5,7 +5,6 @@ import Typography from "@mui/material/Typography";
 import { Link as LinkR } from "react-router-dom";
 
 export default function ListadoCapitulos({ libro }) {
-  const toRead = () => document.getElementById("toRead").click();
   return (
     <Container className="appContainer">
       <br />
@@ -24,7 +23,6 @@ export default function ListadoCapitulos({ libro }) {
           <LinkR
             to={`/LeerCapitulo/${libro.idLibro}/${capitulo.idCapitulo}`}
             style={{ width: "100%", textDecoration: "none" }}
-            id="toRead"
           >
             <Typography align="left" width="100%">
               {capitulo.titulo}

@@ -71,8 +71,10 @@ export default function LabelIconUsuario({ usuario, esEncabezado }) {
       >
         {settings.map((setting) => (
           <MenuItem key={setting[0]} onClick={handleCloseUserMenu}>
-            <LinkR to={setting[1]}>
-              <Typography textAlign="center">{setting[0]}</Typography>
+            <LinkR to={setting[1]} className="containerSelectionMenu">
+              <Typography className="itemSelectionMenu">
+                {setting[0]}
+              </Typography>
             </LinkR>
           </MenuItem>
         ))}

@@ -57,8 +57,13 @@ export default function MenuM() {
                 key={categoria.idCategoria}
                 onClick={handleCloseCategoriasMenu}
               >
-                <LinkR to={`/Libros/${categoria.idCategoria}`}>
-                  <Typography textAlign="center">{categoria.nombre}</Typography>
+                <LinkR
+                  to={`/Libros/${categoria.idCategoria}`}
+                  className="containerSelectionMenu"
+                >
+                  <Typography className="itemSelectionMenu">
+                    {categoria.nombre}
+                  </Typography>
                 </LinkR>
               </MenuItem>
             ))}

@@ -4,6 +4,7 @@ import { WUsuarioContext } from "../../../../context/WUsuarioContext";
 import Menu from "@mui/material/Menu";
 import { MenuItem } from "@mui/material";
 import DriveFileRenameOutlineOutlinedIcon from "@mui/icons-material/DriveFileRenameOutlineOutlined";
+import Typography from "@mui/material/Typography";
 
 export default function EscribirM() {
   const { userRole } = useContext(WUsuarioContext);
@@ -48,18 +49,22 @@ export default function EscribirM() {
           <LinkR
             to="/AgregarLibro"
             underline="none"
-            className="btnLinkEncabezado"
+            className="btnLinkEncabezado containerSelectionMenu"
           >
-            Crear nueva historia
+            <Typography className="itemSelectionMenu">
+              Crear nueva historia
+            </Typography>
           </LinkR>
         </MenuItem>
         <MenuItem onClick={handleCloseEscribirMenu}>
           <LinkR
             to="/VerMisHistorias"
             underline="none"
-            className="btnLinkEncabezado"
+            className="btnLinkEncabezado containerSelectionMenu"
           >
-            Ver mis historias
+            <Typography className="itemSelectionMenu">
+              Ver mis historias
+            </Typography>
           </LinkR>
         </MenuItem>
       </Menu>

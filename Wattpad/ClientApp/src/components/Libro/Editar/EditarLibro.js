@@ -27,7 +27,7 @@ export default function EditarLibro() {
         const ml = {
           idLibro: libro.idLibro,
           nombre: libro.nombre,
-          portadaNombreImagen: libro.portadaNombreImagen,
+          portadaNombreImagen: libro.portadaNombreImagen.replace(/ /g, "%20"),
           descripcion: libro.descripcion,
           vistas: libro.vistas,
           estrellas: libro.estrellas,
