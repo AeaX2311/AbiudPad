@@ -1,0 +1,4 @@
+#newMessage > .MuiDialog-container > .MuiPaper-root {
+  min-height: 600px;
+  width: 600px;
+}

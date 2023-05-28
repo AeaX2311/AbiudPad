@@ -13,17 +13,9 @@ import ImageUpload from "../../Image/ImageUpload";
 import CategoriasMultipleSelect from "../../Categoria/MultipleSelect";
 import { WLibroContext } from "../../../context/WLibroContext";
 import ErrorAlert from "../../Alertas/ErrorAlert";
-
-const modeloLibro = {
-  nombre: "",
-  portadaNombreImagen: "",
-  descripcion: "",
-  vistas: 0,
-  estrellas: 0,
-  horasLecturaEstimadas: 0,
-  categorias: [],
-  idUsuarioAutor: 0,
-};
+import FormGroup from "@mui/material/FormGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Checkbox from "@mui/material/Checkbox";
 
 export default function AgregarLibro() {
   const navigate = useNavigate();
@@ -35,9 +27,11 @@ export default function AgregarLibro() {
   const [error, setError] = useState(null);
 
   function handleChangeLibro(e) {
+    var value = e.target.value; if (value === "on" || value === "off") value = e.target.checked;
+
     setLibro({
       ...libro,
-      [e.target.name]: e.target.value,
+      [e.target.name]: value,
     });
   }
 
@@ -166,6 +160,23 @@ export default function AgregarLibro() {
             <h3 className="h3Form">Categorías</h3>
             <CategoriasMultipleSelect onChangeCategorias={onChangeCategorias} />
 
+            <FormGroup>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    name="esHistoriaPagada"
+                    checked={libro.esHistoriaPagada}
+                    onChange={(e) => handleChangeLibro(e)}
+                  />
+                }
+                label={
+                  <Typography sx={{ fontSize: 12 }} color="textSecondary">
+                    Es una historia de paga
+                  </Typography>
+                }
+              />
+            </FormGroup>
+
             <Button onClick={handleSubmitForm} type="button">
               Crear libro
             </Button>
@@ -177,3 +188,15 @@ export default function AgregarLibro() {
     </div>
   );
 }
+
+const modeloLibro = {
+  nombre: "",
+  portadaNombreImagen: "",
+  descripcion: "",
+  vistas: 0,
+  estrellas: 0,
+  horasLecturaEstimadas: 0,
+  categorias: [],
+  idUsuarioAutor: 0,
+  esHistoriaPagada: false,
+};

@@ -7,6 +7,7 @@ import CrearUsuarioDialog from "../../Usuario/Agregar/CrearUsuarioDialog";
 import IniciarSesionDialog from "../../Usuario/Sesion/IniciarSesionDialog";
 import LabelIconUsuario from "../../Usuario/Perfil/LabelIconUsuario";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+import PremiumBoton from "../../Usuario/Premium/PremiumBoton";
 
 export default function UserR() {
   const { isAuthenticated, usuarioAutentificado, userRole } =
@@ -22,6 +23,8 @@ export default function UserR() {
 
   return (
     <div className="divBotones">
+      {isAuthenticated && <PremiumBoton />}
+
       <CrearUsuarioDialog />
 
       <IniciarSesionDialog />
@@ -33,8 +36,10 @@ export default function UserR() {
           onClick={handleOpenEscribirMenu}
           className="btnLinkEncabezado"
         >
-          Escribir
-          <ArrowDropDownIcon />
+          <div style={{ display: "flex", alignItems: "center" }}>
+            Escribir
+            <ArrowDropDownIcon />
+          </div>
         </LinkR>
       )}
 

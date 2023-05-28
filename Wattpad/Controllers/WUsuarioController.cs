@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Primitives;
 using Microsoft.IdentityModel.Tokens;
 using Wattpad.Models;
 
@@ -29,7 +30,8 @@ namespace Wattpad.Controllers
         /// </summary>            
         [HttpGet]
         [Route("GetAll")]
-        public IActionResult GetAll() {
+        public IActionResult GetAll()
+        {
             List<WUsuario> usuarios = _context.WUsuarios.ToList();
             return StatusCode(StatusCodes.Status200OK, usuarios);
         }
@@ -43,7 +45,7 @@ namespace Wattpad.Controllers
         {
             if (usuario == null)
                 return BadRequest(new { message = "Usuario no puede ser nulo." });
-            
+
             //Verificar que no haya un usuario duplicado
             if (_context.WUsuarios.SingleOrDefault(u => u.CorreoElectronico == usuario.CorreoElectronico) != null)
                 return StatusCode(StatusCodes.Status409Conflict, new { message = "Ya existe un usuario con ese correo electronico." });
@@ -75,11 +77,31 @@ namespace Wattpad.Controllers
         /// <param name="usuario">Usuario actualizado</param>
         [HttpPut]
         [Authorize]
-        public IActionResult Put([FromBody] WUsuario usuario)
+        public IActionResult Put([FromBody] WUsuarioForAPI usuario)
         {
-            _context.WUsuarios.Update(usuario);
-            _context.SaveChanges();
-            return StatusCode(StatusCodes.Status200OK, usuario);
+            if (usuario == null)
+                return BadRequest(new { mensaje = "Usuario no puede ser nulo." });
+
+            if (Request.Headers.TryGetValue("idUsuario", out StringValues headerValues))
+            {
+                int idUsuario = int.Parse(headerValues.FirstOrDefault() ?? "-1");
+                var usuarioEncontrado = _context.WUsuarios.Find(idUsuario);
+                if (usuarioEncontrado == null)
+                    return BadRequest(new { mensaje = "Usuario no encontrado." });
+
+                usuarioEncontrado.Nombre = usuario.Nombre;
+                usuarioEncontrado.CorreoElectronico = usuario.CorreoElectronico;
+                usuarioEncontrado.FechaNacimiento = usuario.FechaNacimiento;
+                usuarioEncontrado.TipoUsuario = usuario.TipoUsuario;
+                usuarioEncontrado.IdTipoMembresia = usuario.IdTipoMembresia;
+
+                _context.WUsuarios.Update(usuarioEncontrado);
+                _context.SaveChanges();
+
+                return StatusCode(StatusCodes.Status200OK, usuarioEncontrado);
+            }
+
+            return BadRequest(new { mensaje = "No se pudo obtener el id del usuario logeado." });
         }
 
         /// <summary>
@@ -107,8 +129,8 @@ namespace Wattpad.Controllers
         {
             var usuario = await _context.WUsuarios.SingleOrDefaultAsync(u => u.Contrasenia == loginUsuario.Contrasenia && u.CorreoElectronico == loginUsuario.CorreoElectronico);
 
-            if (usuario == null)            
-                return BadRequest(new { mensaje = "Nombre de usuario o contraseña incorrectos." });            
+            if (usuario == null)
+                return BadRequest(new { mensaje = "Nombre de usuario o contraseña incorrectos." });
 
             // Generar token de acceso
             var token = GenerarToken(usuario);
@@ -129,8 +151,8 @@ namespace Wattpad.Controllers
                 new Claim(ClaimTypes.Email, usuario.CorreoElectronico??""),
                 new Claim(ClaimTypes.DateOfBirth, usuario.FechaNacimiento.ToString()??""),
                 new Claim(ClaimTypes.Role, usuario.TipoUsuario??""),
+                new Claim(ClaimTypes.Role, usuario.IdTipoMembresia.ToString()??"")
             };
-
 
             var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config.GetSection("JWT:key").Value ?? ""));
             var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
@@ -138,7 +160,7 @@ namespace Wattpad.Controllers
                 _config.GetSection("JWT:issuer").Value,
                 _config.GetSection("JWT:audience").Value,
                 claims,
-                expires: DateTime.Now.AddHours(1),
+                expires: DateTime.Now.AddHours(5),
                 signingCredentials: credentials
             );
 
@@ -162,7 +184,8 @@ namespace Wattpad.Controllers
                 Nombre = identity.FindFirst(ClaimTypes.Name)?.Value,
                 CorreoElectronico = identity.FindFirst(ClaimTypes.Email)?.Value,
                 FechaNacimiento = DateTime.Parse(identity.FindFirst(ClaimTypes.DateOfBirth)?.Value ?? ""),
-                TipoUsuario = identity.FindFirst(ClaimTypes.Role)?.Value
+                TipoUsuario = identity.FindFirst(ClaimTypes.Role)?.Value,
+                IdTipoMembresia = int.Parse(identity.FindAll(ClaimTypes.Role).ElementAt(1)?.Value ?? "1")
             };
         }
     }

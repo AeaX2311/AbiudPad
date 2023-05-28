@@ -1,5 +1,5 @@
 import { Container } from "@mui/material";
-import { BotonesLeerEscribir } from "./Banner";
+import BotonesLeerEscribir from "../../common/BotonLeerEscribir";
 
 export default function Footer() {
   return (

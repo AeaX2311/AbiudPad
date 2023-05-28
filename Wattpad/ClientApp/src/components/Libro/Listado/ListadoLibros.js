@@ -1,5 +1,6 @@
 ﻿import "../Libro.css";
 import { useContext } from "react";
+import { WUsuarioContext } from "../../../context/WUsuarioContext";
 import { useParams } from "react-router-dom";
 import { WCategoriaContext } from "../../../context/WCategoriaContext";
 import { WLibroContext } from "../../../context/WLibroContext";
@@ -10,6 +11,7 @@ function ListadoLibros() {
   const { idCategoria } = useParams();
   const { findByCategoria } = useContext(WLibroContext);
   const { findById } = useContext(WCategoriaContext);
+  const { getTipoMembresia } = useContext(WUsuarioContext);
 
   const libros = findByCategoria(idCategoria);
   const categoria = findById(idCategoria);
@@ -38,6 +40,17 @@ function ListadoLibros() {
           ))
         ) : (
           <h1>No hay libros con esta categoria aún.</h1>
+        )}
+        {getTipoMembresia() === "Básica" && (
+          <Grid item xs={12}>
+            <center>
+              <img
+                src="/resources/Anuncio3.png"
+                alt="Anuncio"
+                style={{ marginTop: "70px", marginBottom: "30px" }}
+              />
+            </center>
+          </Grid>
         )}
       </Grid>
     </>

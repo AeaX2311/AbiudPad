@@ -1,31 +1,38 @@
 import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { WLibroContext } from "../../../context/WLibroContext";
+import { WUsuarioContext } from "../../../context/WUsuarioContext";
 import { Divider, Grid } from "@mui/material";
 import Button from "@mui/material/Button";
 import PropiedadesLibroStack from "../Listado/PropiedadesLibroStack";
 import FollowAutor from "../../Autor/FollowAutor";
 import ContenidoPorLineas from "./ContenidoPorLineas";
+import PremiumBoton from "../../Usuario/Premium/PremiumBoton";
 
-export default function ContenidoCapitulo({ capitulo, libro }) {
+export default function ContenidoCapitulo({ capitulo, libro, rendered }) {
+  const { getTipoMembresia } = useContext(WUsuarioContext);
+
   return (
     <Grid container spacing={2} maxWidth="lg">
       <Grid item xs={3}>
         <LeftContent autor={libro.usuarioAutor} />
       </Grid>
       <Grid item xs={6}>
-        <MiddleContent capitulo={capitulo} libro={libro} />
+        <MiddleContent capitulo={capitulo} libro={libro} rendered={rendered} />
+        <br/>
       </Grid>
       <Grid item xs={3}>
         <RightContent />
       </Grid>
-      <Grid item xs={12}>
-        <img
-          src="/resources/Anuncio3.png"
-          alt="Anuncio"
-          style={{ marginTop: "70px", marginBottom: "30px" }}
-        />
-      </Grid>
+      {getTipoMembresia() === "Básica" && (
+        <Grid item xs={12}>
+          <img
+            src="/resources/Anuncio3.png"
+            alt="Anuncio"
+            style={{ marginTop: "70px", marginBottom: "30px" }}
+          />
+        </Grid>
+      )}
     </Grid>
   );
 }
@@ -38,7 +45,7 @@ function LeftContent({ autor }) {
   );
 }
 
-function MiddleContent({ capitulo, libro }) {
+function MiddleContent({ capitulo, libro, rendered }) {
   const { findNextCap } = useContext(WLibroContext);
   const navigate = useNavigate();
 
@@ -66,25 +73,42 @@ function MiddleContent({ capitulo, libro }) {
         <PropiedadesLibroStack libro={libro} />
       </div>
       <Divider sx={{ marginTop: "60px", marginBottom: "60px" }} />
-      <ContenidoPorLineas contenido={capitulo.contenido} />
-
-      {nextCap ? (
-        <Button onClick={toNextCap} className="btnLeerSiguiente">
-          Continuar siguiente parte
-        </Button>
+      {rendered ? (
+        <>
+          <ContenidoPorLineas contenido={capitulo.contenido} />
+          {nextCap ? (
+            <Button onClick={toNextCap} className="btnLeerSiguiente">
+              Continuar siguiente parte
+            </Button>
+          ) : (
+            <></>
+          )}
+        </>
       ) : (
-        <></>
+        <div>
+          <p>
+            No te pierdas de esta innédita historia! Cámbiate a Premium+ y
+            disfruta de todas tus historias favoritas sin límites!
+          </p>
+          <PremiumBoton />
+        </div>
       )}
     </>
   );
 }
 
 function RightContent() {
+  const { getTipoMembresia } = useContext(WUsuarioContext);
+
   return (
-    <img
-      src="/resources/Anuncio2.png"
-      alt="Anuncio"
-      style={{ marginTop: "200px" }}
-    />
+    <>
+      {getTipoMembresia() === "Básica" && (
+        <img
+          src="/resources/Anuncio2.png"
+          alt="Anuncio"
+          style={{ marginTop: "200px" }}
+        />
+      )}
+    </>
   );
 }

@@ -42,6 +42,7 @@ namespace Wattpad.Controllers
                     Estrellas = l.Estrellas,
                     HorasLecturaEstimadas = l.HorasLecturaEstimadas,
                     IdUsuarioAutor = l.IdUsuarioAutor,
+                    EsHistoriaPagada = l.EsHistoriaPagada,
                     UsuarioAutor = new WUsuario()
                     {
                         IdUsuario = l.UsuarioAutor.IdUsuario,
@@ -91,6 +92,7 @@ namespace Wattpad.Controllers
                     HorasLecturaEstimadas = libro.HorasLecturaEstimadas,
                     IdUsuarioAutor = libro.IdUsuarioAutor,
                     FechaModifica = DateTime.Now,
+                    EsHistoriaPagada = libro.EsHistoriaPagada
                 };
 
                 _context.WLibros.Add(miLibro);
@@ -135,13 +137,14 @@ namespace Wattpad.Controllers
                 if (libroEncontrado == null)
                     return NotFound(new { mensaje = "Libro no encontrado." });
 
-                libroEncontrado.Nombre = libro.Nombre;
+                libroEncontrado.Nombre = libro.Nombre ?? libroEncontrado.Nombre;
                 libroEncontrado.PortadaNombreImagen = libro.PortadaNombreImagen;
                 libroEncontrado.Descripcion = libro.Descripcion;
                 libroEncontrado.Vistas = libro.Vistas;
                 libroEncontrado.Estrellas = libro.Estrellas;
                 libroEncontrado.HorasLecturaEstimadas = libro.HorasLecturaEstimadas;
                 libroEncontrado.IdUsuarioAutor = libro.IdUsuarioAutor;
+                libroEncontrado.EsHistoriaPagada = libro.EsHistoriaPagada;
 
                 var categorias = _context.WCategorias
                         .Where(c => libro.Categorias.Contains(c.Nombre))

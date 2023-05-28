@@ -16,5 +16,7 @@ public partial class WUsuario {
 
     public string? TipoUsuario { get; set; } = null!;
 
+    public int? IdTipoMembresia { get; set; } = null!;
+
     public virtual ICollection<WLibro> WLibros { get; } = new List<WLibro>();
 }

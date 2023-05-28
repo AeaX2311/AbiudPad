@@ -76,3 +76,23 @@
   transform: translateY(-50%);
   z-index: 1;
 }
+
+.invitarUsuarioContainer {
+  background-color: #00b2b2;
+  color: #fff;
+  height: 400px;
+  width: 100%;
+  margin: 0;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  text-align: center;
+  overflow: auto;
+  display: inline-block;
+  vertical-align: middle;
+  float: none;
+}
+
+.imgInvitar {
+  max-width: 124px;
+  margin: 24px auto;
+}

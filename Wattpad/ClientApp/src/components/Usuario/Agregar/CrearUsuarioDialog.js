@@ -125,7 +125,9 @@ export default function CrearUsuarioDialog() {
   return (
     <div>
       {!isAuthenticated && (
-        <Button onClick={handleClickOpen}>Crear cuenta</Button>
+        <Button id="btnRegistrarse" onClick={handleClickOpen}>
+          Crear cuenta
+        </Button>
       )}
 
       <Dialog open={open} onClose={handleClose}>
@@ -273,9 +275,10 @@ export default function CrearUsuarioDialog() {
               row
               aria-labelledby="lblTU"
               name="tipoUsuario"
-              value={usuario.tipoUsuario} onChange={(e) => handleChangeUser(e)}
+              value={usuario.tipoUsuario}
+              onChange={(e) => handleChangeUser(e)}
             >
-              <FormControlLabel value="L"  control={<Radio />} label="Lector" />
+              <FormControlLabel value="L" control={<Radio />} label="Lector" />
               <FormControlLabel value="A" control={<Radio />} label="Autor" />
             </RadioGroup>
           </FormControl>
@@ -304,7 +307,7 @@ export default function CrearUsuarioDialog() {
           <Button onClick={handleSubmitForm}>Unirse con nuevo correo</Button>
         </DialogActions>
 
-        <ErrorAlert message={error}/>
+        <ErrorAlert message={error} />
       </Dialog>
     </div>
   );

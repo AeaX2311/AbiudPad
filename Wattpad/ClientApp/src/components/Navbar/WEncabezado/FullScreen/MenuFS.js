@@ -10,7 +10,7 @@ import Typography from "@mui/material/Typography";
 
 export default function MenuFS() {
   const { categorias } = useContext(WCategoriaContext);
-  const { isAuthenticated} = useContext(WUsuarioContext);
+  const { isAuthenticated } = useContext(WUsuarioContext);
 
   const [anchoCategorias, setAnchoCategorias] = useState(null);
   const handleOpenCategoriasMenu = (event) => {
@@ -24,8 +24,6 @@ export default function MenuFS() {
     <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
       {isAuthenticated && (
         <>
-          
-
           <LinkR
             to="#"
             key="btnLeer"
@@ -37,7 +35,7 @@ export default function MenuFS() {
           </LinkR>
 
           <LinkR
-            to="/Comunidad"
+            to="/DetalleLibro/16"
             key="btnComunidad"
             underline="none"
             className="btnLinkEncabezado"

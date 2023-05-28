@@ -74,6 +74,9 @@ public partial class WattpadContext : DbContext {
                 .IsUnicode(false)
                 .HasColumnName("portada_nombre_imagen");
             entity.Property(e => e.Vistas).HasColumnName("vistas");
+            entity.Property(e => e.EsHistoriaPagada)
+                .HasColumnName("es_historia_pagada")
+                .HasDefaultValueSql("((0))");
 
             entity.HasOne(d => d.UsuarioAutor).WithMany(p => p.WLibros)
                 .HasForeignKey(d => d.IdUsuarioAutor)
@@ -126,6 +129,7 @@ public partial class WattpadContext : DbContext {
                 .IsUnicode(false)
                 .HasColumnName("tipo_usuario")
                 .HasDefaultValue("L");
+            entity.Property(e => e.IdTipoMembresia).HasColumnName("id_tipo_membresia");
         });
 
         OnModelCreatingPartial(modelBuilder);

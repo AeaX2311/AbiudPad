@@ -1,18 +1,18 @@
 import AgregarLibro from "../../Libro/Agregar/AgregarLibro";
 import ListadoLibros from "../../Libro/Listado/ListadoLibros";
 import DetalleLibro from "../../Libro/Detalle/DetalleLibro";
-import Comunidad from "../../Comunidad/Comunidad";
 import Perfil from "../../Usuario/Perfil/Perfil";
 import Mensajes from "../../Configuracion/Mensajes";
 import Notificaciones from "../../Configuracion/Notificaciones";
-import Libreria from "../../Configuracion/Libreria";
-import Ayuda from "../../Configuracion/Ayuda";
+import Libreria from "../../Configuracion/Libreria/Libreria";
+import Ayuda from "../../Configuracion/Ayuda/Ayuda";
 import Configuraciones from "../../Configuracion/Configuraciones";
 import LeerCapitulo from "../../Libro/Leer/LeerCapitulo";
 import EditarLibro from "../../Libro/Editar/EditarLibro";
 import VerMisHistorias from "../../Libro/Editar/VerMisHistorias";
 import AgregarCapitulo from "../../Libro/Agregar/AgregarCapitulo";
 import EditarCapitulo from "../../Libro/Editar/EditarCapitulo";
+import Premium from "../../Usuario/Premium/Premium";
 
 export const rutasProtegidas = [
   {
@@ -24,12 +24,6 @@ export const rutasProtegidas = [
   {
     path: "/Libros/:idCategoria",
     component: <ListadoLibros />,
-    withAutorRol: false,
-    container: true,
-  },
-  {
-    path: "/Comunidad",
-    component: <Comunidad />,
     withAutorRol: false,
     container: true,
   },
@@ -61,7 +55,7 @@ export const rutasProtegidas = [
     path: "/Ayuda",
     component: <Ayuda />,
     withAutorRol: false,
-    container: true,
+    container: false,
   },
   {
     path: "/Configuraciones",
@@ -105,4 +99,10 @@ export const rutasProtegidas = [
     withAutorRol: false,
     container: false,
   },
+  {
+    path: "/Premium",
+    component: <Premium />,
+    withAutorRol: false,
+    container: false,
+  }
 ];
