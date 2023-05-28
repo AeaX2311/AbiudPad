@@ -14,7 +14,7 @@ export default function WattpadStudiosInfo() {
 
 function LeftContent() {
   return (
-    <Grid item xs={6}>
+    <Grid item xs={12} sm={6}>
       <div className="imgContainer">
         <img
           src="/resources/wattpadStudiosPoster.png"
@@ -28,7 +28,7 @@ function LeftContent() {
 
 function RightContent() {
   return (
-    <Grid item xs={6}>
+    <Grid item xs={12} sm={6}>
       <div className="imgContainer left">
         <img
           src="/resources/wattpadStudiosLogo.svg"
@@ -44,9 +44,9 @@ function RightContent() {
       </p>
       <p>Wattpad studios trabaja con patrocinadores como:</p>
       <div className="partners">
-        <img src="/resources/sony.svg" alt="Sony logo"/>
-        <img src="/resources/hulu.svg" alt="Hulu logo"/>
-        <img src="/resources/syfy.svg" alt="Syfy logo"/>
+        <img src="/resources/sony.svg" alt="Sony logo" />
+        <img src="/resources/hulu.svg" alt="Hulu logo" />
+        <img src="/resources/syfy.svg" alt="Syfy logo" />
       </div>
     </Grid>
   );

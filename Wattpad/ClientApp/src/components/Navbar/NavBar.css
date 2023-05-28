@@ -15,17 +15,14 @@
 
 .ulFooter {
   display: flex;
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: row;
   flex-direction: row;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
   justify-content: center;
   padding: 0;
   margin: 0 40px 8px;
   list-style-type: none;
   align-items: center;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .ulFooter li:first-child {
