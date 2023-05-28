@@ -8,23 +8,11 @@ import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
 
 export default function EncabezadoDetalleLibro({ libro }) {
   return (
-    <div
-      style={{
-        width: "98%",
-        marginBottom: "40px",
-        boxShadow: "0 8px 12px rgba(18,18,18,.16)",
-        padding: "20px",
-      }}
+    <div className="detalleLibroHeader"
     >
       <center>
         <Card
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            minHeight: 287,
-            width: 500,
-            boxShadow: "none !important",
-          }}
+          className="detalleLibroHeaderContainer"
         >
           <CardMedia
             component="img"
@@ -41,7 +29,7 @@ export default function EncabezadoDetalleLibro({ libro }) {
             }}
           >
             <CardContent sx={{ flex: "1 0 auto" }}>
-              <div style={{ display: "flex", alignItems: "center" }}>
+              <div className="detalleLibroTitleContainer">
                 {libro.esHistoriaPagada && (
                   <PaidOutlinedIcon
                     sx={{ fontSize: "2.7em", color: "#977516" }}
@@ -50,8 +38,10 @@ export default function EncabezadoDetalleLibro({ libro }) {
                 <h1 style={{ textAlign: "initial" }}>{libro.nombre}</h1>
               </div>
 
-              <PropiedadesLibroStack libro={libro} />
-              <BotonLeer toCapitulo={`/LeerCapitulo/${libro.idLibro}/1`} />
+              <Box sx={{ display: { xs: "none", md: "flex" }, flexDirection: 'column', alignItems: 'center' }}>
+                <PropiedadesLibroStack libro={libro} />
+                <BotonLeer toCapitulo={`/LeerCapitulo/${libro.idLibro}/1`} />
+              </Box>
             </CardContent>
           </Box>
         </Card>

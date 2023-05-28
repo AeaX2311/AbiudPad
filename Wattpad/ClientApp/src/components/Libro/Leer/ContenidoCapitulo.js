@@ -14,14 +14,14 @@ export default function ContenidoCapitulo({ capitulo, libro, rendered }) {
 
   return (
     <Grid container spacing={2} maxWidth="lg">
-      <Grid item xs={3}>
+      <Grid item xs={12} sm={3}>
         <LeftContent autor={libro.usuarioAutor} />
       </Grid>
-      <Grid item xs={6}>
+      <Grid item xs={12} sm={6}>
         <MiddleContent capitulo={capitulo} libro={libro} rendered={rendered} />
         <br/>
       </Grid>
-      <Grid item xs={3}>
+      <Grid item xs={12} sm={3}>
         <RightContent />
       </Grid>
       {getTipoMembresia() === "Básica" && (
@@ -29,7 +29,7 @@ export default function ContenidoCapitulo({ capitulo, libro, rendered }) {
           <img
             src="/resources/Anuncio3.png"
             alt="Anuncio"
-            style={{ marginTop: "70px", marginBottom: "30px" }}
+            style={{ marginTop: "70px", marginBottom: "30px", maxWidth: "100%" }}
           />
         </Grid>
       )}
@@ -74,7 +74,7 @@ function MiddleContent({ capitulo, libro, rendered }) {
       </div>
       <Divider sx={{ marginTop: "60px", marginBottom: "60px" }} />
       {rendered ? (
-        <>
+        <div style={{padding: 15}}>
           <ContenidoPorLineas contenido={capitulo.contenido} />
           {nextCap ? (
             <Button onClick={toNextCap} className="btnLeerSiguiente">
@@ -83,7 +83,7 @@ function MiddleContent({ capitulo, libro, rendered }) {
           ) : (
             <></>
           )}
-        </>
+        </div>
       ) : (
         <div>
           <p>

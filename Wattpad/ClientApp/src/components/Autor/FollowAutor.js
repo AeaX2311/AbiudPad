@@ -18,7 +18,9 @@ export default function FollowAutor({ autor }) {
           <Typography variant="body2" color="text.secondary">
             Compartir
           </Typography>
-          <CompartirPerfil horizontalmente={false} />
+          <CompartirPerfil
+            horizontalmente={window.matchMedia("(max-width: 767px)").matches}
+          />
         </div>
       ) : (
         <Skeleton variant="circular" width="72px" height="72px" />
