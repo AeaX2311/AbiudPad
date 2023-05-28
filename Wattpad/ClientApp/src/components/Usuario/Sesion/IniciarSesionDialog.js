@@ -53,7 +53,9 @@ export default function IniciarSesionDialog() {
   return (
     <div>
       {!isAuthenticated && (
-        <Button onClick={handleClickOpen}>Iniciar sesión</Button>
+        <Button id="btnIniciarSesion" onClick={handleClickOpen}>
+          Iniciar sesión
+        </Button>
       )}
 
       <Dialog open={open} onClose={handleClose}>
@@ -110,12 +112,12 @@ export default function IniciarSesionDialog() {
               </Typography>
             </Grid>
             <Grid item xs={1}>
-              <CrearUsuarioDialog/>
+              <CrearUsuarioDialog />
             </Grid>
           </Grid>
-        </DialogActions>       
+        </DialogActions>
 
-        <ErrorAlert message={error}/> 
+        <ErrorAlert message={error} />
       </Dialog>
     </div>
   );

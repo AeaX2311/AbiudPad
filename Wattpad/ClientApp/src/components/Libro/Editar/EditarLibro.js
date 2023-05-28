@@ -6,7 +6,7 @@ import Grid from "@mui/material/Grid";
 import Item from "@mui/material/Grid";
 import ImageUpload from "../../Image/ImageUpload";
 import { WLibroContext } from "../../../context/WLibroContext";
-import TabController from "./Tabs/TabController";
+import TabController from "./Tabs/TabController"
 
 export default function EditarLibro() {
   const { idLibro } = useParams();
@@ -35,6 +35,7 @@ export default function EditarLibro() {
           categorias: libro.categorias.map((c) => c.nombre),
           idUsuarioAutor: libro.idUsuarioAutor,
           capitulos: libro.capitulos,
+          esHistoriaPagada: libro.esHistoriaPagada,
         };
 
         setLibro(ml);
@@ -75,4 +76,5 @@ const modeloLibro = {
   horasLecturaEstimadas: 0,
   categorias: [],
   idUsuarioAutor: 0,
+  esHistoriaPagada: false,
 };

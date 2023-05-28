@@ -3,6 +3,7 @@ import Dialog from "@mui/material/Dialog";
 import Link from "@mui/material/Link";
 import Box from "@mui/material/Box";
 import TarjetaLibro from "../Listado/TarjetaLibro";
+import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
 
 export default function DetalleLibroDialog({ libro }) {
   //Dialogo
@@ -25,12 +26,24 @@ export default function DetalleLibroDialog({ libro }) {
           color="#222"
           onClick={handleClickOpen}
         >
-          {libro.nombre}
+          <div style={{ display: "flex", alignItems: "center" }}>
+            {libro.esHistoriaPagada && (
+              <PaidOutlinedIcon sx={{ fontSize: "1.1em", color: '#977516' }} />
+            )}
+            {libro.nombre}
+          </div>
         </Link>
       </Box>
 
-      <Dialog open={open} onClose={handleClose} sx={{width: '700px !important', marginLeft: 'calc((100% - 700px) / 2) !important'}}>
-        <TarjetaLibro libro={libro} multiplicador={2}/>
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        sx={{
+          width: "700px !important",
+          marginLeft: "calc((100% - 700px) / 2) !important",
+        }}
+      >
+        <TarjetaLibro libro={libro} multiplicador={2} />
       </Dialog>
     </>
   );

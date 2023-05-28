@@ -1,6 +1,6 @@
 import { Container } from "@mui/material";
 import Grid from "@mui/material/Grid";
-import Button from "@mui/material/Button";
+import BotonesLeerEscribir from "../../common/BotonLeerEscribir";
 
 export default function Banner() {
   return (
@@ -42,18 +42,5 @@ function RightContent() {
         />
       </div>
     </Grid>
-  );
-}
-
-export function BotonesLeerEscribir() {
-  return (
-    <div style={{ marginBottom: "50px" }}>
-      <Button variant="contained" className="btnBanner">
-        Empezar a leer
-      </Button>
-      <Button variant="contained" className="btnBanner">
-        Empezar a escribir
-      </Button>
-    </div>
   );
 }

@@ -4,6 +4,7 @@ import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import PropiedadesLibroStack from "../Listado/PropiedadesLibroStack";
 import BotonLeer from "../Leer/BotonLeer";
+import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
 
 export default function EncabezadoDetalleLibro({ libro }) {
   return (
@@ -19,14 +20,15 @@ export default function EncabezadoDetalleLibro({ libro }) {
         <Card
           sx={{
             display: "flex",
-            height: 287,
+            alignItems: "center",
+            minHeight: 287,
             width: 500,
             boxShadow: "none !important",
           }}
         >
           <CardMedia
             component="img"
-            sx={{ width: 183 }}
+            sx={{ width: 183, height: 287 }}
             image={"/resources/portadas/" + libro.portadaNombreImagen}
             alt={libro.nombre}
           />
@@ -39,10 +41,17 @@ export default function EncabezadoDetalleLibro({ libro }) {
             }}
           >
             <CardContent sx={{ flex: "1 0 auto" }}>
-              <h1 style={{ textAlign: "initial" }}>{libro.nombre}</h1>
+              <div style={{ display: "flex", alignItems: "center" }}>
+                {libro.esHistoriaPagada && (
+                  <PaidOutlinedIcon
+                    sx={{ fontSize: "2.7em", color: "#977516" }}
+                  />
+                )}
+                <h1 style={{ textAlign: "initial" }}>{libro.nombre}</h1>
+              </div>
 
               <PropiedadesLibroStack libro={libro} />
-              <BotonLeer />
+              <BotonLeer toCapitulo={`/LeerCapitulo/${libro.idLibro}/1`} />
             </CardContent>
           </Box>
         </Card>

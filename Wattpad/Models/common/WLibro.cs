@@ -22,6 +22,8 @@ public partial class WLibro {
 
     public int IdUsuarioAutor { get; set; }
 
+    public bool EsHistoriaPagada { get; set; }
+
     public virtual WUsuario UsuarioAutor { get; set; } = null!;
 
     public virtual List<WCategoria> Categorias { get; set; } = new List<WCategoria>();

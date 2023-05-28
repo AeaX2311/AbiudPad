@@ -8,6 +8,9 @@ import CategoriasMultipleSelect from "../../../Categoria/MultipleSelect";
 import { WLibroContext } from "../../../../context/WLibroContext";
 import ErrorAlert from "../../../Alertas/ErrorAlert";
 import { Skeleton } from "@mui/material";
+import FormGroup from "@mui/material/FormGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Checkbox from "@mui/material/Checkbox";
 
 export default function LibroTab({ libroOriginal }) {
   const { updateLibro } = useContext(WLibroContext);
@@ -17,9 +20,11 @@ export default function LibroTab({ libroOriginal }) {
   const [error, setError] = useState(null);
 
   function handleChangeLibro(e) {
+    var value = e.target.value; if (value === "on" || value === "off") value = e.target.checked;
+
     setLibro({
       ...libro,
-      [e.target.name]: e.target.value,
+      [e.target.name]: value,
     });
   }
 
@@ -115,6 +120,23 @@ export default function LibroTab({ libroOriginal }) {
             categoriasSelecteds={libro.categorias}
             onChangeCategorias={onChangeCategorias}
           />
+
+          <FormGroup>
+            <FormControlLabel
+              control={
+                <Checkbox
+                  name="esHistoriaPagada"
+                  checked={libro.esHistoriaPagada}
+                  onChange={(e) => handleChangeLibro(e)}
+                />
+              }
+              label={
+                <Typography sx={{ fontSize: 12 }} color="textSecondary">
+                  Es una historia de paga
+                </Typography>
+              }
+            />
+          </FormGroup>
 
           <Button onClick={handleSubmitForm} type="button">
             Guardar cambios

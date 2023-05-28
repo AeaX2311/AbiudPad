@@ -9,6 +9,7 @@ import LinkAutor from "../../Autor/LinkAutor";
 import DetalleLibroDialog from "../Detalle/DetalleLibroDialog";
 import CategoriaVisorReducido from "../../Categoria/CategoriaVisorReducido";
 import { Skeleton } from "@mui/material";
+import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
 
 export default function TarjetaLibro({ libro, multiplicador }) {
   return (
@@ -37,7 +38,12 @@ export default function TarjetaLibro({ libro, multiplicador }) {
                   to={`/DetalleLibro/${libro.idLibro}`}
                   className="btnLinkEncabezado"
                 >
-                  {libro.nombre}
+                  <div style={{ display: "flex", alignItems: "center" }}>
+                    {libro.esHistoriaPagada && (
+                      <PaidOutlinedIcon sx={{ fontSize: "2em", color: '#977516' }} />
+                    )}
+                    {libro.nombre}
+                  </div>
                 </LinkR>
               )}
 

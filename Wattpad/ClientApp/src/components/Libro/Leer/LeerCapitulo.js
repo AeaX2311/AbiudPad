@@ -1,6 +1,7 @@
 import { useContext, useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { WLibroContext } from "../../../context/WLibroContext";
+import { WUsuarioContext } from "../../../context/WUsuarioContext";
 import Skeleton from "@mui/material/Skeleton";
 import ContenidoCapitulo from "./ContenidoCapitulo";
 import Funbar from "../../Navbar/Funcional/Funbar";
@@ -8,8 +9,9 @@ import Funbar from "../../Navbar/Funcional/Funbar";
 export default function LeerCapitulo() {
   const { findById } = useContext(WLibroContext);
   const { idLibro, idCapitulo } = useParams();
-
   const [libro, setLibro] = useState(null);
+  const { getTipoMembresia } = useContext(WUsuarioContext);
+
   useEffect(() => {
     setLibro(findById(idLibro));
   }, [idLibro]);
@@ -31,6 +33,7 @@ export default function LeerCapitulo() {
     );
   }, [idCapitulo]);
 
+  console.log(getTipoMembresia());
   return (
     <>
       {capitulo ? (
@@ -38,9 +41,19 @@ export default function LeerCapitulo() {
           <Funbar libro={libro} selectedIdCapitulo={capitulo.idCapitulo} />
           <center>
             <div
-              style={{ background: "#9f8c8c", width: "100%", height: "340px" }}
+              style={{
+                background: "#9f8c8c",
+                width: "100%",
+                height: "340px",
+              }}
             />
-            <ContenidoCapitulo capitulo={capitulo} libro={libro} />
+            <ContenidoCapitulo
+              capitulo={capitulo}
+              libro={libro}
+              rendered={
+                !libro.esHistoriaPagada || getTipoMembresia() === "Premium+"
+              }
+            />
           </center>
         </>
       ) : (

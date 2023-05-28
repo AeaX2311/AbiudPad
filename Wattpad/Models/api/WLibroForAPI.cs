@@ -18,5 +18,7 @@ public class WLibroForAPI
 
     public int IdUsuarioAutor { get; set; }
 
+    public bool EsHistoriaPagada { get; set; }
+
     public List<string> Categorias { get; set; } = new List<string>();
 }
