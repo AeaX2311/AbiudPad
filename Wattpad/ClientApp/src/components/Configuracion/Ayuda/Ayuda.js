@@ -16,7 +16,7 @@ export default function Ayuda() {
     <>
       <EncabezadoAyuda />
       <Container maxWidth="lg">
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }}>
+        <div className="ayudaContent">
           {buttons.map((button, it) => (
             <StyledButton
               title={button.title}

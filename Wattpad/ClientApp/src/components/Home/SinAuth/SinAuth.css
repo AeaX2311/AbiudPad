@@ -7,25 +7,6 @@
   padding: 100px 0 40px;
 }
 
-@media screen and (max-width: 768px) {
-  .containerBanner {
-    background-size: auto 60%;
-  }
-
-  .btnBanner {
-    margin-top: 5px !important;
-  }
-}
-
-@media screen and (max-width: 576px) {
-  .containerBanner {
-    background-size: auto 40%;
-  }
-
-  .btnBanner {
-    margin-top: 5px !important;
-  }
-}
 .h2Banner {
   font-size: 50px;
   font-weight: 700;
@@ -62,6 +43,7 @@
 .left {
   justify-content: initial !important;
 }
+
 .btnBanner {
   margin-left: 0 !important;
   margin-right: 16px !important;
@@ -127,4 +109,28 @@
   padding-top: 62px;
   margin-bottom: 60px;
   margin-top: 30px;
+}
+
+@media screen and (max-width: 768px) {
+  .containerBanner {
+    background-size: auto 60%;
+  }
+
+  .btnBanner {
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+    margin-top: 5px !important;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .containerBanner {
+    background-size: auto 40%;
+  }
+
+  .btnBanner {
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+    margin-top: 5px !important;
+  }
 }
