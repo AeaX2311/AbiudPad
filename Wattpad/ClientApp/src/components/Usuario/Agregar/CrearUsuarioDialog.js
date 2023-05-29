@@ -35,6 +35,7 @@ const modeloUsuario = {
   contraseniaConfirm: "",
   fechaNacimiento: null,
   tipoUsuario: "L",
+  idTipoMembresia: 1,
 };
 
 const MenuProps = {

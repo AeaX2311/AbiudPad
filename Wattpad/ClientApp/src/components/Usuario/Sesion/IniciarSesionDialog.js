@@ -55,7 +55,7 @@ export default function IniciarSesionDialog() {
   return (
     <div>
       {!isAuthenticated && (
-        <Button id="btnRegistrarse" onClick={handleClickOpen}>
+        <Button id="btnIniciarSesion" onClick={handleClickOpen}>
           <Box sx={{ display: { xs: "flex", md: "none" } }}>
             <LoginOutlinedIcon />
           </Box>
