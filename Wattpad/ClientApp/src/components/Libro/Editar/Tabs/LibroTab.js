@@ -49,6 +49,9 @@ export default function LibroTab({ libroOriginal }) {
   async function guardarLibro() {
     try {
       await updateLibro(libroForSave);
+      //Redirigira a main
+      window.location.href = "/";
+
     } catch (error) {
       throw new Error("No se pudo actualizar el libro: " + error.message);
     }

@@ -33,7 +33,6 @@ export default function LeerCapitulo() {
     );
   }, [idCapitulo]);
 
-  console.log(getTipoMembresia());
   return (
     <>
       {capitulo ? (

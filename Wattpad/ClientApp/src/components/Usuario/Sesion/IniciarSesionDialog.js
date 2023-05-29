@@ -11,6 +11,8 @@ import Typography from "@mui/material/Typography";
 import CrearUsuarioDialog from "../Agregar/CrearUsuarioDialog";
 import Grid from "@mui/material/Grid";
 import ErrorAlert from "../../Alertas/ErrorAlert";
+import LoginOutlinedIcon from "@mui/icons-material/LoginOutlined";
+import Box from "@mui/material/Box";
 
 const modeloLoginUsuario = {
   correoElectronico: "",
@@ -54,7 +56,10 @@ export default function IniciarSesionDialog() {
     <div>
       {!isAuthenticated && (
         <Button id="btnIniciarSesion" onClick={handleClickOpen}>
-          Iniciar sesión
+          <Box sx={{ display: { xs: "flex", md: "none" } }}>
+            <LoginOutlinedIcon />
+          </Box>
+          <Box sx={{ display: { xs: "none", md: "flex" } }}>Iniciar sesión</Box>
         </Button>
       )}
 

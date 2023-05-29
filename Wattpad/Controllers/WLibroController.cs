@@ -161,7 +161,6 @@ namespace Wattpad.Controllers
             {
                 return BadRequest(new { mensaje = "No se ha enviado el id del libro." });
             }
-
         }
 
         /// <summary>

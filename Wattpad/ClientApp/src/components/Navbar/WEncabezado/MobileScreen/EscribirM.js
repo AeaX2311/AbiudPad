@@ -1,34 +1,23 @@
-import { useContext, useState } from "react";
+import React, { useState, useContext } from "react";
 import { Link as LinkR } from "react-router-dom";
-import { WUsuarioContext } from "../../../context/WUsuarioContext";
+import { WUsuarioContext } from "../../../../context/WUsuarioContext";
 import Menu from "@mui/material/Menu";
 import { MenuItem } from "@mui/material";
-import CrearUsuarioDialog from "../../Usuario/Agregar/CrearUsuarioDialog";
-import IniciarSesionDialog from "../../Usuario/Sesion/IniciarSesionDialog";
-import LabelIconUsuario from "../../Usuario/Perfil/LabelIconUsuario";
-import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
-import PremiumBoton from "../../Usuario/Premium/PremiumBoton";
+import DriveFileRenameOutlineOutlinedIcon from "@mui/icons-material/DriveFileRenameOutlineOutlined";
+import Typography from "@mui/material/Typography";
 
-export default function UserR() {
-  const { isAuthenticated, usuarioAutentificado, userRole } =
-    useContext(WUsuarioContext);
-
-  const [anchoEscribir, setAnchoEscribir] = useState(null);
+export default function EscribirM() {
+  const { userRole } = useContext(WUsuarioContext);
   const handleOpenEscribirMenu = (event) => {
     setAnchoEscribir(event.currentTarget);
   };
+  const [anchoEscribir, setAnchoEscribir] = useState(null);
   const handleCloseEscribirMenu = () => {
     setAnchoEscribir(null);
   };
 
   return (
-    <div className="divBotones">
-      {isAuthenticated && <PremiumBoton />}
-
-      <CrearUsuarioDialog />
-
-      <IniciarSesionDialog />
-
+    <>
       {userRole != null && userRole === "A" && (
         <LinkR
           to="#"
@@ -36,15 +25,8 @@ export default function UserR() {
           onClick={handleOpenEscribirMenu}
           className="btnLinkEncabezado"
         >
-          <div style={{ display: "flex", alignItems: "center" }}>
-            Escribir
-            <ArrowDropDownIcon />
-          </div>
+          <DriveFileRenameOutlineOutlinedIcon />
         </LinkR>
-      )}
-
-      {isAuthenticated && (
-        <LabelIconUsuario usuario={usuarioAutentificado} esEncabezado={true} />
       )}
 
       <Menu
@@ -67,21 +49,25 @@ export default function UserR() {
           <LinkR
             to="/AgregarLibro"
             underline="none"
-            className="btnLinkEncabezado"
+            className="btnLinkEncabezado containerSelectionMenu"
           >
-            Crear nueva historia
+            <Typography className="itemSelectionMenu">
+              Crear nueva historia
+            </Typography>
           </LinkR>
         </MenuItem>
         <MenuItem onClick={handleCloseEscribirMenu}>
           <LinkR
             to="/VerMisHistorias"
             underline="none"
-            className="btnLinkEncabezado"
+            className="btnLinkEncabezado containerSelectionMenu"
           >
-            Ver mis historias
+            <Typography className="itemSelectionMenu">
+              Ver mis historias
+            </Typography>
           </LinkR>
         </MenuItem>
       </Menu>
-    </div>
+    </>
   );
 }

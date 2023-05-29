@@ -7,7 +7,6 @@ export default function Capitulobar({ idLibro }) {
   const [libro, setLibro] = useState(null);
   
   useEffect(() => {
-    console.log("idLibro: ", idLibro);
     setLibro(findById(idLibro));
   }, []);
 

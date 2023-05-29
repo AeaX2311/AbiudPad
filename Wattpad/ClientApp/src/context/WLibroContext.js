@@ -51,16 +51,13 @@ export function WLibroContextProvider(props) {
    */
   async function updateLibro(libro) {
     try {
-      const result = await makeApiAuthenticatedRequest(
+      await makeApiAuthenticatedRequest(
         `WLibro`,
         "PUT",
         JSON.stringify(libro),
         "application/json; charset=UTF-8",
         { idLibro: libro.idLibro }
       );
-
-      const index = libros.findIndex((l) => l.idLibro === result.idLibro);
-      libros[index] = result;
     } catch (error) {
       throw new Error(error.message);
     }

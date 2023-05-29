@@ -20,12 +20,14 @@ export default function ListadoCapitulos({ libro }) {
           key={it}
           sx={{ py: 0, minHeight: 32, color: "rgba(255,255,255,.8)" }}
         >
-          <LinkR to={`/LeerCapitulo/${libro.idLibro}/${capitulo.idCapitulo}`}>
-              <Typography textAlign="center">{capitulo.titulo}</Typography>
-            </LinkR>
-          {/* <Link underline="none" variant="body1" className="linkCapitulo">
-            {item}
-          </Link> */}
+          <LinkR
+            to={`/LeerCapitulo/${libro.idLibro}/${capitulo.idCapitulo}`}
+            style={{ width: "100%", textDecoration: "none" }}
+          >
+            <Typography align="left" width="100%">
+              {capitulo.titulo}
+            </Typography>
+          </LinkR>
         </ListItemButton>
       ))}
     </Container>

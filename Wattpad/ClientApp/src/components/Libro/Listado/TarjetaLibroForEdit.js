@@ -7,7 +7,7 @@ import Button from "@mui/material/Button";
 
 export default function TarjetaLibroForEdit({ libro }) {
   return (
-    <Card sx={{ display: "flex", height: 125 }}>
+    <Card className="tarjetaLibroEdit">
       <CardMedia
         component="img"
         sx={{ width: 80 }}
@@ -15,21 +15,8 @@ export default function TarjetaLibroForEdit({ libro }) {
         alt={libro.nombre}
       />
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          width: "100%",
-          alignItems: "center",
-        }}
-      >
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            height: 200,
-          }}
-        >
+      <div className="editTarjetaLibro">
+        <Box>
           <CardContent sx={{ flex: "1 0 auto" }}>
             <h3>{libro.nombre}</h3>
             <PropiedadesLibroStack libro={libro} />

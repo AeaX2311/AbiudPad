@@ -11,7 +11,11 @@ import CategoriaVisorReducido from "../../Categoria/CategoriaVisorReducido";
 import { Skeleton } from "@mui/material";
 import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
 
-export default function TarjetaLibro({ libro, multiplicador }) {
+export default function TarjetaLibro({
+  libro,
+  multiplicador,
+  directoADetalle = false,
+}) {
   return (
     <>
       {libro ? (
@@ -31,7 +35,7 @@ export default function TarjetaLibro({ libro, multiplicador }) {
             }}
           >
             <CardContent sx={{ flex: "1 0 auto" }}>
-              {multiplicador === 1 ? (
+              {multiplicador === 1 && !directoADetalle ? (
                 <DetalleLibroDialog libro={libro} />
               ) : (
                 <LinkR
@@ -40,7 +44,9 @@ export default function TarjetaLibro({ libro, multiplicador }) {
                 >
                   <div style={{ display: "flex", alignItems: "center" }}>
                     {libro.esHistoriaPagada && (
-                      <PaidOutlinedIcon sx={{ fontSize: "2em", color: '#977516' }} />
+                      <PaidOutlinedIcon
+                        sx={{ fontSize: "2em", color: "#977516" }}
+                      />
                     )}
                     {libro.nombre}
                   </div>

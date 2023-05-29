@@ -36,10 +36,10 @@ export default function PerfilDetalle() {
           </Button>
         </center>
       </Grid>
-      <Grid item xs={4}>
+      <Grid item xs={12} sm={4}>
         <LeftContent />
       </Grid>
-      <Grid item xs={8}>
+      <Grid item xs={12} sm={8}>
         {userRole != null && userRole === "A" && <RightContent1 />}
         <RightContent2 />
       </Grid>

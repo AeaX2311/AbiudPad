@@ -3,7 +3,6 @@ import { WCategoriaContext } from "../../../../context/WCategoriaContext";
 import { WUsuarioContext } from "../../../../context/WUsuarioContext";
 import { Link as LinkR } from "react-router-dom";
 import { useContext } from "react";
-import Box from "@mui/material/Box";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import Typography from "@mui/material/Typography";
@@ -21,7 +20,7 @@ export default function MenuFS() {
   };
 
   return (
-    <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
+    <>
       {isAuthenticated && (
         <>
           <LinkR
@@ -66,12 +65,17 @@ export default function MenuFS() {
             key={categoria.idCategoria}
             onClick={handleCloseCategoriasMenu}
           >
-            <LinkR to={`/Libros/${categoria.idCategoria}`}>
-              <Typography textAlign="center">{categoria.nombre}</Typography>
+            <LinkR
+              to={`/Libros/${categoria.idCategoria}`}
+              className="containerSelectionMenu"
+            >
+              <Typography className="itemSelectionMenu">
+                {categoria.nombre}
+              </Typography>
             </LinkR>
           </MenuItem>
         ))}
       </Menu>
-    </Box>
+    </>
   );
 }

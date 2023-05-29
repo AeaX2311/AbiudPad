@@ -91,3 +91,17 @@ a {
   font-size: 14px !important;
   font-weight: 600 !important;
 }
+
+.containerSelectionMenu {
+  width: 100% !important;
+  text-decoration: none !important;
+}
+
+.itemSelectionMenu {
+  text-align: center;
+  width: 100%;
+}
+
+.itemSelectionMenu:hover {
+  font-weight: bold;
+}

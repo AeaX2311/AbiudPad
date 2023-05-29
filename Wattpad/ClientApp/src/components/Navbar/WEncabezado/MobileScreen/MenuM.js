@@ -1,59 +1,75 @@
 import { useState } from "react";
-import Box from "@mui/material/Box";
+import { useContext } from "react";
+import { Link as LinkR } from "react-router-dom";
+import { WCategoriaContext } from "../../../../context/WCategoriaContext";
+import { WUsuarioContext } from "../../../../context/WUsuarioContext";
 import IconButton from "@mui/material/IconButton";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import MenuIcon from "@mui/icons-material/Menu";
+import AutoStoriesOutlinedIcon from "@mui/icons-material/AutoStoriesOutlined";
 import Typography from "@mui/material/Typography";
 
-const pages = ["Leer", "Comunidad"]; //TODO: Borrar,. esto es para el "responsive" pero no se usara
-
 export default function MenuM() {
-  const [anchorElNav, setAnchorElNav] = useState(null);
-  const handleOpenNavMenu = (event) => {
-    setAnchorElNav(event.currentTarget);
+  const { categorias } = useContext(WCategoriaContext);
+  const { isAuthenticated } = useContext(WUsuarioContext);
+
+  const [anchoCategorias, setAnchoCategorias] = useState(null);
+  const handleOpenCategoriasMenu = (event) => {
+    setAnchoCategorias(event.currentTarget);
   };
-  const handleCloseNavMenu = () => {
-    setAnchorElNav(null);
+  const handleCloseCategoriasMenu = () => {
+    setAnchoCategorias(null);
   };
 
   return (
-    <Box sx={{ display: { xs: "flex", md: "none" } }}>
-      <IconButton
-        size="large"
-        aria-label="account of current user"
-        aria-controls="menu-appbar"
-        aria-haspopup="true"
-        onClick={handleOpenNavMenu}
-        color="inherit"
-      >
-        <MenuIcon />
-      </IconButton>
+    <>
+      {isAuthenticated && (
+        <>
+          <IconButton
+            size="large"
+            aria-label="account of current user"
+            aria-controls="menu-appbar"
+            aria-haspopup="true"
+            onClick={handleOpenCategoriasMenu}
+            color="inherit"
+          >
+            <AutoStoriesOutlinedIcon />
+          </IconButton>
 
-      <Menu
-        id="menu-appbar"
-        anchorEl={anchorElNav}
-        anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "left",
-        }}
-        keepMounted
-        transformOrigin={{
-          vertical: "top",
-          horizontal: "left",
-        }}
-        open={Boolean(anchorElNav)}
-        onClose={handleCloseNavMenu}
-        sx={{
-          display: { xs: "block", md: "none" },
-        }}
-      >
-        {pages.map((page) => (
-          <MenuItem key={page} onClick={handleCloseNavMenu}>
-            <Typography textAlign="center">{page}</Typography>
-          </MenuItem>
-        ))}
-      </Menu>
-    </Box>
+          <Menu
+            id="menu-categorias"
+            sx={{ mt: "45px" }}
+            anchorEl={anchoCategorias}
+            keepMounted
+            open={Boolean(anchoCategorias)}
+            onClose={handleCloseCategoriasMenu}
+            anchorOrigin={{
+              vertical: "top",
+              horizontal: "right",
+            }}
+            transformOrigin={{
+              vertical: "top",
+              horizontal: "right",
+            }}
+          >
+            {categorias.map((categoria) => (
+              <MenuItem
+                key={categoria.idCategoria}
+                onClick={handleCloseCategoriasMenu}
+              >
+                <LinkR
+                  to={`/Libros/${categoria.idCategoria}`}
+                  className="containerSelectionMenu"
+                >
+                  <Typography className="itemSelectionMenu">
+                    {categoria.nombre}
+                  </Typography>
+                </LinkR>
+              </MenuItem>
+            ))}
+          </Menu>
+        </>
+      )}
+    </>
   );
 }

@@ -35,7 +35,7 @@ function ListadoLibros() {
               key={libro.idLibro}
               sx={{ height: 250 }}
             >
-              <TarjetaLibro libro={libro} multiplicador={1} />
+              <TarjetaLibro libro={libro} multiplicador={1} directoADetalle={window.matchMedia('(max-width: 670px)').matches}/>
             </Grid>
           ))
         ) : (
@@ -47,7 +47,7 @@ function ListadoLibros() {
               <img
                 src="/resources/Anuncio3.png"
                 alt="Anuncio"
-                style={{ marginTop: "70px", marginBottom: "30px" }}
+                style={{ marginTop: "70px", marginBottom: "30px", maxWidth: "100%"}}
               />
             </center>
           </Grid>

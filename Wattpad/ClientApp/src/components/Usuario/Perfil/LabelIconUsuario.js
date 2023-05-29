@@ -8,6 +8,7 @@ import Typography from "@mui/material/Typography";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import CerrarSesionBoton from "../Sesion/CerrarSesionBoton";
 import Skeleton from "@mui/material/Skeleton";
+import Box from "@mui/material/Box";
 
 const settings = [
   ["Mi perfil", "/Perfil"],
@@ -36,13 +37,17 @@ export default function LabelIconUsuario({ usuario, esEncabezado }) {
           sx={{ p: 0 }}
         >
           <Avatar>{usuario.nombre[0]}</Avatar>
-          <Typography
-            variant="subtitle1"
-            sx={{ color: "black", paddingLeft: "7px", fontWeight: "bold" }}
-          >
-            {usuario.nombre}
-          </Typography>
-          {esEncabezado && <ArrowDropDownIcon />}
+
+          {esEncabezado ? (
+            <Box sx={{ display: { xs: "none", md: "flex" } }}>
+              <UserNameTitle usuario={usuario} />
+              <ArrowDropDownIcon />
+            </Box>
+          ) : (
+            <>
+              <UserNameTitle usuario={usuario} />
+            </>
+          )}
         </IconButton>
       ) : (
         <Skeleton variant="rectangular" width={127} />
@@ -66,8 +71,10 @@ export default function LabelIconUsuario({ usuario, esEncabezado }) {
       >
         {settings.map((setting) => (
           <MenuItem key={setting[0]} onClick={handleCloseUserMenu}>
-            <LinkR to={setting[1]}>
-              <Typography textAlign="center">{setting[0]}</Typography>
+            <LinkR to={setting[1]} className="containerSelectionMenu">
+              <Typography className="itemSelectionMenu">
+                {setting[0]}
+              </Typography>
             </LinkR>
           </MenuItem>
         ))}
@@ -77,5 +84,16 @@ export default function LabelIconUsuario({ usuario, esEncabezado }) {
         </MenuItem>
       </Menu>
     </>
+  );
+}
+
+function UserNameTitle({ usuario }) {
+  return (
+    <Typography
+      variant="subtitle1"
+      sx={{ color: "black", paddingLeft: "7px", fontWeight: "bold" }}
+    >
+      {usuario.nombre}
+    </Typography>
   );
 }

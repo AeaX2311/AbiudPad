@@ -17,7 +17,7 @@ export default function Banner() {
 
 function LeftContent() {
   return (
-    <Grid item xs={6}>
+    <Grid item xs={12} sm={6}>
       <h2 className="h2Banner">Hola, somos Wattpad.</h2>
       <h3 className="h3Banner">
         La plataforma social de historias más amada en el mundo
@@ -33,7 +33,7 @@ function LeftContent() {
 
 function RightContent() {
   return (
-    <Grid item xs={6}>
+    <Grid item xs={12} sm={6}>
       <div className="imgContainer">
         <img
           src="/resources/BannerInfo.png"

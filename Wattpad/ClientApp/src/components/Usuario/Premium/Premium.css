@@ -71,3 +71,12 @@
   line-height: 22px !important;
   margin: 10px;
 }
+
+@media screen and (max-width: 576px) {
+  .divCardsPremium {
+    flex-direction: column;
+  }
+  .premiumCard {
+    margin-top: 20px;
+  }
+}

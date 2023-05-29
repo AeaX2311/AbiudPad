@@ -21,6 +21,8 @@ import Typography from "@mui/material/Typography";
 import Checkbox from "@mui/material/Checkbox";
 import { RadioGroup, Radio } from "@mui/material";
 import ErrorAlert from "../../Alertas/ErrorAlert";
+import Box from "@mui/material/Box";
+import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined";
 
 const modeloUsuario = {
   idUsuario: null,
@@ -33,6 +35,7 @@ const modeloUsuario = {
   contraseniaConfirm: "",
   fechaNacimiento: null,
   tipoUsuario: "L",
+  idTipoMembresia: 1,
 };
 
 const MenuProps = {
@@ -126,7 +129,10 @@ export default function CrearUsuarioDialog() {
     <div>
       {!isAuthenticated && (
         <Button id="btnRegistrarse" onClick={handleClickOpen}>
-          Crear cuenta
+          <Box sx={{ display: { xs: "flex", md: "none" } }}>
+            <PersonAddAltOutlinedIcon />
+          </Box>
+          <Box sx={{ display: { xs: "none", md: "flex" } }}>Crear cuenta</Box>
         </Button>
       )}
 
