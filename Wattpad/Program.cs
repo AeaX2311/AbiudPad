@@ -25,7 +25,7 @@ builder.Services.AddDbContext<WattpadContext>(o => o.UseSqlServer(connectionStri
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
-        options.RequireHttpsMetadata = false;
+        options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
         options.SaveToken = true;
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -44,6 +44,10 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
+    // shortcut: AddProblemDetails() is .NET 7+, so the ProblemDetails body is written here until the Stage 3 upgrade.
+    app.UseExceptionHandler(e => e.Run(context =>
+        Results.Problem(statusCode: StatusCodes.Status500InternalServerError).ExecuteAsync(context)));
+    app.UseHsts();
 }
 
 app.UseStaticFiles();
