@@ -2,15 +2,15 @@ USE [Wattpad]
 GO
 
 --------------------------------------------USUARIOS QUE SON AUTORES
-INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Esther A.', 'esther@wp.com', GETDATE(), 'qwerty123', 'A')
-INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Genesis V.', 'genesis@wp.com', GETDATE(), 'qwerty123', 'A')
-INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Juan S.', 'juan@wp.com', GETDATE(), 'qwerty123', 'A')
-INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Ximena B.', 'ximena@wp.com', GETDATE(), 'qwerty123', 'A')
-INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Nancy A.', 'nancy@wp.com', GETDATE(), 'qwerty123', 'A')
-INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Alan C.', 'alan@wp.com', GETDATE(), 'qwerty123', 'A')
-INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Pedro R.', 'pedro@wp.com', GETDATE(), 'qwerty123', 'A')
-INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Lupe D.', 'lupe@wp.com', GETDATE(), 'qwerty123', 'A')
-INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Denisse V.', 'denisse@wp.com', GETDATE(), 'qwerty123', 'L')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Esther A.', 'esther@wp.com', GETDATE(), 'AQAAAAEAACcQAAAAEBrfe5xBLP831xArdMt4GmYKK0vVgzaq6cvVp1svge9qeAfb2yp0pWCWIk3LbCV/Vw==', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Genesis V.', 'genesis@wp.com', GETDATE(), 'AQAAAAEAACcQAAAAEAmacAHzzCmLbD7d4vAAO3oCPfHS8reVmRkXwAXSm1qRTm7kBy7ei7PhWwjtzoROcw==', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Juan S.', 'juan@wp.com', GETDATE(), 'AQAAAAEAACcQAAAAECV6wAt5boUAeu15/27gJ+IEHXULVsvwMxy+qbPm7gh+1ih39AhWb/A9PLLf6r3IHA==', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Ximena B.', 'ximena@wp.com', GETDATE(), 'AQAAAAEAACcQAAAAEKWPTLGK80MFTCwlC3TZq2y9BxtxuyhZ3Mf4KZrpSw2ubLyGsVAr18qf18dSxZTMzw==', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Nancy A.', 'nancy@wp.com', GETDATE(), 'AQAAAAEAACcQAAAAEEZ4GyaJexNiEW7d7zHSjNw8Wy1iodjdtqlhZCgr7IlV9BVgELU7D2JJA4c2FnLhnw==', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Alan C.', 'alan@wp.com', GETDATE(), 'AQAAAAEAACcQAAAAEMwX/MijYPTMu3C4FezaX4jDc0RCzlHxLzpZfqe51LGWF6t9O3AIPLPfqpZv4WGEyQ==', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Pedro R.', 'pedro@wp.com', GETDATE(), 'AQAAAAEAACcQAAAAEJuvjYMxCGNTzoNPLRzH2UdsEl1fSgWRgXrdwsfEToqUyot9hCNizjw+/lMsFN+vgQ==', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Lupe D.', 'lupe@wp.com', GETDATE(), 'AQAAAAEAACcQAAAAEI6SVQl01V95Q9Kh9stJrmPoOUAxD+I9Wzn5HzrJXuZUvc64CFmtdgtpk3stpnj4tw==', 'A')
+INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) VALUES('Denisse V.', 'denisse@wp.com', GETDATE(), 'AQAAAAEAACcQAAAAENhXn/LMp/0w0BvAtkNUa5ArAPOJpISdMt2he47G3HhFk+N9xIAsLd1ttF8kO8ITzg==', 'L')
 
 
 --------------------------------------------LIBROS

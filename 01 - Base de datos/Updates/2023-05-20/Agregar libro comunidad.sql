@@ -3,7 +3,7 @@ GO
 
 -- Agregar "Libro" comunidad
 INSERT INTO w_usuarios(nombre, correo_electronico, fecha_nacimiento, contrasenia, tipo_usuario) 
-VALUES('Wattpad', 'wattpad@wp.com', GETDATE(), 'qwerty123', 'A')
+VALUES('Wattpad', 'wattpad@wp.com', GETDATE(), 'AQAAAAEAACcQAAAAENX6+0cG0EeHkGsIjO+kI8wKpVA0x1ld2Lu2nubmPZ23mIp+i/8GZMhWQXzc/rjvAQ==', 'A')
 
 INSERT INTO w_libros(id_usuario_autor, nombre, portada_nombre_imagen, estrellas, horas_lectura_estimadas, vistas, descripcion, fecha_modifica)
 VALUES(10, 'Community Happenings', 'ComunnityHappenings.jpg', 5, 1, 100, 'Welcome to The Wattpad HQ Community Happenings story! 

@@ -18,7 +18,7 @@ CREATE TABLE w_usuarios(
 	nombre VARCHAR(100) NOT NULL,
 	correo_electronico VARCHAR(200) NOT NULL,
 	fecha_nacimiento DATE NOT NULL,
-	contrasenia VARCHAR(50) NOT NULL,
+	contrasenia VARCHAR(255) NOT NULL,
 	tipo_usuario VARCHAR(1) NOT NULL DEFAULT('L'),
 
 	CONSTRAINT PK_WUsuario PRIMARY KEY CLUSTERED(id_usuario)

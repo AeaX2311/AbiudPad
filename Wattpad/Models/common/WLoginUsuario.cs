@@ -1,7 +1,12 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Wattpad.Models;
 
 public class WLoginUsuario
 {
-    public string? CorreoElectronico { get; set; } = null!;
-    public string? Contrasenia { get; set; } = null!;
+    [Required, MaxLength(200)]
+    public string? CorreoElectronico { get; set; }
+
+    [Required, MaxLength(100)]
+    public string? Contrasenia { get; set; }
 }

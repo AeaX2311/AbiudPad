@@ -114,7 +114,6 @@ export default function CrearUsuarioDialog() {
         usuario.diaNacimiento
       );
 
-      console.log(usuario);
       await addUsuario(usuario);
       handleClose();
       await iniciarSesion(usuario);

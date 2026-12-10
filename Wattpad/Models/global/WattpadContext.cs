@@ -105,7 +105,7 @@ public partial class WattpadContext : DbContext {
 
             entity.Property(e => e.IdUsuario).HasColumnName("id_usuario").ValueGeneratedOnAdd();
             entity.Property(e => e.Contrasenia)
-                .HasMaxLength(50)
+                .HasMaxLength(255)
                 .IsUnicode(false)
                 .HasColumnName("contrasenia");
             entity.Property(e => e.CorreoElectronico)

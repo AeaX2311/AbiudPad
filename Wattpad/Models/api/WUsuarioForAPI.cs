@@ -1,15 +1,19 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Wattpad.Models;
 
+/// <summary>Body of PUT api/WUsuario (self update). The user type cannot be changed.</summary>
 public class WUsuarioForAPI
 {
-    public string? Nombre { get; set; } = null!;
+    [Required, MaxLength(100)]
+    public string? Nombre { get; set; }
 
-    public string? CorreoElectronico { get; set; } = null!;
+    [Required, EmailAddress, MaxLength(200)]
+    public string? CorreoElectronico { get; set; }
 
-    public DateTime? FechaNacimiento { get; set; } = null!;
+    [Required]
+    public DateTime? FechaNacimiento { get; set; }
 
-    public string? TipoUsuario { get; set; } = null!;
-
-    public int? IdTipoMembresia { get; set; } = null!;
-
+    [Required, Range(1, 3)]
+    public int? IdTipoMembresia { get; set; }
 }

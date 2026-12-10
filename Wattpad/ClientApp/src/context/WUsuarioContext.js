@@ -94,25 +94,11 @@ export function WUsuarioContextProvider(props) {
       const result = await makeApiAuthenticatedRequest(
         "WUsuario",
         "PUT",
-        JSON.stringify(usuario),
-        "application/json charset=utf-8",
-        { idUsuario: usuario.idUsuario }
+        JSON.stringify(usuario)
       );
 
-      await cerrarSesion();
-      await iniciarSesion(result);
-    } catch (error) {
-      throw new Error(error.message);
-    }
-  }
-
-  /**
-   * Elimina un usuario
-   * @param {Int16Array} id
-   */
-  async function deleteUsuario(id) {
-    try {
-      await makeApiRequest("WUsuario/" + id, "DELETE");
+      localStorage.setItem("accessToken", result.token);
+      await getUserLogueado();
     } catch (error) {
       throw new Error(error.message);
     }
@@ -160,7 +146,6 @@ export function WUsuarioContextProvider(props) {
         setTipoMembresia,
         addUsuario,
         updateUsuario,
-        deleteUsuario,
         iniciarSesion,
         cerrarSesion,
       }}
