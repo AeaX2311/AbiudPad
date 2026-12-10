@@ -64,24 +64,31 @@ export function WLibroContextProvider(props) {
   }
 
   /**
-   * Guarda una imagen en el servidor
+   * Guarda la portada de un libro en el servidor (el servidor genera el nombre del archivo)
    * @param {File} image
-   * @param {String} name
+   * @param {Int16Array} idLibro
+   * @returns nombre del archivo guardado
    */
-  async function addPortada(image, name) {
+  async function addPortada(image, idLibro) {
     try {
       const formData = new FormData();
       formData.append("image", image);
-      formData.append("title", name);
+      formData.append("idLibro", idLibro);
 
-      await makeApiAuthenticatedRequest(
+      const { portadaNombreImagen } = await makeApiAuthenticatedRequest(
         "WLibro/SubirImagen",
         "POST",
         formData,
         ""
       );
 
-      return true;
+      setLibros((actuales) =>
+        actuales.map((libro) =>
+          libro.idLibro === idLibro ? { ...libro, portadaNombreImagen } : libro
+        )
+      );
+
+      return portadaNombreImagen;
     } catch (error) {
       throw new Error(error.message);
     }

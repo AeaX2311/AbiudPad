@@ -1,12 +1,16 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Wattpad.Models;
 
 public class WCapituloForAPI
 {
-    public int? IdLibro { get; set; } = null!;
+    [Required]
+    public int? IdLibro { get; set; }
 
-    public int? IdCapitulo { get; set; } = null!;
-    
-    public string? Titulo { get; set; } = null!;
+    public int? IdCapitulo { get; set; }
 
-    public string Contenido { get; set; } = null!;
+    [MaxLength(50)]
+    public string? Titulo { get; set; }
+
+    public string? Contenido { get; set; }
 }

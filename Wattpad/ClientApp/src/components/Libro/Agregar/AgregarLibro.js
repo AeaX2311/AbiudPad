@@ -2,7 +2,6 @@
 import "../../Usuario/Usuario.css";
 import { useState, useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { WUsuarioContext } from "../../../context/WUsuarioContext";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
@@ -19,7 +18,6 @@ import Checkbox from "@mui/material/Checkbox";
 
 export default function AgregarLibro() {
   const navigate = useNavigate();
-  const { usuarioAutentificado } = useContext(WUsuarioContext);
   const { addLibro, addPortada, exists } = useContext(WLibroContext);
   const [libro, setLibro] = useState(modeloLibro);
   const [libroForSave, setLibroForSave] = useState(null);
@@ -66,9 +64,9 @@ export default function AgregarLibro() {
     }
   }
 
-  async function guardarImagenPortada() {
+  async function guardarImagenPortada(idLibro) {
     try {
-      await addPortada(file, libroForSave.nombre);
+      await addPortada(file, idLibro);
     } catch (error) {
       throw new Error("No se pudo guardar la imagen: " + error.message);
     }
@@ -81,7 +79,7 @@ export default function AgregarLibro() {
     const guardarTodo = async () => {
       try {
         const idLibroCreado = await guardarLibro();
-        await guardarImagenPortada();
+        await guardarImagenPortada(idLibroCreado);
 
         //Redireccionar al perfil del usuario
         setTimeout(() => {
@@ -102,18 +100,13 @@ export default function AgregarLibro() {
     try {
       await validarDatosLibro();
 
-      //Setear datos por defecto
-      const idAutor = usuarioAutentificado.idUsuario;
-      const nombreImagen = libro.nombre + "." + file.name.split(".").pop();
-
+      //Setear datos por defecto (el autor y la portada los asigna el servidor)
       //De aqui te mueves al useEffect
       setLibroForSave({
         ...libro,
-        idUsuarioAutor: idAutor,
         horasLecturaEstimadas: 1,
         vistas: 0,
         estrellas: 0,
-        portadaNombreImagen: nombreImagen,
       });
     } catch (error) {
       setError(error.message);
