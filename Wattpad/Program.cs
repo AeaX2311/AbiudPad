@@ -1,13 +1,27 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Wattpad.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Secrets come from User Secrets (Development) or environment variables (JWT__key, ConnectionStrings__DBconnection).
+var jwtKey = builder.Configuration["JWT:key"];
+if (string.IsNullOrEmpty(jwtKey) || Encoding.UTF8.GetByteCount(jwtKey) < 32)
+    throw new InvalidOperationException(
+        "JWT:key is missing or shorter than 32 bytes (HS256 needs at least 256 bits). " +
+        "Set it with `dotnet user-secrets set \"JWT:key\" \"<random value>\"` or the JWT__key environment variable.");
+
+var connectionString = builder.Configuration.GetConnectionString("DBconnection");
+if (string.IsNullOrEmpty(connectionString))
+    throw new InvalidOperationException(
+        "ConnectionStrings:DBconnection is missing. " +
+        "Set it with `dotnet user-secrets set \"ConnectionStrings:DBconnection\" \"<value>\"` or the ConnectionStrings__DBconnection environment variable.");
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddDbContext<WattpadContext>();
+builder.Services.AddDbContext<WattpadContext>(o => o.UseSqlServer(connectionString));
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -21,14 +35,15 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateIssuerSigningKey = true,
             ValidIssuer = builder.Configuration["JWT:issuer"],
             ValidAudience = builder.Configuration["JWT:audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JWT:key"]))
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
         };
     });
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if(!app.Environment.IsDevelopment()) {
+if (!app.Environment.IsDevelopment())
+{
 }
 
 app.UseStaticFiles();

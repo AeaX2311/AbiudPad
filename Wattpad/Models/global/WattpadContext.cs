@@ -1,14 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace Wattpad.Models;
 
 public partial class WattpadContext : DbContext {
-    public WattpadContext() { }
     public WattpadContext(DbContextOptions<WattpadContext> options) : base(options) { }
-
-    private readonly IConfiguration configuration = new ConfigurationBuilder().AddJsonFile("appsettings.json", optional: false, reloadOnChange: false).Build();
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        => optionsBuilder.UseSqlServer(configuration.GetSection("ConnectionStrings")["DBconnection"]);
 
     public virtual DbSet<WCategoria> WCategorias { get; set; } = null!;
     public virtual DbSet<WLibro> WLibros { get; set; } = null!;
