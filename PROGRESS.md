@@ -9,19 +9,19 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
 ## Stage checklist
 
 - [x] **Stage 0 — Planning** (this file and `STAGES.md`)
-- [ ] **Stage 1 — Security**
-  - [ ] Move JWT key and connection string out of `Wattpad/appsettings.json` (User Secrets / env vars), add placeholder example config, fix `.gitignore`
-  - [ ] Make `WattpadContext` take its connection string from DI configuration (it currently reads `appsettings.json` by itself, so secrets would be ignored)
-  - [ ] Fail fast at startup when the JWT key is missing or shorter than 32 bytes
-  - [ ] Record the "git history stays as is" decision in this file
-  - [ ] Hash passwords (PBKDF2 via `PasswordHasher<T>` from the shared framework), SQL update script that widens the column and rehashes the seed users, update `[INSERTS].sql`
-  - [ ] Lock down `WUsuarioController` (remove anonymous `GetAll`, remove or self-restrict `Delete`, self-only `Put` without role/membership escalation, DTO for register, never return passwords)
-  - [ ] Ownership checks on book and chapter write endpoints; author id from the token, not the body
-  - [ ] Harden `SubirImagen` (server-generated file name, extension/content/size checks, no path traversal)
-  - [ ] Input validation matching DB column lengths; no `e.Message` leaks; global exception handling
-  - [ ] Frontend review (token storage decision, XSS vectors, remove `console.log` of the password)
-  - [ ] `npm audit` and `dotnet list package --vulnerable`: fix in-major issues, remove unused vulnerable deps, log the rest
-  - [ ] Builds green, stage log entry
+- [x] **Stage 1 — Security**
+  - [x] Move JWT key and connection string out of `Wattpad/appsettings.json` (User Secrets / env vars), add placeholder example config, fix `.gitignore`
+  - [x] Make `WattpadContext` take its connection string from DI configuration (it currently reads `appsettings.json` by itself, so secrets would be ignored)
+  - [x] Fail fast at startup when the JWT key is missing or shorter than 32 bytes
+  - [x] Record the "git history stays as is" decision in this file
+  - [x] Hash passwords (PBKDF2 via `PasswordHasher<T>` from the shared framework), SQL update script that widens the column and rehashes the seed users, update `[INSERTS].sql`
+  - [x] Lock down `WUsuarioController` (remove anonymous `GetAll`, remove or self-restrict `Delete`, self-only `Put` without role/membership escalation, DTO for register, never return passwords)
+  - [x] Ownership checks on book and chapter write endpoints; author id from the token, not the body
+  - [x] Harden `SubirImagen` (server-generated file name, extension/content/size checks, no path traversal)
+  - [x] Input validation matching DB column lengths; no `e.Message` leaks; global exception handling
+  - [x] Frontend review (token storage decision, XSS vectors, remove `console.log` of the password)
+  - [x] `npm audit` and `dotnet list package --vulnerable`: fix in-major issues, remove unused vulnerable deps, log the rest
+  - [x] Builds green, stage log entry
 - [ ] **Stage 2 — Branding and copyright cleanup**
   - [ ] Rename product to AbiudPad in UI text, `<title>`, `manifest.json`, meta tags, favicon
   - [ ] Rename `Wattpad/` → `AbiudPad/`, `Wattpad.sln`/`.csproj` → `AbiudPad.*`, namespace `Wattpad` → `AbiudPad`, `WattpadContext` → `AbiudPadContext`, DB name, `package.json` name; fix every path reference (`.vscode`, csproj, launchSettings, docs)
@@ -36,18 +36,20 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
   - [ ] Vitest replaces react-scripts Jest; minimal ESLint flat config so `npm run lint` keeps working
   - [ ] Remove unused deps; upgrade low-risk deps to current majors; exact pins; lockfile; `.nvmrc` + `engines`
   - [ ] Backend to current .NET LTS (.NET 10) with exact package versions and `global.json`, or log it if the SDK is missing
+  - [ ] Security leftovers from Stage 1: `react-router-dom` 7 (open-redirect/ReDoS advisories are only fixed in 7.x), `AddProblemDetails()` instead of the hand-written exception handler in `Program.cs` (.NET 7+ API), remaining transitive NuGet advisories (see Findings → Dependency audit)
   - [ ] Builds green, stage log entry
 - [ ] **Stage 4 — Backend refactor (C#)**
   - [ ] English identifiers (entities, DTOs, controllers, routes, DB objects via SQL scripts), frontend calls updated in the same stage
   - [ ] Thin controllers + services, DTOs, async end to end, validation, ProblemDetails, structured logging, Options pattern
   - [ ] RESTful routes (ids in the route, not in custom headers), list endpoint without chapter bodies
-  - [ ] Cover uploads stored outside the source tree
+  - [ ] Cover uploads stored outside the source tree (also delete the old file when a cover is replaced)
+  - [ ] Leftovers from Stage 1: `Vistas`/`Estrellas` are still client-settable on book PUT; chapter id is `MAX+1` (race); login takes longer for a known e-mail than for an unknown one (timing enumeration; registration's 409 reveals e-mails anyway)
   - [ ] Rename `00 - Analisis/` and `01 - Base de datos/` folders to English
   - [ ] Builds green, app works end to end in API mode, stage log entry
 - [ ] **Stage 5 — Frontend refactor (React)**
   - [ ] English file/component/hook/variable names, feature-based folders
   - [ ] Service layer (`authService`, `bookService`, `categoryService`, `userService`) with `api` implementation, selected by `VITE_DATA_SOURCE`
-  - [ ] Auth bootstrap + role-based route guards (fixes redirect-on-refresh), validated forms, consistent loading/error states
+  - [ ] Auth bootstrap + role-based route guards (fixes redirect-on-refresh), validated forms, consistent loading/error states. `EditarCapitulo` route is still `withAutorRol: false` (the server rejects non-owners since Stage 1; the UI should not show the page)
   - [ ] Delete-book action for writers (backend endpoint already exists, UI does not)
   - [ ] Remove hacks and dead code (hidden-link `.click()`, `window.location` reloads, state mutation, BOMs)
   - [ ] ESLint + Prettier configured, lint clean
@@ -95,7 +97,7 @@ Analysis done on `dev` @ `cd9a055` on 2026-12-09.
 | Area | Current | Notes |
 |---|---|---|
 | Backend target | `net6.0` (`Wattpad/Wattpad.csproj`) | .NET 6 is out of support (Nov 2024). |
-| .NET on this machine | SDK **8.0.204** only; runtimes 6.0.29, 7.0.18, 8.0.4/8.0.34, 9.0.23 | **No .NET 10 SDK.** .NET 8 left support on 2026-11-10; current LTS is .NET 10. |
+| .NET on this machine | SDK **8.0.204** only; runtimes 6.0.29, 7.0.18, 8.0.4/8.0.34, 9.0.23 | **No .NET 10 SDK.** .NET 8 left support on 2026-11-10; current LTS is .NET 10. Update 2026-12-10 (Stage 1): `dotnet` now resolves SDK **10.0.405**, so the .NET 10 SDK is installed. |
 | Backend packages | `Microsoft.AspNetCore.Authentication.JwtBearer` 6.0.0, `Microsoft.AspNetCore.SpaProxy` 6.0.13, `Microsoft.EntityFrameworkCore.SqlServer` 7.0.3, `Microsoft.EntityFrameworkCore.Tools` 7.0.3 | EF Core 7 on a net6 app (version mismatch). |
 | Database | SQL Server, hand-written scripts in `01 - Base de datos/` (no EF migrations) | Scripts are ANSI/Latin-1 encoded (accents show as mojibake in UTF-8 tools). |
 | Frontend | CRA `react-scripts` 5.0.1, React 18.2.0, `react-router-dom` 6.10.0, `@mui/material` 5.11.12, `@mui/icons-material` 5.11.11, `@mui/base` 5.0.0-alpha.122 (only for `TextareaAutosize`), emotion 11.10.6, `react-material-ui-carousel` ^3.4.2 | All ranges are caret (`^`), not exact. `package-lock.json` (lockfile v2) is committed. |
@@ -117,7 +119,13 @@ Values are intentionally not copied here.
 
 Git history contains the same values. Per your instructions, history will not be rewritten (decision recorded in Stage 1).
 
+**Stage 1 status (2026-12-10): fixed.** `appsettings.json` keeps only non-secret settings with empty `ConnectionStrings:DBconnection` and `JWT:key`; real values come from User Secrets (`UserSecretsId` in `Wattpad.csproj`) or environment variables (`ConnectionStrings__DBconnection`, `JWT__key`). `appsettings.Example.json` documents the shape with placeholders. `WattpadContext` is configured from DI, and `Program.cs` refuses to start when the key is missing or shorter than 32 bytes, or the connection string is missing. Seed SQL stores PBKDF2 hashes. The `.gitignore` rules for `appsettings.json` were replaced with rules for real secret files (`appsettings.*.local.json`, `secrets.json`, `*.env.local`, `.env.*.local`).
+
+**Decision: git history is not rewritten.** The JWT key and connection string were only ever used on a local development machine (Trusted_Connection, no password; nothing deployed), and this is a demo project, so rewriting published history costs more than it protects. The old key is **retired and must never be reused** anywhere; the seed passwords are demo values for fictional accounts.
+
 ### Security issues (input for Stage 1)
+
+**Stage 1 status (2026-12-10):** items 1–10 and 12 fixed and verified with requests against a copy of the local DB (see the Stage 1 log); 11, 13 and 14 are decisions recorded under "Security decisions" below.
 
 1. Passwords stored and compared in plain text (`w_usuarios.contrasenia VARCHAR(50)`; `WUsuarioController.Login` compares strings in the query).
 2. `GET api/WUsuario/GetAll` is anonymous and returns every user **including passwords**. Not used by the UI.
@@ -133,6 +141,22 @@ Git history contains the same values. Per your instructions, history will not be
 12. `CrearUsuarioDialog.js` logs the whole user object, **including the password**, with `console.log`.
 13. CORS: not configured (same-origin through the dev proxy), which is the correct default. No raw SQL anywhere (EF LINQ only), so no SQL injection found.
 14. `npm audit`: 113 advisories (9 critical, 39 high, 56 moderate, 9 low). Almost all come from the `react-scripts` 5 toolchain (fixed by Stage 3). Direct ones: `react-router-dom` 6.10.0 (fixable in 6.x), `http-proxy-middleware` 2.0.6 (fixable in 2.x), `oidc-client` (unused, remove). `dotnet list package --vulnerable` not run yet (Stage 1).
+
+### Security decisions (Stage 1)
+
+- **No CORS.** The SPA calls the API same-origin (CRA dev proxy in development, files served by ASP.NET Core in production), so no cross-origin policy is needed; adding one would only widen access.
+- **Token in `localStorage`, kept on purpose.** The Stage 6 static demo has no server and cannot use httpOnly cookies, and cookie auth would add CSRF handling to API mode. Mitigations: 1-hour token lifetime, no HTML injection sinks in the client (see below), and a Content-Security-Policy in Stage 6 (`public/_headers`).
+- **XSS / secrets scan of the client:** `git grep` finds no `dangerouslySetInnerHTML`, `innerHTML`, `eval(` or `new Function` in `Wattpad/ClientApp/src`; `.env` and `.env.development` only hold `BROWSER=none` and `PORT=44420`; no keys or tokens in client code.
+- **Token claims:** NameIdentifier, Name and two Role claims (user type, membership; Stage 4 redesigns them). E-mail and date of birth were removed: `GET api/WUsuario/GetUsuarioLogeado` now reads the user from the database (so the profile still shows the e-mail and the membership is always current) and nothing reads them from the token.
+- **Book writes:** the author is always the logged-in user, and the cover file name can only be set by `SubirImagen` (body values for `idUsuarioAutor` and `portadaNombreImagen` are ignored).
+- **ProblemDetails:** `AddProblemDetails()` does not exist in .NET 6, so `Program.cs` writes a bare 500 ProblemDetails (no exception message) from `UseExceptionHandler` outside Development. Model validation errors already come back as ValidationProblemDetails (`[ApiController]`). Stage 3 switches to `AddProblemDetails()`.
+
+### Dependency audit (Stage 1, 2026-12-10)
+
+| Check | Before | After | Notes |
+|---|---|---|---|
+| `npm audit` (ClientApp) | 117 (9 low, 60 moderate, 39 high, 9 critical) | 113 (9 low, 61 moderate, 35 high, 8 critical) | Re-measured before changes (113 on 2026-12-09; new advisories were published since). Removed unused `oidc-client`; `react-router-dom` 6.10.0 → 6.30.6 and `http-proxy-middleware` 2.0.6 → 2.0.12, both pinned exactly. `http-proxy-middleware` is clean; `react-router` 6.x still has advisories fixed only in 7.x (Stage 3). The rest comes from the `react-scripts` 5 toolchain (Stage 3). |
+| `dotnet list package --vulnerable --include-transitive` | 8 transitive: Azure.Identity 1.6.0, Microsoft.Data.SqlClient 5.0.1, Microsoft.IdentityModel.JsonWebTokens 6.21.0, System.Drawing.Common 5.0.0, System.Formats.Asn1 5.0.0, System.IdentityModel.Tokens.Jwt 6.21.0, System.Text.Json 7.0.0 | 4 transitive: Azure.Identity 1.10.3 (moderate), Microsoft.Identity.Client 4.56.0 (low), System.Formats.Asn1 5.0.0 (high), System.Text.Json 7.0.0 (high) | Patch updates within major: JwtBearer and SpaProxy 6.0.0/6.0.13 → 6.0.36, EF Core SqlServer/Tools 7.0.3 → 7.0.20. The rest needs the .NET 10 upgrade (Stage 3). |
 
 ### Wattpad brand assets and real content
 
@@ -225,10 +249,20 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 
 ## Needs your attention
 
-1. **Install the .NET 10 SDK before Stage 3.** Only SDK 8.0.204 is installed, and .NET 8 left support on 2026-11-10. Without .NET 10, Stage 3 will skip the backend upgrade and log it.
-2. **Local database after Stage 1.** You will need to run the new SQL update script (password hashing) and set User Secrets locally; Stage 1 will log the exact commands here.
+1. ~~Install the .NET 10 SDK before Stage 3.~~ Done: on 2026-12-10 `dotnet` resolves SDK 10.0.405.
+2. **Local database and secrets after Stage 1.**
+   - **Run the update script on your local DB** (it widens `w_usuarios.contrasenia` to `VARCHAR(255)` and sets every seed user's password to a hash of the same demo password):
+     `sqlcmd -S <your-server> -E -C -i "01 - Base de datos/Updates/2026-12-10/Hashear contrasenias.sql"` (or open it in SSMS and run it). Until you do, nobody can log in. It was tested on a temporary copy of your DB (dropped afterwards); your `Wattpad` DB was **not** changed.
+   - Users you created by hand (in your DB: ids 14 and 15) keep a plaintext value and can no longer log in; register them again.
+   - **User Secrets** are already set on this machine (a new random JWT key and your local connection string). On another machine, from `Wattpad/`:
+     ```
+     dotnet user-secrets set "JWT:key" "<random value of at least 32 bytes, e.g. output of: openssl rand -hex 32>"
+     dotnet user-secrets set "ConnectionStrings:DBconnection" "Server=<your-sql-server>;Database=Wattpad;TrustServerCertificate=True;Trusted_Connection=True;"
+     ```
+     Or set the environment variables `JWT__key` and `ConnectionStrings__DBconnection`. Without them the app stops at startup with a message saying what is missing.
+   - Tokens issued before Stage 1 are invalid (new key): log out and in again if the browser still holds an old one.
 3. **Reference file location.** You described `docs/reference/demo-notice.txt`; it actually lives at `Wattpad/docs/reference/demo-notice.txt`. It is committed there unchanged in Stage 0, and Stage 2 moves it to the repo-root `docs/reference/` when the project folder is renamed.
-4. **`CLAUDE.md` is untracked.** It was not committed. It will be out of date after Stages 2–5; commit it yourself if you want it in the repo (Stage 11 updates it if present).
+4. **`CLAUDE.md`** is now committed (`ba0b25b`). It will be out of date after Stages 2–5 (Stage 11 updates it).
 5. **GitHub repository name** (`ProyectoWattpad`) contains the trademark. Consider renaming it on GitHub (your action); the README and the demo notice will use a placeholder URL.
 6. **Real people in seed data.** The seed has names that look like real people (including yours). Stage 2 replaces them; git history keeps them.
 7. Placeholders you will fill in later: repository URL (Stage 8), live demo URL and screenshots (Stage 11).
@@ -270,3 +304,14 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 - Created branch `portfolio-revamp` from `dev`, wrote `PROGRESS.md` and `STAGES.md`, committed them with `Wattpad/docs/reference/demo-notice.txt` (unchanged).
 - Stage order kept as requested. Dependencies found and handled inside the stages: Stage 1 must also fix `WattpadContext` configuration (otherwise secrets cannot leave `appsettings.json`); Stage 1 must enforce a ≥ 32-byte JWT key (newer JwtBearer versions used in Stage 3 reject short keys); delete-book UI is added in Stage 5 because Stages 6 and 10 need full CRUD.
 - Next: **Stage 1 — Security**.
+
+### Stage 1 — Security (2026-12-10)
+- **Secrets:** JWT key and connection string removed from `Wattpad/appsettings.json` (empty placeholders), `appsettings.Example.json` added, `UserSecretsId` added, `WattpadContext` configured from DI (`OnConfiguring` and the private `ConfigurationBuilder` removed), fail-fast in `Program.cs` for a missing/short key and a missing connection string. `.gitignore` rules for `appsettings.json` replaced with rules for real secret files. History not rewritten (decision in Findings).
+- **Passwords:** `PasswordHasher<WUsuario>` (PBKDF2). Register hashes; login looks up by e-mail, verifies, returns the same 401 for unknown e-mail and wrong password, rehashes on `SuccessRehashNeeded`. New script `01 - Base de datos/Updates/2026-12-10/Hashear contrasenias.sql`; `[INSERTS].sql`, `Updates/2023-05-20/Agregar libro comunidad.sql` and `[CREAR BD Y TABLAS].sql` (column now `VARCHAR(255)`, so a fresh install accepts the hashes) updated; EF `HasMaxLength(255)`. Hashes were generated once with a throwaway console app (not committed).
+- **Users API:** `GET GetAll` and `DELETE {id}` removed (and the unused `deleteUsuario` in the client). Register takes `WRegistroUsuarioForAPI` (role allow-list `L`/`A`, membership always 1) and returns `WUsuarioResponse` (never the password). `PUT` updates only the caller (id from the token), cannot change the user type, keeps the membership change (1–3) and returns a new token; the client stores it instead of logging in again with the password. `GetUsuarioLogeado` reads the user from the DB. Token: `DateTime.UtcNow`, 1 hour, no e-mail/birth-date claims.
+- **Books API:** author from the token on `Post`; ownership check (404/403) on `Put`, `Delete`, `AddCapitulo`, `UpdateCapitulo`, `DeleteCapitulo` and `SubirImagen`; `idLibro` header parsed with `TryParse` (400). `SubirImagen`: role `A`, owner only, 2 MB limit (`RequestSizeLimit` + length check), extension allow-list (jpg/jpeg/png/webp) with matching content type, magic-byte check, GUID file name, `Path.Combine` + containment check; it stores the name on the book and returns it. `AgregarLibro.js` now uploads the cover after creating the book, with the new id. `e.Message` no longer returned.
+- **Validation and errors:** DataAnnotations on request DTOs (book name 100, description 500, cover 200, chapter title 50, user name 100, e-mail 200 + format, password 6–100). `WCapituloForAPI.Contenido` became optional: it was implicitly required, so deleting a chapter (the client sends empty content) was rejected. Bare ProblemDetails for unhandled errors and HSTS outside Development; `RequireHttpsMetadata` only outside Development. No CORS (decision in Findings).
+- **Frontend:** removed the `console.log` that printed the password; `updateUsuario` uses the returned token and the default content type; XSS/secrets scan clean; token storage decision recorded.
+- **Dependencies:** see Findings → Dependency audit (npm 117 → 113, NuGet vulnerable transitive 8 → 4; the rest needs majors, logged for Stage 3).
+- **Verification:** `dotnet build` 0 warnings (besides the net6.0 EOL notice from the .NET 10 SDK), `npm run lint` 0 errors / 42 warnings (all pre-existing: BOMs, hook deps, `eqeqeq`), `npm run build` OK (288.8 kB gzip, +0.8 kB from the router patch). Startup refused with no key, a short key and no connection string. On a temporary copy of the local DB with the update script applied: seed login OK, wrong password and unknown e-mail both 401 with the same body; removed endpoints 404; register ignores `idTipoMembresia`/`idUsuario`, rejects role `X` and short passwords (400), duplicate e-mail 409; a reader's `PUT` with `idUsuario: 1` header and `tipoUsuario: "A"` only changed their own membership and stayed `L`; membership 9 rejected; an author got 403 on another author's book and chapters (PUT, DELETE, AddCapitulo, UpdateCapitulo, DeleteCapitulo, SubirImagen); bad `idLibro` header 400; a book posted with someone else's `idUsuarioAutor` was saved under the caller; uploads: PNG and WebP OK (GUID names), text renamed `.png` 400, PNG declared as JPEG 400, SVG 400, 3 MB 400, `../../../evil.png` saved as a GUID inside `portadas/`. Production mode returns `{"type":…,"title":"An error occurred while processing your request.","status":500}` with no exception text. The CRA dev server proxied `/api/*` correctly with `http-proxy-middleware` 2.0.12. Test uploads, the DB copy and its backup file were removed. The UI itself was not clicked through in a browser.
+- Next: **Stage 2 — Branding and copyright cleanup**.
