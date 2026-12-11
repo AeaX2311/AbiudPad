@@ -206,7 +206,7 @@ namespace AbiudPad.Controllers
 
             var cabecera = new byte[12];
             await using (var lectura = image.OpenReadStream())
-                await lectura.ReadAsync(cabecera);
+                await lectura.ReadAtLeastAsync(cabecera, cabecera.Length, throwOnEndOfStream: false);
             if (!TieneFirmaDeImagen(cabecera, contentType))
                 return BadRequest(new { mensaje = "El archivo no es una imagen valida." });
 

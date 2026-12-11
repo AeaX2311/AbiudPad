@@ -21,6 +21,7 @@ if (string.IsNullOrEmpty(connectionString))
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddProblemDetails();
 builder.Services.AddDbContext<AbiudPadContext>(o => o.UseSqlServer(connectionString));
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -44,9 +45,8 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    // shortcut: AddProblemDetails() is .NET 7+, so the ProblemDetails body is written here until the Stage 3 upgrade.
-    app.UseExceptionHandler(e => e.Run(context =>
-        Results.Problem(statusCode: StatusCodes.Status500InternalServerError).ExecuteAsync(context)));
+    // Writes a bare 500 ProblemDetails (no exception details) through AddProblemDetails().
+    app.UseExceptionHandler();
     app.UseHsts();
 }
 

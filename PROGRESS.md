@@ -30,14 +30,14 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
   - [x] Replace every Wattpad / third-party brand image (see Findings) with original or license-free self-hosted assets
   - [x] Fictional books, chapters, authors, users, notifications and banners (frontend copy and SQL seed)
   - [x] Builds green, stage log entry
-- [ ] **Stage 3 — Tooling migration (CRA → Vite) and upgrades**
-  - [ ] Vite setup (`index.html` at root, `.js`→`.jsx` where JSX is used, `server.proxy` replacing `setupProxy.js`, port 44420)
-  - [ ] SpaProxy settings in `.csproj` and `launchSettings.json`; publish target uses `dist/`
-  - [ ] Vitest replaces react-scripts Jest; minimal ESLint flat config so `npm run lint` keeps working
-  - [ ] Remove unused deps; upgrade low-risk deps to current majors; exact pins; lockfile; `.nvmrc` + `engines`
-  - [ ] Backend to current .NET LTS (.NET 10) with exact package versions and `global.json`, or log it if the SDK is missing
-  - [ ] Security leftovers from Stage 1: `react-router-dom` 7 (open-redirect/ReDoS advisories are only fixed in 7.x), `AddProblemDetails()` instead of the hand-written exception handler in `Program.cs` (.NET 7+ API), remaining transitive NuGet advisories (see Findings → Dependency audit)
-  - [ ] Builds green, stage log entry
+- [x] **Stage 3 — Tooling migration (CRA → Vite) and upgrades**
+  - [x] Vite setup (`index.html` at root, `.js`→`.jsx` where JSX is used, `server.proxy` replacing `setupProxy.js`, port 44420)
+  - [x] SpaProxy settings in `.csproj` and `launchSettings.json`; publish target uses `dist/`
+  - [x] Vitest replaces react-scripts Jest; minimal ESLint flat config so `npm run lint` keeps working
+  - [x] Remove unused deps; upgrade low-risk deps to current majors; exact pins; lockfile; `.nvmrc` + `engines`
+  - [x] Backend to current .NET LTS (.NET 10) with exact package versions and `global.json`, or log it if the SDK is missing
+  - [x] Security leftovers from Stage 1: `react-router-dom` 7 (open-redirect/ReDoS advisories are only fixed in 7.x), `AddProblemDetails()` instead of the hand-written exception handler in `Program.cs` (.NET 7+ API), remaining transitive NuGet advisories (see Findings → Dependency audit)
+  - [x] Builds green, stage log entry
 - [ ] **Stage 4 — Backend refactor (C#)**
   - [ ] English identifiers (entities, DTOs, controllers, routes, DB objects via SQL scripts), frontend calls updated in the same stage
   - [ ] Thin controllers + services, DTOs, async end to end, validation, ProblemDetails, structured logging, Options pattern
@@ -158,6 +158,32 @@ Git history contains the same values. Per your instructions, history will not be
 | `npm audit` (ClientApp) | 117 (9 low, 60 moderate, 39 high, 9 critical) | 113 (9 low, 61 moderate, 35 high, 8 critical) | Re-measured before changes (113 on 2026-12-09; new advisories were published since). Removed unused `oidc-client`; `react-router-dom` 6.10.0 → 6.30.6 and `http-proxy-middleware` 2.0.6 → 2.0.12, both pinned exactly. `http-proxy-middleware` is clean; `react-router` 6.x still has advisories fixed only in 7.x (Stage 3). The rest comes from the `react-scripts` 5 toolchain (Stage 3). |
 | `dotnet list package --vulnerable --include-transitive` | 8 transitive: Azure.Identity 1.6.0, Microsoft.Data.SqlClient 5.0.1, Microsoft.IdentityModel.JsonWebTokens 6.21.0, System.Drawing.Common 5.0.0, System.Formats.Asn1 5.0.0, System.IdentityModel.Tokens.Jwt 6.21.0, System.Text.Json 7.0.0 | 4 transitive: Azure.Identity 1.10.3 (moderate), Microsoft.Identity.Client 4.56.0 (low), System.Formats.Asn1 5.0.0 (high), System.Text.Json 7.0.0 (high) | Patch updates within major: JwtBearer and SpaProxy 6.0.0/6.0.13 → 6.0.36, EF Core SqlServer/Tools 7.0.3 → 7.0.20. The rest needs the .NET 10 upgrade (Stage 3). |
 
+### Versions after Stage 3 (2026-12-10)
+
+| Package | Before | After | Decision |
+|---|---|---|---|
+| Build tool | `react-scripts` 5.0.1 (CRA) | `vite` 8.4.2, `@vitejs/plugin-react` 6.3.1 | Current stable majors. |
+| Tests | Jest via `react-scripts` (no tests) | `vitest` 5.1.2, `jsdom` 31.1.0, `@testing-library/jest-dom` 8.0.0, `@testing-library/react` 16.3.3, `@testing-library/dom` 10.4.2 | RTL added now because Stage 10 needs it and the smoke test renders a component. |
+| Lint | `eslint` 8 + `eslint-config-react-app` | `eslint` 9.39.5, `@eslint/js` 9.39.5, `eslint-plugin-react` 7.37.5, `eslint-plugin-react-hooks` 7.1.1, `eslint-plugin-jsx-a11y` 6.10.2, `globals` 17.15.0 | **ESLint 10 rejected:** `eslint-plugin-react` and `eslint-plugin-jsx-a11y` only declare support up to ESLint 9. `globals` is needed for browser globals in a flat config. |
+| `react`, `react-dom` | 18.2.0 (`^`) | 18.3.1 | **React 19 rejected:** `react-material-ui-carousel` 3.4.2 (last release May 2022) declares React `^17 \|\| ^18` and depends on MUI 5 and `framer-motion` 4. Proposal 5 (replace the carousel) unblocks React 19. |
+| `@mui/material`, `@mui/icons-material` | 5.11.x (`^`) | 5.18.0 | **MUI 6–9 rejected** for the same reason (carousel peers `@mui/material ^5`; a newer MUI would install a second MUI 5 copy). |
+| `@mui/base` | 5.0.0-alpha.122 | removed | `TextareaAutosize` now comes from `@mui/material`. |
+| `@emotion/react`, `@emotion/styled` | 11.10.6 (`^`) | 11.14.0, 11.14.1 | Latest 11.x. |
+| `react-router-dom` | 6.30.6 | 7.18.7 | Fixes the 6.x-only advisories; no v6 APIs removed in 7 are used (build, lint and the page checks pass). |
+| `react-material-ui-carousel` | 3.4.2 (`^`) | 3.4.2 | Latest; unmaintained (Proposal 5). |
+| `prop-types` | undeclared | not added | `TabPanel` propTypes dropped (React 19 ignores them anyway). |
+| Removed | | | `http-proxy-middleware`, `jquery`, `merge`, `reactstrap`, `react-router-bootstrap`, `rimraf`, `web-vitals`, 11 `workbox-*`, `ajv`, `cross-env`, `eslint-plugin-flowtype`, `eslint-plugin-import`, `nan`, `typescript`, the CRA `overrides`/`resolutions`, `eslintConfig` and `browserslist` blocks. (`oidc-client` was already gone.) |
+| Node | none | `.nvmrc` `26`, `engines.node >=26` | Node 26 is the Active LTS since October 2026 (nodejs.org index: v26.15.0 "Lithium"; `npx node@lts` does not resolve). Node 24 is in maintenance. |
+| .NET | `net6.0`, JwtBearer/SpaProxy 6.0.36, EF Core 7.0.20 | `net10.0`, all four packages 10.0.16, `global.json` SDK 10.0.405 (`rollForward: latestFeature`) | EF Core aligned with the framework. `Microsoft.Bcl.Cryptography` pinned directly to 10.0.16: JwtBearer 10.0.16 still pulls 10.0.2 transitively (GHSA-jhxf-6qff-p2jg, high). |
+
+**Audit after Stage 3:** `npm audit` **0** vulnerabilities (was 113: 9 low, 61 moderate, 35 high, 8 critical). `dotnet list package --vulnerable --include-transitive`: **none** (was 4 transitive). The machine's .NET runtime is 10.0.16, the patched release for the same advisory.
+
+**Tooling notes**
+- Vite proxies the whole `/api` prefix (`vite.config.mjs`), so new controllers no longer need a proxy entry (CLAUDE.md updated; README to follow in Stage 11).
+- `package.json` has **no** `"type": "module"` on purpose: with it, Vite 8 uses Node's CommonJS interop and the CJS default exports of MUI 5 icons and the carousel arrive as objects (blank page). Config files are `.mjs` instead. Revisit when the carousel is gone and MUI is upgraded.
+- The new `eslint-plugin-react-hooks` 7 adds React Compiler rules (`set-state-in-effect`, `immutability`); together with `no-unused-vars`, `no-empty` and `no-unexpected-multiline` they are set to `warn` until Stage 5. Lint: 0 errors, 53 warnings (42 before; the BOM rule is gone, the compiler rules are new).
+- Bundle: one JS chunk of 296 kB gzip (288.8 kB with CRA); Vite warns about the >500 kB chunk. Code splitting is Stage 9.
+
 ### Wattpad brand assets and real content
 
 All files under `Wattpad/ClientApp/public/` unless noted.
@@ -219,7 +245,7 @@ Working but simulated: Premium plan change (`CardPremium*.js`) and "Cancelar sus
 - `AddCapitulo` computes `MAX(id)+1` (race); `Post` book calls `SaveChanges` twice.
 - Membership tiers live in `w_tipos_memebresias` (typo) with `ON DELETE CASCADE` to users (deleting a tier deletes users); not mapped in EF; tier names hard-coded in the frontend.
 - Unused Razor Pages (`Pages/Error.cshtml*`), `AddControllersWithViews` + conventional route although only attribute routing is used, empty `if (!IsDevelopment)` block, no HTTPS/HSTS or exception handler.
-- `.vscode/launch.json` hard-codes `bin/Debug/net6.0/Wattpad.dll`.
+- `.vscode/launch.json` hard-codes `bin/Debug/net6.0/Wattpad.dll`. (Stage 3: now `net10.0/AbiudPad.dll`; it still has to change with every target bump.)
 - `00 - Analisis/Entidades.md` is out of date; SQL scripts are ANSI encoded.
 
 **Frontend**
@@ -274,6 +300,7 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
    `dotnet user-secrets set "ConnectionStrings:DBconnection" "Server=AEAXPC;Database=AbiudPad;TrustServerCertificate=True;Trusted_Connection=True;"`
    Seed logins are `valeria@abiudpad.example` … `comunidad@abiudpad.example` with the same demo password as before.
    - Local leftovers you can delete (ignored, never committed): `AbiudPad/ClientApp/public/resources/portadas/Laxel.jpg`, `ComunnityHappenings.jpg`, `Historia de prueba.jpg`, `Libro de prueba.jpg`.
+9. **Node 26 on Cloudflare Pages.** `AbiudPad/ClientApp/.nvmrc` pins Node 26 (current Active LTS). Stage 6 must confirm the Pages build image accepts it (set the Pages root directory to `AbiudPad/ClientApp` so it reads that `.nvmrc`); if not, use `NODE_VERSION` or drop to 24.
 
 ---
 
@@ -335,3 +362,11 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 - **Verification:** `dotnet build` 0 errors (only the net6.0 EOL warning); `npm run lint` 0 errors / 42 warnings (unchanged); `npm run build` OK. Seed tested on a temporary DB (`AbiudPadSeedTest`, all 5 scripts + the password script, exit 0): 10 users, 16 books, 45 chapters, 20 categories, 66 relations, accents correct; DB dropped afterwards. `dotnet run` against it started the SPA through SpaProxy (SpaRoot correct); screenshots via headless Edge of home (logged out/in, mobile), book detail, reading page, profile, Premium, help, notifications and the community book: same layout as before, new assets render, no broken images. Your `AbiudPad` DB was not touched.
 - Next: **Stage 3 — Tooling migration (CRA → Vite) and upgrades**.
 - **Follow-up (owner request):** the four `Updates/` scripts were folded into `[CREAR BD Y TABLAS].sql` (membership table and `id_tipo_membresia` FK on users, `es_historia_pagada` on books) and `[INSERTS].sql` (membership tiers, paid flag for author 1's books, community book appended at the end so ids 10/16/16–20 hold), then deleted with the untracked rename script. The password script is unnecessary because the seed already holds hashes and the column is `VARCHAR(255)`. A fresh install on a temporary DB gave the same result as the old multi-script install (3 tiers, 10 users, 16 books, 3 paid, 45 chapters, 20 categories, 66 relations); dropped afterwards. Schema changes from now on go into the base scripts (no `Updates/` folder; later stage prompts that mention it should edit the base scripts instead).
+
+### Stage 3 — Tooling migration and upgrades (2026-12-10)
+- **Vite:** files containing JSX renamed `.js` → `.jsx` in a pure-rename commit (96 files; `FechasData.js` and `AuthenticatedRequest.js` stay `.js`). `index.html` moved to `AbiudPad/ClientApp/` (no `%PUBLIC_URL%`, no `<base>`, module script `/src/index.jsx`), `BrowserRouter` without basename, `setupProxy.js` replaced by `server.proxy` for `/api` (same target logic, fallback `http://localhost:5001`, `secure: false`), port 44420 `strictPort`, `.env`/`.env.development` deleted, no `REACT_APP_` usages existed, CSS asset URLs now `/resources/...`. Scripts `dev`/`build`/`preview`/`lint`/`test`. csproj: `SpaProxyLaunchCommand` `npm run dev`, publish copies `dist/`, restores use `npm ci`. `.gitignore` ignores `/dist`.
+- **Tests and lint:** Vitest (jsdom, jest-dom setup in `src/setupTests.js`) with one smoke test (`TabPanel.test.jsx`). Minimal flat config `eslint.config.mjs`.
+- **Dependencies and backend:** see Findings → Versions after Stage 3 (version table, rejected upgrades, audit counts). Backend on `net10.0` with `global.json`; `AddProblemDetails()` + `UseExceptionHandler()` replace the hand-written 500 handler (Stage 1 leftover); CA2022 fixed in the cover magic-byte check (`ReadAtLeastAsync`, a short read used to leave part of the header unread). No other breaking changes surfaced.
+- **Verification:** `npm ci` from an empty `node_modules`, `npm run build`, `npm run lint` (0 errors), `npm test` (1 passed); `dotnet build` 0 warnings, 0 errors. `dotnet run` (AbiudPad profile, local DB): SpaProxy started Vite on 44420 and redirected `/` there; through the Vite proxy a seed login returned a token, `GET /api/WLibro/GetAll` with it returned the 16 books, without it 401, categories 200. Headless Edge: logged-out home renders with backgrounds, icons and carousel on the dev server and on `vite preview` (production build). The logged-in pages were not clicked through in a browser.
+- `git grep` finds no `react-scripts`, `setupProxy`, `REACT_APP_` or `%PUBLIC_URL%` outside the docs; no `^`/`~` in `package.json`.
+- Next: **Stage 4 — Backend refactor (C#)**.
