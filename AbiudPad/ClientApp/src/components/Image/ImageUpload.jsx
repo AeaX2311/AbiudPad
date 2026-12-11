@@ -6,17 +6,17 @@ import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
 import { Button } from "@mui/material";
 
 export default function ImageUpload({
-  currentFile,
+  currentUrl,
   onChangeFile,
   clickable = true,
 }) {
   const [url, setUrl] = useState(null);
 
   useEffect(() => {
-    if (currentFile != null) {
-      setUrl(`resources/portadas/${currentFile}`);
+    if (currentUrl != null) {
+      setUrl(currentUrl);
     }
-  }, [currentFile]);
+  }, [currentUrl]);
 
   const handleFileChange = (event) => {
     setUrl(URL.createObjectURL(event.target.files[0]));

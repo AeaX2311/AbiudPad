@@ -29,16 +29,9 @@ function ListadoCapitulos({ capitulos }) {
   const { deleteCap } = useContext(WLibroContext);
   const navigate = useNavigate();
 
-  function deleteCapitulo(capitulo) {
+  async function deleteCapitulo(capitulo) {
     try {
-      const capituloAPI = {
-        idLibro: capitulo.idLibro,
-        idCapitulo: capitulo.idCapitulo,
-        titulo: "",
-        contenido: "",
-      };
-
-      deleteCap(capituloAPI);
+      await deleteCap(capitulo);
 
       navigate("/EditarLibro/" + capitulo.idLibro);
     } catch (error) {

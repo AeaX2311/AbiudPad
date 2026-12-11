@@ -1,14 +1,35 @@
-﻿import { createContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect } from "react";
 import makeApiAuthenticatedRequest, {
   makeApiRequest,
 } from "./AuthenticatedRequest";
 
 export const WUsuarioContext = createContext();
 
+/** Roles as the API names them (`role` of `GET api/users/me`). */
+export const ROLES = { writer: "Writer", reader: "Reader" };
+
+// The API speaks English; components keep the Spanish shape until Stage 5 renames them.
+const toUsuario = (user) => ({
+  idUsuario: user.id,
+  nombre: user.name,
+  correoElectronico: user.email,
+  fechaNacimiento: user.birthDate,
+  tipoUsuario: user.role,
+  idTipoMembresia: user.membershipTier,
+});
+
+/** Date -> "yyyy-MM-dd" in local time (the API takes a date without time zone). */
+const toDateOnly = (date) =>
+  [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-");
+
 export function WUsuarioContextProvider(props) {
   const [usuarioAutentificado, setUsuarioAutentificado] = useState([]); //Datos del usuario autentificado
   const [isAuthenticated, setIsAuthenticated] = useState(false); //Usuario autentificado
-  const [userRole, setUserRole] = useState("T"); //Rol del usuario autentificado: T = Temporal, A = Autor, L = Lector
+  const [userRole, setUserRole] = useState("T"); //Rol del usuario autentificado: T = Temporal, o un valor de ROLES
 
   //Cada vez que el usuario inicie o cierre sesion, se actualiza el estado de autenticacion
   useEffect(() => {
@@ -25,10 +46,13 @@ export function WUsuarioContextProvider(props) {
    */
   async function iniciarSesion(usuario) {
     try {
-      const result = await makeApiAuthenticatedRequest(
-        "WUsuario/Login",
+      const result = await makeApiRequest(
+        "auth/login",
         "POST",
-        JSON.stringify(usuario)
+        JSON.stringify({
+          email: usuario.correoElectronico,
+          password: usuario.contrasenia,
+        })
       );
 
       localStorage.setItem("accessToken", result.token);
@@ -59,14 +83,11 @@ export function WUsuarioContextProvider(props) {
     if (localStorage.getItem("accessToken") == null) return;
 
     try {
-      const result = await makeApiAuthenticatedRequest(
-        "WUsuario/GetUsuarioLogeado",
-        "GET"
-      );
+      const result = await makeApiAuthenticatedRequest("users/me", "GET");
 
-      setUsuarioAutentificado(result);
+      setUsuarioAutentificado(toUsuario(result));
       setIsAuthenticated(true);
-      setUserRole(result.tipoUsuario);
+      setUserRole(result.role);
     } catch (error) {
       setIsAuthenticated(false);
       setUserRole("T");
@@ -79,26 +100,17 @@ export function WUsuarioContextProvider(props) {
    */
   async function addUsuario(usuario) {
     try {
-      await makeApiRequest("WUsuario", "POST", JSON.stringify(usuario));
-    } catch (error) {
-      throw new Error(error.message);
-    }
-  }
-
-  /**
-   * Actualiza un usuario
-   * @param {WUsuario} usuario
-   */
-  async function updateUsuario(usuario) {
-    try {
-      const result = await makeApiAuthenticatedRequest(
-        "WUsuario",
-        "PUT",
-        JSON.stringify(usuario)
+      await makeApiRequest(
+        "users",
+        "POST",
+        JSON.stringify({
+          name: usuario.nombre,
+          email: usuario.correoElectronico,
+          birthDate: toDateOnly(usuario.fechaNacimiento),
+          password: usuario.contrasenia,
+          role: usuario.tipoUsuario,
+        })
       );
-
-      localStorage.setItem("accessToken", result.token);
-      await getUserLogueado();
     } catch (error) {
       throw new Error(error.message);
     }
@@ -112,7 +124,7 @@ export function WUsuarioContextProvider(props) {
     if (usuarioAutentificado == null) return "Básica";
 
     switch (
-      usuarioAutentificado.idTipoMembresia //It should be with a relation in w_tipos_membresias... xdd
+      usuarioAutentificado.idTipoMembresia // ids of membership_tiers
     ) {
       case 1:
         return "Básica";
@@ -132,8 +144,15 @@ export function WUsuarioContextProvider(props) {
    */
   async function setTipoMembresia(idTipoMembresia) {
     if (usuarioAutentificado == null) return;
-    usuarioAutentificado.idTipoMembresia = idTipoMembresia;
-    await updateUsuario(usuarioAutentificado);
+
+    // The membership is a token claim, so the API answers with a new token.
+    const result = await makeApiAuthenticatedRequest(
+      "users/me/membership",
+      "PUT",
+      JSON.stringify({ membershipTier: idTipoMembresia })
+    );
+    localStorage.setItem("accessToken", result.token);
+    await getUserLogueado();
   }
 
   return (
@@ -145,7 +164,6 @@ export function WUsuarioContextProvider(props) {
         getTipoMembresia,
         setTipoMembresia,
         addUsuario,
-        updateUsuario,
         iniciarSesion,
         cerrarSesion,
       }}

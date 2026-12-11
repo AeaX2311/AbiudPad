@@ -1,19 +1,55 @@
-﻿import { createContext, useState, useEffect } from "react";
+﻿import { createContext, useState, useEffect, useContext } from "react";
 import makeApiAuthenticatedRequest from "./AuthenticatedRequest";
+import { WCategoriaContext, toCategoria } from "./WCategoriaContext";
 export const WLibroContext = createContext();
+
+// The API speaks English; components keep the Spanish shape until Stage 5 renames them.
+const toCapitulo = (chapter, idLibro) => ({
+  idLibro,
+  idCapitulo: chapter.id,
+  titulo: chapter.title,
+  contenido: chapter.content, // only on a single chapter, the book list has no bodies
+});
+
+const toLibro = (book) => ({
+  idLibro: book.id,
+  nombre: book.title,
+  portadaUrl: book.coverUrl,
+  descripcion: book.description,
+  vistas: book.views,
+  estrellas: book.rating,
+  horasLecturaEstimadas: book.estimatedReadingHours,
+  esHistoriaPagada: book.isPaid,
+  idUsuarioAutor: book.author.id,
+  usuarioAutor: { idUsuario: book.author.id, nombre: book.author.name },
+  categorias: book.categories.map(toCategoria),
+  capitulos: book.chapters.map((chapter) => toCapitulo(chapter, book.id)),
+});
+
+const toChapterRequest = (capitulo) => ({
+  title: capitulo.titulo,
+  content: capitulo.contenido ?? "",
+});
 
 export function WLibroContextProvider(props) {
   const [libros, setLibros] = useState([]);
+  const { categorias } = useContext(WCategoriaContext);
 
   useEffect(() => {
-    try {
-      makeApiAuthenticatedRequest("WLibro/GetAll", "GET").then((result) => {
-        setLibros(result);
-      });
-    } catch (error) {
-      console.log("No se pudo cargar los libros");
-    }
+    makeApiAuthenticatedRequest("books", "GET")
+      .then((result) => setLibros(result.map(toLibro)))
+      .catch(() => console.log("No se pudo cargar los libros"));
   }, []);
+
+  /** Los formularios manejan las categorias por nombre; la API las recibe por id. */
+  const toBookRequest = (libro) => ({
+    title: libro.nombre,
+    description: libro.descripcion,
+    isPaid: libro.esHistoriaPagada,
+    categoryIds: categorias
+      .filter((categoria) => libro.categorias.includes(categoria.nombre))
+      .map((categoria) => categoria.idCategoria),
+  });
 
   /**
    * Busca un libro por su id
@@ -30,19 +66,15 @@ export function WLibroContextProvider(props) {
    * @returns id del libro creado
    */
   async function addLibro(libro) {
-    try {
-      const result = await makeApiAuthenticatedRequest(
-        "WLibro",
-        "POST",
-        JSON.stringify(libro)
-      );
+    const result = await makeApiAuthenticatedRequest(
+      "books",
+      "POST",
+      JSON.stringify(toBookRequest(libro))
+    );
 
-      setLibros([...libros, result]);
+    setLibros([...libros, toLibro(result)]);
 
-      return result.idLibro;
-    } catch (error) {
-      throw new Error(error.message);
-    }
+    return result.id;
   }
 
   /**
@@ -50,48 +82,37 @@ export function WLibroContextProvider(props) {
    * @param {WLibro} libro
    */
   async function updateLibro(libro) {
-    try {
-      await makeApiAuthenticatedRequest(
-        `WLibro`,
-        "PUT",
-        JSON.stringify(libro),
-        "application/json; charset=UTF-8",
-        { idLibro: libro.idLibro }
-      );
-    } catch (error) {
-      throw new Error(error.message);
-    }
+    await makeApiAuthenticatedRequest(
+      `books/${libro.idLibro}`,
+      "PUT",
+      JSON.stringify(toBookRequest(libro))
+    );
   }
 
   /**
    * Guarda la portada de un libro en el servidor (el servidor genera el nombre del archivo)
    * @param {File} image
    * @param {Int16Array} idLibro
-   * @returns nombre del archivo guardado
+   * @returns url de la portada guardada
    */
   async function addPortada(image, idLibro) {
-    try {
-      const formData = new FormData();
-      formData.append("image", image);
-      formData.append("idLibro", idLibro);
+    const formData = new FormData();
+    formData.append("file", image);
 
-      const { portadaNombreImagen } = await makeApiAuthenticatedRequest(
-        "WLibro/SubirImagen",
-        "POST",
-        formData,
-        ""
-      );
+    const { coverUrl } = await makeApiAuthenticatedRequest(
+      `books/${idLibro}/cover`,
+      "POST",
+      formData,
+      ""
+    );
 
-      setLibros((actuales) =>
-        actuales.map((libro) =>
-          libro.idLibro === idLibro ? { ...libro, portadaNombreImagen } : libro
-        )
-      );
+    setLibros((actuales) =>
+      actuales.map((libro) =>
+        libro.idLibro === idLibro ? { ...libro, portadaUrl: coverUrl } : libro
+      )
+    );
 
-      return portadaNombreImagen;
-    } catch (error) {
-      throw new Error(error.message);
-    }
+    return coverUrl;
   }
 
   /**
@@ -100,11 +121,7 @@ export function WLibroContextProvider(props) {
    * @returns true si el titulo se encuentra en uso, false en caso contrario
    */
   function exists(titulo) {
-    try {
-      return libros.some((libro) => libro.nombre === titulo);
-    } catch (error) {
-      throw new Error(error.message);
-    }
+    return libros.some((libro) => libro.nombre === titulo);
   }
 
   /**
@@ -113,15 +130,9 @@ export function WLibroContextProvider(props) {
    * @returns
    */
   function findByCategoria(idCategoria) {
-    try {
-      return libros.filter((libro) => {
-        return libro.categorias.some(
-          (categoria) => categoria.idCategoria == idCategoria
-        );
-      });
-    } catch (error) {
-      throw new Error(error.message);
-    }
+    return libros.filter((libro) =>
+      libro.categorias.some((categoria) => categoria.idCategoria == idCategoria)
+    );
   }
 
   /**
@@ -130,101 +141,86 @@ export function WLibroContextProvider(props) {
    * @returns
    */
   function findByAutor(idAutor) {
-    try {
-      return libros.filter((libro) => libro.idUsuarioAutor == idAutor);
-    } catch (error) {
-      throw new Error(error.message);
-    }
+    return libros.filter((libro) => libro.idUsuarioAutor == idAutor);
   }
 
   /**
-   * Obtiene el id del siguiente capitulo de un libro
+   * Obtiene el id del capitulo que sigue a idCapitulo (los ids pueden tener huecos tras borrar)
    * @param {WLibro} libro
    * @param {Int16Array} idCapitulo
    * @returns ID del siguiente capitulo, null si no existe
    */
   function findNextCap(libro, idCapitulo) {
-    try {
-      return libro.capitulos[parseInt(idCapitulo)].idCapitulo;
-    } catch (error) {
-      return null;
-    }
+    const index = libro.capitulos.findIndex(
+      (capitulo) => capitulo.idCapitulo == idCapitulo
+    );
+    return index < 0 ? null : (libro.capitulos[index + 1]?.idCapitulo ?? null);
   }
 
   /**
-   * Obtiene un capitulo de un libro
+   * Obtiene un capitulo con su contenido desde el servidor
    * @param {Int16Array} idLibro
    * @param {Int16Array} idCapitulo
    * @returns WCapitulo
    */
-  function findCap(idLibro, idCapitulo) {
-    try {
-      return findById(idLibro).capitulos.find(
-        (capitulo) => capitulo.idCapitulo == idCapitulo
-      );
-    } catch (error) {
-      return null;
-    }
+  async function getCap(idLibro, idCapitulo) {
+    const chapter = await makeApiAuthenticatedRequest(
+      `books/${idLibro}/chapters/${idCapitulo}`,
+      "GET"
+    );
+    return toCapitulo(chapter, chapter.bookId);
   }
+
+  // shortcut: updateCap/addCap/deleteCap mutate the cached book in place (as before Stage 4); Stage 5 fixes the state handling.
 
   /**
    * Actualiza un capitulo de un libro
-   * @param {WCapituloForAPI} capitulo
+   * @param {WCapitulo} capitulo
    */
-  function updateCap(capitulo) {
-    try {
-      makeApiAuthenticatedRequest(
-        "WLibro/UpdateCapitulo",
-        "PUT",
-        JSON.stringify(capitulo)
-      );
+  async function updateCap(capitulo) {
+    await makeApiAuthenticatedRequest(
+      `books/${capitulo.idLibro}/chapters/${capitulo.idCapitulo}`,
+      "PUT",
+      JSON.stringify(toChapterRequest(capitulo))
+    );
 
-      const libro = findById(capitulo.idLibro.toString());
-      const index = libro.capitulos.findIndex(
-        (cap) => cap.idCapitulo === capitulo.idCapitulo
-      );
-      libro.capitulos[index].titulo = capitulo.titulo;
-      libro.capitulos[index].contenido = capitulo.contenido;
-    } catch (error) {
-      throw new Error(error.message);
-    }
+    const libro = findById(capitulo.idLibro.toString());
+    const index = libro.capitulos.findIndex(
+      (cap) => cap.idCapitulo === capitulo.idCapitulo
+    );
+    libro.capitulos[index].titulo = capitulo.titulo;
   }
 
   /**
    * Agrega un nuevo capitulo a un libro
-   * @param {WCapituloForAPI} capitulo
+   * @param {WCapitulo} capitulo
    */
   async function addCap(capitulo) {
-    try {
-      const result = await makeApiAuthenticatedRequest(
-        "WLibro/AddCapitulo",
-        "POST",
-        JSON.stringify(capitulo)
-      );
+    const result = await makeApiAuthenticatedRequest(
+      `books/${capitulo.idLibro}/chapters`,
+      "POST",
+      JSON.stringify(toChapterRequest(capitulo))
+    );
 
-      const libro = findById(capitulo.idLibro.toString());
-      libro.capitulos.push(result);
-    } catch (error) {
-      throw new Error(error.message);
-    }
+    const libro = findById(capitulo.idLibro.toString());
+    libro.capitulos.push(toCapitulo({ id: result.id, title: result.title }, result.bookId));
   }
 
-  function deleteCap(capitulo) {
-    try {
-      makeApiAuthenticatedRequest(
-        "WLibro/DeleteCapitulo",
-        "DELETE",
-        JSON.stringify(capitulo)
-      );
+  /**
+   * Elimina un capitulo de un libro
+   * @param {WCapitulo} capitulo
+   */
+  async function deleteCap(capitulo) {
+    await makeApiAuthenticatedRequest(
+      `books/${capitulo.idLibro}/chapters/${capitulo.idCapitulo}`,
+      "DELETE"
+    );
 
-      const libro = findById(capitulo.idLibro.toString());
-      const index = libro.capitulos.findIndex(
-        (cap) => cap.idCapitulo === capitulo.idCapitulo
-      );
-      libro.capitulos.splice(index, 1);
-    } catch (error) {
-      throw new Error(error.message);
-    }
+    const libro = findById(capitulo.idLibro.toString());
+    const index = libro.capitulos.findIndex(
+      (cap) => cap.idCapitulo === capitulo.idCapitulo
+    );
+    libro.capitulos.splice(index, 1);
   }
 
   return (
@@ -234,7 +230,7 @@ export function WLibroContextProvider(props) {
         findByAutor,
         findById,
         findNextCap,
-        findCap,
+        getCap,
         addLibro,
         addPortada,
         addCap,

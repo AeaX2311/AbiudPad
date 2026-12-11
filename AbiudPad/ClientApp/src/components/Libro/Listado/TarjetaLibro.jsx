@@ -23,7 +23,7 @@ export default function TarjetaLibro({
           <CardMedia
             component="img"
             sx={{ width: 151 * multiplicador }}
-            image={"/resources/portadas/" + libro.portadaNombreImagen}
+            image={libro.portadaUrl}
             alt={libro.nombre}
           />
 

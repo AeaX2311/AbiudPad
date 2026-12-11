@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { WLibroContext } from "../../../context/WLibroContext";
-import { WUsuarioContext } from "../../../context/WUsuarioContext";
+import { WUsuarioContext, ROLES } from "../../../context/WUsuarioContext";
 import { Skeleton, Grid, Button, Divider } from "@mui/material";
 import { Link as LinkR } from "react-router-dom";
 import IconButton from "@mui/material/IconButton";
@@ -40,7 +40,7 @@ export default function PerfilDetalle() {
         <LeftContent />
       </Grid>
       <Grid item xs={12} sm={8}>
-        {userRole != null && userRole === "A" && <RightContent1 />}
+        {userRole != null && userRole === ROLES.writer && <RightContent1 />}
         <RightContent2 />
       </Grid>
 

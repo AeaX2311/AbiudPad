@@ -1,6 +1,6 @@
 import React, { useState, useContext } from "react";
 import { Link as LinkR } from "react-router-dom";
-import { WUsuarioContext } from "../../../../context/WUsuarioContext";
+import { WUsuarioContext, ROLES } from "../../../../context/WUsuarioContext";
 import Menu from "@mui/material/Menu";
 import { MenuItem } from "@mui/material";
 import DriveFileRenameOutlineOutlinedIcon from "@mui/icons-material/DriveFileRenameOutlineOutlined";
@@ -18,7 +18,7 @@ export default function EscribirM() {
 
   return (
     <>
-      {userRole != null && userRole === "A" && (
+      {userRole != null && userRole === ROLES.writer && (
         <LinkR
           to="#"
           underline="none"

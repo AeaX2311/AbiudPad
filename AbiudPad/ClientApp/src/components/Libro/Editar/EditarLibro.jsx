@@ -27,7 +27,7 @@ export default function EditarLibro() {
         const ml = {
           idLibro: libro.idLibro,
           nombre: libro.nombre,
-          portadaNombreImagen: libro.portadaNombreImagen.replace(/ /g, "%20"),
+          portadaUrl: libro.portadaUrl,
           descripcion: libro.descripcion,
           vistas: libro.vistas,
           estrellas: libro.estrellas,
@@ -49,7 +49,7 @@ export default function EditarLibro() {
       <Grid item xs={1} sm={1} md={1}>
         <center>
           <ImageUpload
-            currentFile={libro.portadaNombreImagen}
+            currentUrl={libro.portadaUrl}
             onChangeFile={() => {}}
             clickable={false}
           />
@@ -69,7 +69,7 @@ export default function EditarLibro() {
 const modeloLibro = {
   idLibro: 0,
   nombre: "",
-  portadaNombreImagen: "",
+  portadaUrl: null,
   descripcion: "",
   vistas: 0,
   estrellas: 0,

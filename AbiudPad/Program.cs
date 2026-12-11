@@ -1,17 +1,30 @@
 using System.Text;
+using AbiudPad.Data;
+using AbiudPad.Errors;
+using AbiudPad.Options;
+using AbiudPad.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using AbiudPad.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Secrets come from User Secrets (Development) or environment variables (JWT__key, ConnectionStrings__DBconnection).
-var jwtKey = builder.Configuration["JWT:key"];
-if (string.IsNullOrEmpty(jwtKey) || Encoding.UTF8.GetByteCount(jwtKey) < 32)
-    throw new InvalidOperationException(
-        "JWT:key is missing or shorter than 32 bytes (HS256 needs at least 256 bits). " +
-        "Set it with `dotnet user-secrets set \"JWT:key\" \"<random value>\"` or the JWT__key environment variable.");
+builder.Services.AddOptions<JwtOptions>()
+    .BindConfiguration(JwtOptions.Section)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+builder.Services.AddOptions<UploadOptions>()
+    .BindConfiguration(UploadOptions.Section)
+    .PostConfigure<IHostEnvironment>((o, env) =>
+    {
+        if (!string.IsNullOrWhiteSpace(o.CoversPath))
+            o.CoversPath = Path.GetFullPath(o.CoversPath, env.ContentRootPath);
+    })
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 
 var connectionString = builder.Configuration.GetConnectionString("DBconnection");
 if (string.IsNullOrEmpty(connectionString))
@@ -19,47 +32,56 @@ if (string.IsNullOrEmpty(connectionString))
         "ConnectionStrings:DBconnection is missing. " +
         "Set it with `dotnet user-secrets set \"ConnectionStrings:DBconnection\" \"<value>\"` or the ConnectionStrings__DBconnection environment variable.");
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<ProblemExceptionHandler>();
 builder.Services.AddDbContext<AbiudPadContext>(o => o.UseSqlServer(connectionString));
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
+builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<BookService>();
+builder.Services.AddScoped<CategoryService>();
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
+builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+    .Configure<IOptions<JwtOptions>>((options, jwtOptions) =>
     {
+        var jwt = jwtOptions.Value;
         options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
-        options.SaveToken = true;
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
             ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
-            ValidIssuer = builder.Configuration["JWT:issuer"],
-            ValidAudience = builder.Configuration["JWT:audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+            ValidIssuer = jwt.Issuer,
+            ValidAudience = jwt.Audience,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Key))
         };
     });
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// ProblemException -> ProblemDetails with its status; anything else -> bare 500 without the exception message.
+app.UseExceptionHandler();
 if (!app.Environment.IsDevelopment())
-{
-    // Writes a bare 500 ProblemDetails (no exception details) through AddProblemDetails().
-    app.UseExceptionHandler();
     app.UseHsts();
-}
 
 app.UseStaticFiles();
+
+var coversPath = app.Services.GetRequiredService<IOptions<UploadOptions>>().Value.CoversPath;
+Directory.CreateDirectory(coversPath);
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(coversPath),
+    RequestPath = "/uploads/covers",
+    OnPrepareResponse = ctx => ctx.Context.Response.Headers.XContentTypeOptions = "nosniff"
+});
+
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller}/{action=Index}/{id?}"
-);
-
+app.MapControllers();
 app.MapFallbackToFile("index.html");
 
 app.Run();

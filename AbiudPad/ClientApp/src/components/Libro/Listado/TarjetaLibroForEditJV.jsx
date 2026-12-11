@@ -11,7 +11,7 @@ export default function TarjetaLibroForEditJV({ libro }) {
       <CardMedia
         component="img"
         sx={{ width: 151 }}
-        image={"/resources/portadas/" + libro.portadaNombreImagen}
+        image={libro.portadaUrl}
         alt={libro.nombre}
       />
 

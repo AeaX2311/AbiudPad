@@ -7,7 +7,7 @@ import ContenidoCapitulo from "./ContenidoCapitulo";
 import Funbar from "../../Navbar/Funcional/Funbar";
 
 export default function LeerCapitulo() {
-  const { findById } = useContext(WLibroContext);
+  const { findById, getCap } = useContext(WLibroContext);
   const { idLibro, idCapitulo } = useParams();
   const [libro, setLibro] = useState(null);
   const { getTipoMembresia } = useContext(WUsuarioContext);
@@ -16,22 +16,15 @@ export default function LeerCapitulo() {
     setLibro(findById(idLibro));
   }, [idLibro]);
 
+  // The book list has no chapter bodies: the content comes from the chapter endpoint.
   const [capitulo, setCapitulo] = useState(null);
   useEffect(() => {
     if (!libro) return;
 
-    setCapitulo(
-      libro.capitulos.find((cap) => cap.idCapitulo.toString() === idCapitulo)
-    );
-  }, [libro]);
-
-  useEffect(() => {
-    if (!libro) return;
-
-    setCapitulo(
-      libro.capitulos.find((cap) => cap.idCapitulo.toString() === idCapitulo)
-    );
-  }, [idCapitulo]);
+    getCap(idLibro, idCapitulo)
+      .then(setCapitulo)
+      .catch(() => setCapitulo(null));
+  }, [libro, idCapitulo]);
 
   return (
     <>

@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { WUsuarioContext } from "../../context/WUsuarioContext";
+import { WUsuarioContext, ROLES } from "../../context/WUsuarioContext";
 import Button from "@mui/material/Button";
 import { Link as LinkR } from "react-router-dom";
 import IniciarSesionDialog from "../Usuario/Sesion/IniciarSesionDialog";
@@ -27,7 +27,7 @@ function LeerEscribirAuth() {
       </Button>
 
       <LinkR id="toWrite" to="/AgregarLibro" style={{ display: "none" }} />
-      {userRole === "A" && (
+      {userRole === ROLES.writer && (
         <Button variant="contained" className="btnBanner" onClick={startWrite}>
           Empezar a escribir
         </Button>

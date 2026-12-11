@@ -1,7 +1,7 @@
 import { Navigate } from "react-router-dom";
 import { Container } from "@mui/material";
 import { useContext } from "react";
-import { WUsuarioContext } from "../../context/WUsuarioContext";
+import { WUsuarioContext, ROLES } from "../../context/WUsuarioContext";
 
 export default function ProtectedRoute({ withAutorRol, container, children }) {
   //Verificar si el usuario esta autenticado
@@ -9,7 +9,7 @@ export default function ProtectedRoute({ withAutorRol, container, children }) {
 
   //Si debo validar el rol, revisar que el rol sea A. Si no debo validar el rol, aceptame esta condicion siempre
   const validacionAutorONA = withAutorRol
-    ? userRole != null && userRole === "A"
+    ? userRole != null && userRole === ROLES.writer
     : true;
 
   if (isAuthenticated && validacionAutorONA)

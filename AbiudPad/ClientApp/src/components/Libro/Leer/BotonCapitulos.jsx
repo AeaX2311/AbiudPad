@@ -30,7 +30,7 @@ export default function BotonCapitulos({ libro, selectedIdCapitulo }) {
       >
         <CardMedia
           component="img"
-          image={"/resources/portadas/" + libro.portadaNombreImagen}
+          image={libro.portadaUrl}
           alt={libro.nombre}
           sx={{ width: 28, height: 43 }}
         />

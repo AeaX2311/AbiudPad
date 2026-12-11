@@ -231,6 +231,8 @@ _Pvt_Extensions
 # FAKE - F# Make
 .fake/
 
-# Cover uploads (jpg/png/webp with server-generated names); seed covers are tracked SVGs
+# Uploaded covers (Uploads:CoversPath); seed covers are tracked SVGs in ClientApp/public
+App_Data/
+# Covers uploaded before Stage 4 went to ClientApp/public/resources/portadas
 **/portadas/*
 !**/portadas/*.svg

@@ -16,6 +16,8 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       "/api": { target, secure: false },
+      // Uploaded covers are served by the backend (Uploads:CoversPath).
+      "/uploads": { target, secure: false },
     },
   },
   test: {

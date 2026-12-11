@@ -184,7 +184,6 @@ export default function AgregarLibro() {
 
 const modeloLibro = {
   nombre: "",
-  portadaNombreImagen: "",
   descripcion: "",
   vistas: 0,
   estrellas: 0,

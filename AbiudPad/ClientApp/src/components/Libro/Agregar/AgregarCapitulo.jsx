@@ -38,9 +38,9 @@ export default function AgregarCapitulo() {
     }
   };
 
-  function guardarCapitulo() {
+  async function guardarCapitulo() {
     try {
-      addCap(capitulo);
+      await addCap(capitulo);
       navigate("/EditarLibro/" + capitulo.idLibro);
     } catch (error) {
       console.log(error);

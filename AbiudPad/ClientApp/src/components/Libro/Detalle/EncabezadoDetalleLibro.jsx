@@ -17,7 +17,7 @@ export default function EncabezadoDetalleLibro({ libro }) {
           <CardMedia
             component="img"
             sx={{ width: 183, height: 287 }}
-            image={"/resources/portadas/" + libro.portadaNombreImagen}
+            image={libro.portadaUrl}
             alt={libro.nombre}
           />
 

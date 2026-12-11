@@ -9,15 +9,18 @@ import SaveIcon from "@mui/icons-material/Save";
 export default function EditarCapitulo() {
   const navigate = useNavigate();
   const { idLibro, idCapitulo } = useParams();
-  const { findCap, updateCap } = useContext(WLibroContext);
+  const { getCap, updateCap } = useContext(WLibroContext);
   const [capitulo, setCapitulo] = useState({});
 
   useEffect(() => {
-    setCapitulo(findCap(idLibro, idCapitulo));
-
-    setTimeout(() => {
-      adjustTextareaHeight(document.getElementById("txtContenido"));
-    }, 0);
+    getCap(idLibro, idCapitulo)
+      .then((cap) => {
+        setCapitulo(cap);
+        setTimeout(() => {
+          adjustTextareaHeight(document.getElementById("txtContenido"));
+        }, 0);
+      })
+      .catch(() => setCapitulo(null));
   }, [idLibro, idCapitulo]);
 
   const handleChange = (event) => {
@@ -36,9 +39,9 @@ export default function EditarCapitulo() {
     }
   };
 
-  function guardarCapitulo() {
+  async function guardarCapitulo() {
     try {
-      updateCap(capitulo);
+      await updateCap(capitulo);
       navigate("/EditarLibro/" + capitulo.idLibro);
     } catch (error) {
       console.log(error);

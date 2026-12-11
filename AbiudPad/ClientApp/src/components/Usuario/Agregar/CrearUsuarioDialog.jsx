@@ -1,6 +1,6 @@
 ﻿import "../Usuario.css";
 import { useState, useContext, useEffect } from "react";
-import { WUsuarioContext } from "../../../context/WUsuarioContext";
+import { WUsuarioContext, ROLES } from "../../../context/WUsuarioContext";
 import { dias, meses, anios } from "./FechasData";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
@@ -34,7 +34,7 @@ const modeloUsuario = {
   contrasenia: "",
   contraseniaConfirm: "",
   fechaNacimiento: null,
-  tipoUsuario: "L",
+  tipoUsuario: ROLES.reader,
   idTipoMembresia: 1,
 };
 
@@ -283,8 +283,8 @@ export default function CrearUsuarioDialog() {
               value={usuario.tipoUsuario}
               onChange={(e) => handleChangeUser(e)}
             >
-              <FormControlLabel value="L" control={<Radio />} label="Lector" />
-              <FormControlLabel value="A" control={<Radio />} label="Autor" />
+              <FormControlLabel value={ROLES.reader} control={<Radio />} label="Lector" />
+              <FormControlLabel value={ROLES.writer} control={<Radio />} label="Autor" />
             </RadioGroup>
           </FormControl>
 

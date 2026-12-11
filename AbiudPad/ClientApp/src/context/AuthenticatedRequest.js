@@ -1,21 +1,14 @@
-const apiBaseUrl = "api";
+// Absolute: pages live at nested paths (/AgregarCapitulo/5) and there is no <base> tag since Vite.
+const apiBaseUrl = "/api";
 
 export default async function makeApiAuthenticatedRequest(
   url,
   method,
   body = null,
-  contentType = "application/json; charset=UTF-8",
-  extraHeaders = {}
+  contentType = "application/json; charset=UTF-8"
 ) {
   try {
-    return await makeApiRequest(
-      url,
-      method,
-      body,
-      contentType,
-      true,
-      extraHeaders
-    );
+    return await makeApiRequest(url, method, body, contentType, true);
   } catch (error) {
     throw new Error(error.message);
   }
@@ -26,8 +19,7 @@ export async function makeApiRequest(
   method,
   body = null,
   contentType = "application/json; charset=UTF-8",
-  withAuth = false,
-  extraHeaders = {}
+  withAuth = false
 ) {
   try {
     const config = {
@@ -37,7 +29,6 @@ export async function makeApiRequest(
           ? { Authorization: `Bearer ${localStorage.getItem("accessToken")}` }
           : {}),
         ...(contentType !== "" ? { "Content-Type": contentType } : {}),
-        ...extraHeaders,
       },
       ...(body != null ? { body: body } : {}),
     };
@@ -47,7 +38,8 @@ export async function makeApiRequest(
       throw new Error(`${response.status} ${response.statusText}`);
     }
 
-    return await response.json();
+    // 204 No Content (updates and deletes) has no body to parse.
+    return response.status === 204 ? null : await response.json();
   } catch (error) {
     throw new Error(`Error en la petición HTTP: ${error.message}`);
   }
