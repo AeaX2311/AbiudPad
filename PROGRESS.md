@@ -251,9 +251,7 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 
 1. ~~Install the .NET 10 SDK before Stage 3.~~ Done: on 2026-12-10 `dotnet` resolves SDK 10.0.405.
 2. **Local database and secrets after Stage 1.**
-   - **Run the update script on your local DB** (it widens `w_usuarios.contrasenia` to `VARCHAR(255)` and sets every seed user's password to a hash of the same demo password):
-     `sqlcmd -S <your-server> -E -C -i "01 - Base de datos/Updates/2026-12-10/Hashear contrasenias.sql"` (or open it in SSMS and run it). Until you do, nobody can log in. It was tested on a temporary copy of your DB (dropped afterwards); your `Wattpad` DB was **not** changed.
-   - Users you created by hand (in your DB: ids 14 and 15) keep a plaintext value and can no longer log in; register them again.
+   - ~~Run the Stage 1 password update script.~~ No longer needed: the update scripts were folded into the base scripts (see item 8); recreating the DB gives hashed passwords.
    - **User Secrets** are already set on this machine (a new random JWT key and your local connection string). On another machine, from `AbiudPad/`:
      ```
      dotnet user-secrets set "JWT:key" "<random value of at least 32 bytes, e.g. output of: openssl rand -hex 32>"
@@ -266,20 +264,15 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 5. **GitHub repository name** (`ProyectoWattpad`) contains the trademark. Consider renaming it on GitHub (your action); the README and the demo notice will use a placeholder URL.
 6. **Real people in seed data.** The seed has names that look like real people (including yours). Stage 2 replaces them; git history keeps them.
 7. Placeholders you will fill in later: repository URL (Stage 8), live demo URL and screenshots (Stage 11).
-8. **Local database after Stage 2.**
-   - Your SQL Server already has a database named `AbiudPad` (your untracked script `01 - Base de datos/Updates/2026-12-10/renombrar base de datos.sql` renamed it; it was left untouched and uncommitted). Your **User Secret still says `Database=Wattpad`**, so the app cannot connect until you run, from `AbiudPad/`:
-     `dotnet user-secrets set "ConnectionStrings:DBconnection" "Server=AEAXPC;Database=AbiudPad;TrustServerCertificate=True;Trusted_Connection=True;"`
-     Decide whether to commit that rename script (it is only useful for databases created before Stage 2).
-   - Your existing DB still holds the **old real content** (stories, covers, names). The fictional seed only applies to a fresh database. To get it, recreate the DB (this drops all data in `AbiudPad`; the drop is commented out at the top of the create script):
-     ```
-     sqlcmd -S AEAXPC -E -C -Q "DROP DATABASE AbiudPad"
-     sqlcmd -S AEAXPC -E -C -f 65001 -i "01 - Base de datos/[CREAR BD Y TABLAS].sql"
-     sqlcmd -S AEAXPC -E -C -f 65001 -i "01 - Base de datos/[INSERTS].sql"
-     sqlcmd -S AEAXPC -E -C -f 65001 -i "01 - Base de datos/Updates/2023-05-20/Agregar libro comunidad.sql"
-     sqlcmd -S AEAXPC -E -C -f 65001 -i "01 - Base de datos/Updates/2023-05-24/Agregar campo de tipo membresia a usuarios.sql"
-     sqlcmd -S AEAXPC -E -C -f 65001 -i "01 - Base de datos/Updates/2023-05-25/Agregar campo es_historia_pagada a libros.sql"
-     ```
-     `-f 65001` matters: the scripts are UTF-8 without BOM, and without it accents are misread. Seed logins are now `valeria@abiudpad.example` … `comunidad@abiudpad.example` with the same demo password as before.
+8. **Local database after Stage 2.** The `Updates/` scripts were folded into the two base scripts (a fresh install is now create + inserts) and deleted, together with your rename script. Recreate the DB (this drops all its data, including users you created by hand):
+   ```
+   sqlcmd -S AEAXPC -E -C -Q "DROP DATABASE AbiudPad"
+   sqlcmd -S AEAXPC -E -C -b -f 65001 -i "01 - Base de datos/[CREAR BD Y TABLAS].sql"
+   sqlcmd -S AEAXPC -E -C -b -f 65001 -i "01 - Base de datos/[INSERTS].sql"
+   ```
+   `-f 65001` matters: the scripts are UTF-8 without BOM, and without it accents are misread. Then point your User Secret at the new name (it still says `Database=Wattpad`), from `AbiudPad/`:
+   `dotnet user-secrets set "ConnectionStrings:DBconnection" "Server=AEAXPC;Database=AbiudPad;TrustServerCertificate=True;Trusted_Connection=True;"`
+   Seed logins are `valeria@abiudpad.example` … `comunidad@abiudpad.example` with the same demo password as before.
    - Local leftovers you can delete (ignored, never committed): `AbiudPad/ClientApp/public/resources/portadas/Laxel.jpg`, `ComunnityHappenings.jpg`, `Historia de prueba.jpg`, `Libro de prueba.jpg`.
 
 ---
@@ -341,3 +334,4 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 - **Remaining `git grep -i wattpad` hits** (all allowed): the origin statement in `public/index.html` (meta description), `public/manifest.json` (description), `README.md` and `CLAUDE.md`; plus `PROGRESS.md`, `STAGES.md`, `docs/reference/demo-notice.txt`. No hits for `wp.com`, the old hexes or Sony/Hulu/Syfy.
 - **Verification:** `dotnet build` 0 errors (only the net6.0 EOL warning); `npm run lint` 0 errors / 42 warnings (unchanged); `npm run build` OK. Seed tested on a temporary DB (`AbiudPadSeedTest`, all 5 scripts + the password script, exit 0): 10 users, 16 books, 45 chapters, 20 categories, 66 relations, accents correct; DB dropped afterwards. `dotnet run` against it started the SPA through SpaProxy (SpaRoot correct); screenshots via headless Edge of home (logged out/in, mobile), book detail, reading page, profile, Premium, help, notifications and the community book: same layout as before, new assets render, no broken images. Your `AbiudPad` DB was not touched.
 - Next: **Stage 3 — Tooling migration (CRA → Vite) and upgrades**.
+- **Follow-up (owner request):** the four `Updates/` scripts were folded into `[CREAR BD Y TABLAS].sql` (membership table and `id_tipo_membresia` FK on users, `es_historia_pagada` on books) and `[INSERTS].sql` (membership tiers, paid flag for author 1's books, community book appended at the end so ids 10/16/16–20 hold), then deleted with the untracked rename script. The password script is unnecessary because the seed already holds hashes and the column is `VARCHAR(255)`. A fresh install on a temporary DB gave the same result as the old multi-script install (3 tiers, 10 users, 16 books, 3 paid, 45 chapters, 20 categories, 66 relations); dropped afterwards. Schema changes from now on go into the base scripts (no `Updates/` folder; later stage prompts that mention it should edit the base scripts instead).

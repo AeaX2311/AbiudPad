@@ -13,6 +13,13 @@ GO
 USE [AbiudPad]
 GO
 
+CREATE TABLE w_tipos_memebresias (
+	id_tipo_membresia INTEGER IDENTITY NOT NULL,
+	descripcion VARCHAR(50) NOT NULL,
+
+	CONSTRAINT PK_TipoMembresia PRIMARY KEY CLUSTERED(id_tipo_membresia)
+);
+
 CREATE TABLE w_usuarios(
 	id_usuario INT IDENTITY(1, 1) NOT NULL,
 	nombre VARCHAR(100) NOT NULL,
@@ -20,8 +27,12 @@ CREATE TABLE w_usuarios(
 	fecha_nacimiento DATE NOT NULL,
 	contrasenia VARCHAR(255) NOT NULL,
 	tipo_usuario VARCHAR(1) NOT NULL DEFAULT('L'),
+	id_tipo_membresia INTEGER NOT NULL DEFAULT 1,
 
-	CONSTRAINT PK_WUsuario PRIMARY KEY CLUSTERED(id_usuario)
+	CONSTRAINT PK_WUsuario PRIMARY KEY CLUSTERED(id_usuario),
+	CONSTRAINT FK_TipoMembresia FOREIGN KEY (id_tipo_membresia) REFERENCES w_tipos_memebresias (id_tipo_membresia)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE
 );
 
 CREATE TABLE w_categorias(
@@ -41,6 +52,7 @@ CREATE TABLE w_libros(
 	horas_lectura_estimadas DECIMAL(6, 1) NOT NULL DEFAULT 1,
 	id_usuario_autor INT NOT NULL,
 	fecha_modifica DATETIME NOT NULL,
+	es_historia_pagada BIT NOT NULL DEFAULT 0,
 		
 	CONSTRAINT PK_WLibro PRIMARY KEY CLUSTERED(id_libro),
 	CONSTRAINT FK_IdUsuarioAutor FOREIGN KEY (id_usuario_autor) REFERENCES w_usuarios (id_usuario)
@@ -72,3 +84,4 @@ CREATE TABLE w_capitulos(
 		ON DELETE CASCADE
 		ON UPDATE CASCADE,
 );
+GO

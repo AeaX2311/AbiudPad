@@ -8,7 +8,7 @@ Basic reading and writing platform, a portfolio replica inspired by Wattpad (202
 
 - `AbiudPad/` – the .NET project (`AbiudPad.sln`, `AbiudPad.csproj`); the SPA lives in `AbiudPad/ClientApp/`.
 - `00 - Analisis/Entidades.md` – entity analysis.
-- `01 - Base de datos/` – SQL scripts: `[CREAR BD Y TABLAS].sql`, `[INSERTS].sql`, and dated schema changes in `Updates/YYYY-MM-DD/`. There are no EF migrations; schema changes are hand-written SQL scripts added to `Updates/`, and the EF model must be updated to match.
+- `01 - Base de datos/` – SQL scripts: `[CREAR BD Y TABLAS].sql` (schema) and `[INSERTS].sql` (fictional seed); a fresh install runs both with `sqlcmd -f 65001`. There are no EF migrations; schema changes are edited into these scripts by hand, and the EF model must be updated to match.
 
 ## Commands
 
