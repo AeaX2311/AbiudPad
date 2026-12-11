@@ -6,9 +6,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using Wattpad.Models;
+using AbiudPad.Models;
 
-namespace Wattpad.Controllers
+namespace AbiudPad.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -16,11 +16,11 @@ namespace Wattpad.Controllers
     {
         private static readonly PasswordHasher<WUsuario> _hasher = new();
 
-        private readonly WattpadContext _context;
+        private readonly AbiudPadContext _context;
 
         private IConfiguration _config;
 
-        public WUsuarioController(WattpadContext context, IConfiguration config)
+        public WUsuarioController(AbiudPadContext context, IConfiguration config)
         {
             _context = context;
             _config = config;

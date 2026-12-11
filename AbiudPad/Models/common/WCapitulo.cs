@@ -1,4 +1,4 @@
-namespace Wattpad.Models;
+namespace AbiudPad.Models;
 
 public partial class WCapitulo {
     public int IdLibro { get; set; }

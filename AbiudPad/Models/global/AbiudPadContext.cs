@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace Wattpad.Models;
+namespace AbiudPad.Models;
 
-public partial class WattpadContext : DbContext {
-    public WattpadContext(DbContextOptions<WattpadContext> options) : base(options) { }
+public partial class AbiudPadContext : DbContext {
+    public AbiudPadContext(DbContextOptions<AbiudPadContext> options) : base(options) { }
 
     public virtual DbSet<WCategoria> WCategorias { get; set; } = null!;
     public virtual DbSet<WLibro> WLibros { get; set; } = null!;

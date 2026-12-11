@@ -2,7 +2,7 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using Wattpad.Models;
+using AbiudPad.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,7 +21,7 @@ if (string.IsNullOrEmpty(connectionString))
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddDbContext<WattpadContext>(o => o.UseSqlServer(connectionString));
+builder.Services.AddDbContext<AbiudPadContext>(o => o.UseSqlServer(connectionString));
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {

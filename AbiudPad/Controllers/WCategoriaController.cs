@@ -1,13 +1,13 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Wattpad.Models;
+using AbiudPad.Models;
 
-namespace Wattpad.Controllers {
+namespace AbiudPad.Controllers {
     [Route("api/[controller]")]
     [ApiController]
     public class WCategoriaController : ControllerBase {
-        private readonly WattpadContext _context;
+        private readonly AbiudPadContext _context;
 
-        public WCategoriaController(WattpadContext context) {
+        public WCategoriaController(AbiudPadContext context) {
             _context = context;
         }
 

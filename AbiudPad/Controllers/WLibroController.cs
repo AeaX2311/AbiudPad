@@ -3,9 +3,9 @@ using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Wattpad.Models;
+using AbiudPad.Models;
 
-namespace Wattpad.Controllers
+namespace AbiudPad.Controllers
 {
 
     /// <summary>
@@ -15,9 +15,9 @@ namespace Wattpad.Controllers
     [ApiController]
     public class WLibroController : ControllerBase
     {
-        private readonly WattpadContext _context;
+        private readonly AbiudPadContext _context;
 
-        public WLibroController(WattpadContext context)
+        public WLibroController(AbiudPadContext context)
         {
             _context = context;
         }

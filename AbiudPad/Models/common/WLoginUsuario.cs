@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Wattpad.Models;
+namespace AbiudPad.Models;
 
 public class WLoginUsuario
 {

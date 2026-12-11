@@ -1,4 +1,4 @@
-namespace Wattpad.Models;
+namespace AbiudPad.Models;
 
 /// <summary>User data returned by the API. Never carries the password.</summary>
 public record WUsuarioResponse(int? IdUsuario, string? Nombre, string? CorreoElectronico, DateTime? FechaNacimiento, string? TipoUsuario, int? IdTipoMembresia)

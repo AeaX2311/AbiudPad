@@ -8,7 +8,7 @@
     }
   },
   "profiles": {
-    "Wattpad": {
+    "AbiudPad": {
       "commandName": "Project",
       "launchBrowser": true,
       "applicationUrl": "http://localhost:5001",

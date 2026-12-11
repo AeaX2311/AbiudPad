@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Wattpad.Models;
+namespace AbiudPad.Models;
 
 /// <summary>Body of POST api/WUsuario (sign-up).</summary>
 public class WRegistroUsuarioForAPI

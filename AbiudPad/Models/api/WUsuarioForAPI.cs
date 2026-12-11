@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Wattpad.Models;
+namespace AbiudPad.Models;
 
 /// <summary>Body of PUT api/WUsuario (self update). The user type cannot be changed.</summary>
 public class WUsuarioForAPI

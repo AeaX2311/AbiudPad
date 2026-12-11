@@ -4,13 +4,13 @@ GO
 /*
 USE master
 GO
-DROP DATABASE Wattpad
+DROP DATABASE AbiudPad
 */
 
-CREATE DATABASE [Wattpad]
+CREATE DATABASE [AbiudPad]
 GO
 
-USE [Wattpad]
+USE [AbiudPad]
 GO
 
 CREATE TABLE w_usuarios(

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Wattpad.Models;
+namespace AbiudPad.Models;
 
 public partial class WCategoria {
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
