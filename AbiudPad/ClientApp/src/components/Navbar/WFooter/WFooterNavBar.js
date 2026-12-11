@@ -65,7 +65,7 @@ function FakeLinks2() {
           </Link>
         </li>
       ))}
-      <li key="20">© 2023 Wattpad</li>
+      <li key="20">© 2023 AbiudPad</li>
     </ul>
   );
 }

@@ -47,7 +47,7 @@ function RightContent() {
   return (
     <center>
       {getTipoMembresia() === "Básica" && (
-        <img src="/resources/Anuncio1.png" alt="Anuncio" />
+        <img src="/resources/Anuncio1.svg" alt="Anuncio" />
       )}
       <br />
       <br />

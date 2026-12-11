@@ -14,9 +14,9 @@ export default function StyledPremiumCard({
         component="img"
         sx={{ width: 151 }}
         image={urlHeader}
-        alt="premium"
+        alt="Plan Premium de AbiudPad"
       />
-      <h2 style={{ color: "#E81249" }}>{cost}</h2>
+      <h2 style={{ color: "var(--ap-premium)" }}>{cost}</h2>
 
       <div
         style={{
@@ -51,7 +51,7 @@ export default function StyledPremiumCard({
 function StyledDetail({ detail }) {
   return (
     <div className="divDetail">
-      <CheckIcon sx={{ color: "#E81249", fontWeight: "600" }} />
+      <CheckIcon sx={{ color: "var(--ap-premium)", fontWeight: "600" }} />
       <p className="divText">{detail}</p>
     </div>
   );

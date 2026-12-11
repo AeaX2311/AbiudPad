@@ -11,7 +11,7 @@ export default function CardPremium() {
     <>
       <StyledPremiumCard
         urlHeader="/resources/PremiumLogo.svg"
-        cost="$4.99/mes USD"
+        cost="$49/mes MXN"
         details={details}
         onClick={() => {
           setTipoMembresia(2);

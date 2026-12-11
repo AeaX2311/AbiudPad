@@ -23,7 +23,7 @@ export default function PremiumBoton() {
           <div
             style={{ display: "flex", alignItems: "center", height: "100%" }}
           >
-            <BoltIcon sx={{ color: "#e64809" }} />
+            <BoltIcon sx={{ color: "var(--ap-premium-light)" }} />
             {textoBoton}
           </div>
         </LinkR>

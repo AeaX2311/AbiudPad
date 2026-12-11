@@ -9,7 +9,7 @@ export default function LogoFS() {
         size="small"
         style={{ display: "flex", flexDirection: "column" }}
       >
-        <img src="/resources/FullLogo.png" width="150" alt="folder" />
+        <img src="/resources/Logo.svg" width="150" alt="AbiudPad" />
       </Button>
     </LinkR>
   );

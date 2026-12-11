@@ -12,7 +12,7 @@
   font-weight: 700;
   line-height: normal;
   text-align: left;
-  color: #ff6122;
+  color: var(--ap-accent);
 }
 
 .h3Banner {
@@ -53,7 +53,7 @@
   line-height: 30px !important;
   border-radius: 6px !important;
   color: #fff !important;
-  background-color: #ff6122 !important;
+  background-color: var(--ap-accent) !important;
   border-color: transparent !important;
   text-decoration: none !important;
 }
@@ -103,7 +103,7 @@
 }
 
 .footerHome {
-  background: url(../../../../public/resources/wattpadWall.png) center no-repeat;
+  background: url(../../../../public/resources/HomeWall.svg) center no-repeat;
   background-size: cover;
   background-color: #fff;
   padding-top: 62px;

@@ -11,7 +11,7 @@ export default function CardPremiumPlus() {
     <>
       <StyledPremiumCard
         urlHeader="/resources/PremiumPlusLogo.svg"
-        cost="$7.49/mes USD"
+        cost="$79/mes MXN"
         details={details}
         onClick={() => {
           setAlerta("Felicidades, ya eres un usuario Premium Plus!");

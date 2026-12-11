@@ -9,18 +9,18 @@
   position: relative;
   border: none;
   color: #fff !important;
-  background-color: #2a1c60;
+  background-color: var(--ap-premium-dark);
   height: 42px !important;
   text-decoration: none !important;
   margin-right: 10px;
 }
 
 .divCardsPremium {
-  background-image: url("../../../../public/resources/PremiumFooter.png");
+  background-image: url("../../../../public/resources/PremiumFooter.svg");
   padding-bottom: 70px;
   overflow: hidden;
   position: relative;
-  background-color: #ffd9ca;
+  background-color: var(--ap-premium-soft);
 
   display: flex;
   flex-direction: row;

@@ -27,7 +27,7 @@ export default function ContenidoCapitulo({ capitulo, libro, rendered }) {
       {getTipoMembresia() === "Básica" && (
         <Grid item xs={12}>
           <img
-            src="/resources/Anuncio3.png"
+            src="/resources/Anuncio3.svg"
             alt="Anuncio"
             style={{ marginTop: "70px", marginBottom: "30px", maxWidth: "100%" }}
           />
@@ -104,7 +104,7 @@ function RightContent() {
     <>
       {getTipoMembresia() === "Básica" && (
         <img
-          src="/resources/Anuncio2.png"
+          src="/resources/Anuncio2.svg"
           alt="Anuncio"
           style={{ marginTop: "200px" }}
         />

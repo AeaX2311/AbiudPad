@@ -57,9 +57,9 @@ function LeftContent() {
       <p style={{ marginBottom: "0" }}>SIGUIENDO</p>
       <IconButton
         className="btnJustIcon"
-        aria-label="wattpad"
+        aria-label="AbiudPad"
         style={{
-          backgroundImage: `url('/resources/WIcon1.jpg'`,
+          backgroundImage: `url('/resources/Icon.svg'`,
           marginBottom: "10px",
         }}
       />

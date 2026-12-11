@@ -53,7 +53,7 @@ const buttons = [
     icon: <CreateIcon />,
   },
   {
-    title: "WATTPAD PREMIUM",
+    title: "ABIUDPAD PREMIUM",
     content: "Suscripciones y pagos",
     icon: <BoltIcon />,
   },

@@ -45,7 +45,7 @@ function ListadoLibros() {
           <Grid item xs={12}>
             <center>
               <img
-                src="/resources/Anuncio3.png"
+                src="/resources/Anuncio3.svg"
                 alt="Anuncio"
                 style={{ marginTop: "70px", marginBottom: "30px", maxWidth: "100%"}}
               />

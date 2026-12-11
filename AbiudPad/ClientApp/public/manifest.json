@@ -1,15 +1,26 @@
 {
-  "short_name": "Wattpad",
-  "name": "Wattpad",
+  "short_name": "AbiudPad",
+  "name": "AbiudPad",
+  "description": "Lee y escribe historias. Réplica inspirada en Wattpad (2023), sin afiliación con Wattpad.",
   "icons": [
     {
-      "src": "wattpad.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ],
   "start_url": "./index.html",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#3949ab",
   "background_color": "#ffffff"
 }

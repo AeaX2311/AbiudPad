@@ -17,7 +17,7 @@
   height: 390px;
   margin-bottom: 40px;
   padding: 20px;
-  background-image: url("../../../public/resources/HelpHeader.jpeg");
+  background-image: url("../../../public/resources/HelpHeader.svg");
   background-size: cover;
   background-color: "#000000";
 }

@@ -136,7 +136,7 @@ export default function CrearUsuarioDialog() {
       )}
 
       <Dialog open={open} onClose={handleClose}>
-        <DialogTitle className="dialogTittle">Unirse a Wattpad</DialogTitle>
+        <DialogTitle className="dialogTittle">Unirse a AbiudPad</DialogTitle>
 
         <DialogContent className="dialogContent">
           <DialogContentText className="dialogContentP">
@@ -196,7 +196,7 @@ export default function CrearUsuarioDialog() {
             <h3 className="h3Form">Fecha cumpleaños</h3>
             <BootstrapTooltip
               placement="top"
-              title="Necesitas colocar la fecha en que naciste. Esta informacion solo estara visible para ti y para el soporte de Wattpad."
+              title="Necesitas colocar la fecha en que naciste. Esta informacion solo estara visible para ti y para el soporte de AbiudPad."
             >
               <InfoSharpIcon />
             </BootstrapTooltip>
@@ -300,7 +300,7 @@ export default function CrearUsuarioDialog() {
               label={
                 <Typography sx={{ fontSize: 12 }} color="textSecondary">
                   He leído y acepto los terminos de servicio y politica de
-                  privacidad de Wattpad
+                  privacidad de AbiudPad
                 </Typography>
               }
             />

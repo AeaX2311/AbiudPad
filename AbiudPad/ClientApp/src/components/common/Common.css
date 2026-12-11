@@ -43,7 +43,7 @@
 }
 
 .btnStyled svg {
-  color: #ff4b46;
+  color: var(--ap-accent);
   width: 62px;
   height: 62px;
 }
@@ -60,9 +60,9 @@
 }
 
 .btnStyled:hover {
-  color: #ff4b46;
+  color: var(--ap-accent);
 }
 
 .btnStyled:hover p {
-  color: #ff4b46;
+  color: var(--ap-accent);
 }

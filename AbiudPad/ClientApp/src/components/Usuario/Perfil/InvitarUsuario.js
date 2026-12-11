@@ -5,11 +5,11 @@ export default function InvitarUsuario() {
     <div className="invitarUsuarioContainer">
       <div style={{marginTop: 43}}>
         <h2>Quién falta?</h2>
-        <h3>Invítalo a Wattpad</h3>
+        <h3>Invítalo a AbiudPad</h3>
         <div className="imgInvitar">
           <CardMedia
             component="img"
-            image="/resources/Invitar.png"
+            image="/resources/Invitar.svg"
             alt="Invitar"
           />
         </div>

@@ -1,7 +1,7 @@
 import { Container } from "@mui/material";
 import Grid from "@mui/material/Grid";
 
-export default function WattpadStudiosInfo() {
+export default function AbiudPadStudiosInfo() {
   return (
     <Container maxWidth="md">
       <Grid container spacing={2}>
@@ -17,8 +17,8 @@ function LeftContent() {
     <Grid item xs={12} sm={6}>
       <div className="imgContainer">
         <img
-          src="/resources/wattpadStudiosPoster.png"
-          alt="wattpad studios poster"
+          src="/resources/StudiosPoster.svg"
+          alt="Póster ilustrado de AbiudPad Studios"
           style={{ width: "100%" }}
         />
       </div>
@@ -31,22 +31,22 @@ function RightContent() {
     <Grid item xs={12} sm={6}>
       <div className="imgContainer left">
         <img
-          src="/resources/wattpadStudiosLogo.svg"
-          alt="wattpad studios logo"
+          src="/resources/StudiosLogo.svg"
+          alt="AbiudPad Studios"
           style={{ width: "203px", textAlign: "initial" }}
         />
       </div>
       <h3>Tu historia original puede ser el siguiente hit.</h3>
       <p>
-        Wattpad studios descubre talento sin explotar o sin asignar, y conecta a
-        diversos escritores de manera global como una de las compañias mas
-        grandes de entretenimiento.
+        AbiudPad Studios es un estudio ficticio de esta demo: imagina cómo
+        descubrir talento sin explotar y llevar las historias de la comunidad
+        a nuevos formatos.
       </p>
-      <p>Wattpad studios trabaja con patrocinadores como:</p>
+      <p>AbiudPad Studios imagina adaptaciones para:</p>
       <div className="partners">
-        <img src="/resources/sony.svg" alt="Sony logo" />
-        <img src="/resources/hulu.svg" alt="Hulu logo" />
-        <img src="/resources/syfy.svg" alt="Syfy logo" />
+        <strong>Cine</strong>
+        <strong>Series</strong>
+        <strong>Audiolibros</strong>
       </div>
     </Grid>
   );

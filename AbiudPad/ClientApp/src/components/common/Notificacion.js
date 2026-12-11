@@ -6,7 +6,7 @@ export default function Notificacion({ mensaje, fecha }) {
     <div className="notificationContainer">
       <CardMedia
         component="img"
-        image="/resources/Icon.png"
+        image="/resources/Icon.svg"
         alt="Notificacion"
         sx={{ width: 40, height: 40, borderRadius: 5 }}
       />
@@ -17,7 +17,7 @@ export default function Notificacion({ mensaje, fecha }) {
       </div>
       <CardMedia
         component="img"
-        image="/resources/portadas/ComunnityHappenings.jpg"
+        image="/resources/portadas/ComunidadAbiudPad.svg"
         alt="Notificacion"
         sx={{ width: 28, height: 43 }}
       />

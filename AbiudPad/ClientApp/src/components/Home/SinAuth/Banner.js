@@ -18,13 +18,13 @@ export default function Banner() {
 function LeftContent() {
   return (
     <Grid item xs={12} sm={6}>
-      <h2 className="h2Banner">Hola, somos Wattpad.</h2>
+      <h2 className="h2Banner">Hola, somos AbiudPad.</h2>
       <h3 className="h3Banner">
         La plataforma social de historias más amada en el mundo
       </h3>
       <h4 className="h4Banner">
-        Wattpad conecta a una comunidad global de 90 millones de lectores y
-        escritores a través del poder de la historia.
+        AbiudPad conecta a una comunidad de lectores y escritores
+        a través del poder de la historia.
       </h4>
       <BotonesLeerEscribir />
     </Grid>
@@ -36,8 +36,8 @@ function RightContent() {
     <Grid item xs={12} sm={6}>
       <div className="imgContainer">
         <img
-          src="/resources/BannerInfo.png"
-          alt="this is wattpad"
+          src="/resources/BannerInfo.svg"
+          alt="Ilustración de libros y lectores de AbiudPad"
           style={{ width: "100%" }}
         />
       </div>

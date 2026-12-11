@@ -65,7 +65,7 @@ export default function IniciarSesionDialog() {
 
       <Dialog open={open} onClose={handleClose}>
         <DialogTitle className="dialogTittle">
-          Iniciar sesión en Wattpad
+          Iniciar sesión en AbiudPad
         </DialogTitle>
 
         <DialogContent className="dialogContent">
