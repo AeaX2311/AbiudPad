@@ -7,8 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Basic reading and writing platform, a portfolio replica inspired by Wattpad (2023), not affiliated with it (code, identifiers and UI text are in Spanish). ASP.NET Core 10 Web API + React 18 SPA (Vite, launched by `Microsoft.AspNetCore.SpaProxy`), SQL Server via EF Core.
 
 - `AbiudPad/` – the .NET project (`AbiudPad.sln`, `AbiudPad.csproj`); the SPA lives in `AbiudPad/ClientApp/`.
-- `00 - Analisis/Entidades.md` – entity analysis.
-- `01 - Base de datos/` – SQL scripts: `[CREAR BD Y TABLAS].sql` (schema) and `[INSERTS].sql` (fictional seed); a fresh install runs both with `sqlcmd -f 65001`. There are no EF migrations; schema changes are edited into these scripts by hand, and the EF model must be updated to match.
+- `docs/analysis/Entidades.md` – entity analysis.
+- `database/` – SQL scripts: `create-schema.sql` (schema) and `seed.sql` (fictional seed); a fresh install runs both with `sqlcmd -f 65001`. There are no EF migrations; schema changes are edited into these scripts by hand, and the EF model must be updated to match.
 
 ## Commands
 
