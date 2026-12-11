@@ -22,14 +22,14 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
   - [x] Frontend review (token storage decision, XSS vectors, remove `console.log` of the password)
   - [x] `npm audit` and `dotnet list package --vulnerable`: fix in-major issues, remove unused vulnerable deps, log the rest
   - [x] Builds green, stage log entry
-- [ ] **Stage 2 — Branding and copyright cleanup**
-  - [ ] Rename product to AbiudPad in UI text, `<title>`, `manifest.json`, meta tags, favicon
-  - [ ] Rename `Wattpad/` → `AbiudPad/`, `Wattpad.sln`/`.csproj` → `AbiudPad.*`, namespace `Wattpad` → `AbiudPad`, `WattpadContext` → `AbiudPadContext`, DB name, `package.json` name; fix every path reference (`.vscode`, csproj, launchSettings, docs)
-  - [ ] Move `Wattpad/docs/` to repo-root `docs/` (unchanged content)
-  - [ ] Original SVG logo + favicon; replace `#ff6122` / `#e64809` / `#E81249` with an AbiudPad accent palette
-  - [ ] Replace every Wattpad / third-party brand image (see Findings) with original or license-free self-hosted assets
-  - [ ] Fictional books, chapters, authors, users, notifications and banners (frontend copy and SQL seed)
-  - [ ] Builds green, stage log entry
+- [x] **Stage 2 — Branding and copyright cleanup**
+  - [x] Rename product to AbiudPad in UI text, `<title>`, `manifest.json`, meta tags, favicon
+  - [x] Rename `Wattpad/` → `AbiudPad/`, `Wattpad.sln`/`.csproj` → `AbiudPad.*`, namespace `Wattpad` → `AbiudPad`, `WattpadContext` → `AbiudPadContext`, DB name, `package.json` name; fix every path reference (`.vscode`, csproj, launchSettings, docs)
+  - [x] Move `Wattpad/docs/` to repo-root `docs/` (unchanged content)
+  - [x] Original SVG logo + favicon; replace `#ff6122` / `#e64809` / `#E81249` with an AbiudPad accent palette
+  - [x] Replace every Wattpad / third-party brand image (see Findings) with original or license-free self-hosted assets
+  - [x] Fictional books, chapters, authors, users, notifications and banners (frontend copy and SQL seed)
+  - [x] Builds green, stage log entry
 - [ ] **Stage 3 — Tooling migration (CRA → Vite) and upgrades**
   - [ ] Vite setup (`index.html` at root, `.js`→`.jsx` where JSX is used, `server.proxy` replacing `setupProxy.js`, port 44420)
   - [ ] SpaProxy settings in `.csproj` and `launchSettings.json`; publish target uses `dist/`
@@ -254,18 +254,33 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
    - **Run the update script on your local DB** (it widens `w_usuarios.contrasenia` to `VARCHAR(255)` and sets every seed user's password to a hash of the same demo password):
      `sqlcmd -S <your-server> -E -C -i "01 - Base de datos/Updates/2026-12-10/Hashear contrasenias.sql"` (or open it in SSMS and run it). Until you do, nobody can log in. It was tested on a temporary copy of your DB (dropped afterwards); your `Wattpad` DB was **not** changed.
    - Users you created by hand (in your DB: ids 14 and 15) keep a plaintext value and can no longer log in; register them again.
-   - **User Secrets** are already set on this machine (a new random JWT key and your local connection string). On another machine, from `Wattpad/`:
+   - **User Secrets** are already set on this machine (a new random JWT key and your local connection string). On another machine, from `AbiudPad/`:
      ```
      dotnet user-secrets set "JWT:key" "<random value of at least 32 bytes, e.g. output of: openssl rand -hex 32>"
-     dotnet user-secrets set "ConnectionStrings:DBconnection" "Server=<your-sql-server>;Database=Wattpad;TrustServerCertificate=True;Trusted_Connection=True;"
+     dotnet user-secrets set "ConnectionStrings:DBconnection" "Server=<your-sql-server>;Database=AbiudPad;TrustServerCertificate=True;Trusted_Connection=True;"
      ```
      Or set the environment variables `JWT__key` and `ConnectionStrings__DBconnection`. Without them the app stops at startup with a message saying what is missing.
    - Tokens issued before Stage 1 are invalid (new key): log out and in again if the browser still holds an old one.
-3. **Reference file location.** You described `docs/reference/demo-notice.txt`; it actually lives at `Wattpad/docs/reference/demo-notice.txt`. It is committed there unchanged in Stage 0, and Stage 2 moves it to the repo-root `docs/reference/` when the project folder is renamed.
+3. ~~**Reference file location.**~~ Done: `docs/reference/demo-notice.txt` is at the repo root (moved unchanged in `eb073dc`).
 4. **`CLAUDE.md`** is now committed (`ba0b25b`). It will be out of date after Stages 2–5 (Stage 11 updates it).
 5. **GitHub repository name** (`ProyectoWattpad`) contains the trademark. Consider renaming it on GitHub (your action); the README and the demo notice will use a placeholder URL.
 6. **Real people in seed data.** The seed has names that look like real people (including yours). Stage 2 replaces them; git history keeps them.
 7. Placeholders you will fill in later: repository URL (Stage 8), live demo URL and screenshots (Stage 11).
+8. **Local database after Stage 2.**
+   - Your SQL Server already has a database named `AbiudPad` (your untracked script `01 - Base de datos/Updates/2026-12-10/renombrar base de datos.sql` renamed it; it was left untouched and uncommitted). Your **User Secret still says `Database=Wattpad`**, so the app cannot connect until you run, from `AbiudPad/`:
+     `dotnet user-secrets set "ConnectionStrings:DBconnection" "Server=AEAXPC;Database=AbiudPad;TrustServerCertificate=True;Trusted_Connection=True;"`
+     Decide whether to commit that rename script (it is only useful for databases created before Stage 2).
+   - Your existing DB still holds the **old real content** (stories, covers, names). The fictional seed only applies to a fresh database. To get it, recreate the DB (this drops all data in `AbiudPad`; the drop is commented out at the top of the create script):
+     ```
+     sqlcmd -S AEAXPC -E -C -Q "DROP DATABASE AbiudPad"
+     sqlcmd -S AEAXPC -E -C -f 65001 -i "01 - Base de datos/[CREAR BD Y TABLAS].sql"
+     sqlcmd -S AEAXPC -E -C -f 65001 -i "01 - Base de datos/[INSERTS].sql"
+     sqlcmd -S AEAXPC -E -C -f 65001 -i "01 - Base de datos/Updates/2023-05-20/Agregar libro comunidad.sql"
+     sqlcmd -S AEAXPC -E -C -f 65001 -i "01 - Base de datos/Updates/2023-05-24/Agregar campo de tipo membresia a usuarios.sql"
+     sqlcmd -S AEAXPC -E -C -f 65001 -i "01 - Base de datos/Updates/2023-05-25/Agregar campo es_historia_pagada a libros.sql"
+     ```
+     `-f 65001` matters: the scripts are UTF-8 without BOM, and without it accents are misread. Seed logins are now `valeria@abiudpad.example` … `comunidad@abiudpad.example` with the same demo password as before.
+   - Local leftovers you can delete (ignored, never committed): `AbiudPad/ClientApp/public/resources/portadas/Laxel.jpg`, `ComunnityHappenings.jpg`, `Historia de prueba.jpg`, `Libro de prueba.jpg`.
 
 ---
 
@@ -315,3 +330,14 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 - **Dependencies:** see Findings → Dependency audit (npm 117 → 113, NuGet vulnerable transitive 8 → 4; the rest needs majors, logged for Stage 3).
 - **Verification:** `dotnet build` 0 warnings (besides the net6.0 EOL notice from the .NET 10 SDK), `npm run lint` 0 errors / 42 warnings (all pre-existing: BOMs, hook deps, `eqeqeq`), `npm run build` OK (288.8 kB gzip, +0.8 kB from the router patch). Startup refused with no key, a short key and no connection string. On a temporary copy of the local DB with the update script applied: seed login OK, wrong password and unknown e-mail both 401 with the same body; removed endpoints 404; register ignores `idTipoMembresia`/`idUsuario`, rejects role `X` and short passwords (400), duplicate e-mail 409; a reader's `PUT` with `idUsuario: 1` header and `tipoUsuario: "A"` only changed their own membership and stayed `L`; membership 9 rejected; an author got 403 on another author's book and chapters (PUT, DELETE, AddCapitulo, UpdateCapitulo, DeleteCapitulo, SubirImagen); bad `idLibro` header 400; a book posted with someone else's `idUsuarioAutor` was saved under the caller; uploads: PNG and WebP OK (GUID names), text renamed `.png` 400, PNG declared as JPEG 400, SVG 400, 3 MB 400, `../../../evil.png` saved as a GUID inside `portadas/`. Production mode returns `{"type":…,"title":"An error occurred while processing your request.","status":500}` with no exception text. The CRA dev server proxied `/api/*` correctly with `http-proxy-middleware` 2.0.12. Test uploads, the DB copy and its backup file were removed. The UI itself was not clicked through in a browser.
 - Next: **Stage 2 — Branding and copyright cleanup**.
+
+### Stage 2 — Branding and copyright cleanup (2026-12-10)
+- **Renames** (paths now under `AbiudPad/`): pure-rename commit `Wattpad/` → `AbiudPad/`, `Wattpad.sln`/`.csproj` → `AbiudPad.*`, `WattpadContext.cs` → `AbiudPadContext.cs` (`git diff -M` shows 184 R100 entries), then namespace/usings, `AbiudPadContext`, `.sln` project entry, `.vscode` launch/tasks, launch profile `AbiudPad`, `package.json`/lockfile name `abiudpad`, DB name `AbiudPad` in every SQL script and in `appsettings.Example.json`, CLAUDE.md paths. `SpaRoot` (`ClientApp\`) needed no change. `docs/` was already moved by you in `eb073dc` (pure rename, verified). The Stage 1 password script now matches seed users by id. `W` prefix kept (Stage 4/5). Component `WattpadStudiosInfo.js` renamed to `AbiudPadStudiosInfo.js` (brand, not a Spanish-identifier change).
+- **Identity:** original SVG logo (open book on an indigo rounded square + "AbiudPad" wordmark) in the header, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` (rasterized with headless Edge), manifest and `index.html` (title, theme-color `#3949ab`, meta description with the origin statement). `wattpad.ico` deleted.
+- **Palette** (`:root` in `Index.css`): `--ap-accent #3949ab`, `--ap-accent-hover #283593`, `--ap-premium #8e24aa`, `--ap-premium-light #ce93d8`, `--ap-premium-dark #3c1053`, `--ap-premium-soft #f3e5f5`. Contrast on white 7.7 / 10.4 / 7.0:1. Besides the listed hexes, also replaced Wattpad's teal `#00b2b2` (progress bar, invite box), help-center coral `#ff4b46` (`Common.css`) and the Premium page purple/peach (`#2a1c60`, `#ffd9ca`).
+- **Artwork:** all listed images replaced by original SVGs generated for this stage, same size/aspect (logo, icon, studios logo/poster, Premium logos, home banner art, home wall, devices, help header, invite, Premium background, corner shapes, 3 house ads, 4 carousel banners, 16 covers). No third-party images, so `docs/ASSETS.md` was not needed. Partner logos removed; the studios block is a fictional "AbiudPad Studios" with text placeholders (Cine / Series / Audiolibros) in the same row.
+- **Content:** 15 fictional books with short original Spanish chapters (42 chapters, same counts as before), fictional authors on `@abiudpad.example`, community book "Comunidad AbiudPad" (3 fictional announcements, no sweepstakes or addresses), category 16 "AbiudPad". Same ids, stats, author per book and categories; Stage 1 hashes kept. SQL files are UTF-8. Seed covers are tracked SVGs; `.gitignore` now ignores only `portadas/*` except `*.svg` (uploads are jpg/png/webp with GUID names, SVG is rejected by `SubirImagen`). Frontend copy, alt texts, notifications, carousel and prices (`$49` / `$79` MXN) updated.
+- **Share buttons** (`CompartirPerfil.js`): kept the MUI brand icons and their colors; they read as ordinary share affordances (nominative use), not endorsements.
+- **Remaining `git grep -i wattpad` hits** (all allowed): the origin statement in `public/index.html` (meta description), `public/manifest.json` (description), `README.md` and `CLAUDE.md`; plus `PROGRESS.md`, `STAGES.md`, `docs/reference/demo-notice.txt`. No hits for `wp.com`, the old hexes or Sony/Hulu/Syfy.
+- **Verification:** `dotnet build` 0 errors (only the net6.0 EOL warning); `npm run lint` 0 errors / 42 warnings (unchanged); `npm run build` OK. Seed tested on a temporary DB (`AbiudPadSeedTest`, all 5 scripts + the password script, exit 0): 10 users, 16 books, 45 chapters, 20 categories, 66 relations, accents correct; DB dropped afterwards. `dotnet run` against it started the SPA through SpaProxy (SpaRoot correct); screenshots via headless Edge of home (logged out/in, mobile), book detail, reading page, profile, Premium, help, notifications and the community book: same layout as before, new assets render, no broken images. Your `AbiudPad` DB was not touched.
+- Next: **Stage 3 — Tooling migration (CRA → Vite) and upgrades**.
