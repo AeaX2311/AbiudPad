@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Basic reading and writing platform, a portfolio replica inspired by Wattpad (2023), not affiliated with it (code, identifiers and UI text are in Spanish). ASP.NET Core 6 Web API + React 18 SPA (Create React App template with `Microsoft.AspNetCore.SpaProxy`), SQL Server via EF Core.
+Basic reading and writing platform, a portfolio replica inspired by Wattpad (2023), not affiliated with it (code, identifiers and UI text are in Spanish). ASP.NET Core 10 Web API + React 18 SPA (Vite, launched by `Microsoft.AspNetCore.SpaProxy`), SQL Server via EF Core.
 
 - `AbiudPad/` – the .NET project (`AbiudPad.sln`, `AbiudPad.csproj`); the SPA lives in `AbiudPad/ClientApp/`.
 - `00 - Analisis/Entidades.md` – entity analysis.
@@ -13,18 +13,16 @@ Basic reading and writing platform, a portfolio replica inspired by Wattpad (202
 ## Commands
 
 ```bash
-# Run backend + SPA together (SpaProxy launches `npm start` on http://localhost:44420)
+# Run backend + SPA together (SpaProxy launches `npm run dev`, Vite on http://localhost:44420)
 cd AbiudPad && dotnet run
 
 # Frontend only (from AbiudPad/ClientApp)
-npm install
-npm start          # dev server; /api/* proxied to the backend via src/setupProxy.js
-npm run build
+npm ci             # Node version in .nvmrc; exact pins, add packages with npm install --save-exact
+npm run dev        # Vite dev server; the whole /api prefix is proxied to the backend (vite.config.js)
+npm run build      # output in dist/
 npm run lint       # eslint ./src/
-npm test           # CRA/jest, CI mode; single test: npm test -- -t "name" path/to/file
+npm test           # Vitest (jsdom); single test: npm test -- -t "name" path/to/file
 ```
-
-There are currently no test files in the repo.
 
 ## Configuration
 
@@ -40,10 +38,9 @@ There are currently no test files in the repo.
 
 **Frontend** (`AbiudPad/ClientApp/src/`):
 - `context/AuthenticatedRequest.js` – the single fetch wrapper (`makeApiRequest`, default export `makeApiAuthenticatedRequest`). Prefixes `api/`, attaches `Bearer` token from `localStorage.accessToken`, throws on non-OK. All API calls go through it.
-- `context/W*Context.js` – React contexts (`WUsuarioContext`, `WCategoriaContext`, `WLibroContext`) that hold app state and expose the CRUD functions components call. Provider nesting is set in `index.js`. Add new API calls to the relevant context, not directly in components.
-- **When adding a new controller**, also add its `/api/<Controller>` prefix to the `context` array in `src/setupProxy.js`, otherwise the dev server won't proxy it.
-- Routing: `components/Routes/Routes.js` maps `components/Routes/data/RutasProtegidas` entries through `ProtectedRoute` (`withAutorRol` restricts to role `"A"`, `container` wraps the page). Add new pages to `RutasProtegidas`.
-- UI is MUI (`@mui/material`, emotion) with some reactstrap; responsive navbar has separate `FullScreen/` and `MobileScreen/` component sets under `components/Navbar/WEncabezado/`.
+- `context/W*Context.jsx` – React contexts (`WUsuarioContext`, `WCategoriaContext`, `WLibroContext`) that hold app state and expose the CRUD functions components call. Provider nesting is set in `index.jsx`. Add new API calls to the relevant context, not directly in components.
+- Routing: `components/Routes/Routes.jsx` maps `components/Routes/data/RutasProtegidas` entries through `ProtectedRoute` (`withAutorRol` restricts to role `"A"`, `container` wraps the page). Add new pages to `RutasProtegidas`.
+- UI is MUI (`@mui/material`, emotion); responsive navbar has separate `FullScreen/` and `MobileScreen/` component sets under `components/Navbar/WEncabezado/`.
 
 ## Git
 

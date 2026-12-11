@@ -2,7 +2,7 @@ import { useState, useContext, useEffect } from "react";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import TextareaAutosize from "@mui/base/TextareaAutosize";
+import TextareaAutosize from "@mui/material/TextareaAutosize";
 import Item from "@mui/material/Grid";
 import CategoriasMultipleSelect from "../../../Categoria/MultipleSelect";
 import { WLibroContext } from "../../../../context/WLibroContext";

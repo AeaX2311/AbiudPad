@@ -1,6 +1,6 @@
 .containerBanner {
   background-color: #fff;
-  background-image: url(../../../../public/resources/topRightPortal.svg);
+  background-image: url(/resources/topRightPortal.svg);
   background-position: right top;
   background-repeat: no-repeat;
   background-size: auto 100%;
@@ -60,7 +60,7 @@
 
 .containerContenidoCentral {
   background-color: #fff;
-  background-image: url(../../../../public/resources/bottomLeftPortal.svg);
+  background-image: url(/resources/bottomLeftPortal.svg);
   background-position: left top;
   background-repeat: no-repeat;
   background-size: auto 90%;
@@ -103,7 +103,7 @@
 }
 
 .footerHome {
-  background: url(../../../../public/resources/HomeWall.svg) center no-repeat;
+  background: url(/resources/HomeWall.svg) center no-repeat;
   background-size: cover;
   background-color: #fff;
   padding-top: 62px;

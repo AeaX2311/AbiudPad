@@ -9,12 +9,11 @@ import WEncabezadoNavbar from "./components/Navbar/WEncabezado/WEncabezadoNavbar
 import WFooterNavBar from "./components/Navbar/WFooter/WFooterNavBar";
 import AppRoutes from "./components/Routes/Routes";
 
-const baseUrl = document.getElementsByTagName("base")[0].getAttribute("href");
 const rootElement = document.getElementById("root");
 const root = createRoot(rootElement);
 
 root.render(
-  <BrowserRouter basename={baseUrl}>
+  <BrowserRouter>
     <WUsuarioContextProvider>
       <WCategoriaContextProvider>
         <WEncabezadoNavbar />

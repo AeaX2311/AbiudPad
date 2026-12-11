@@ -16,7 +16,7 @@
 }
 
 .divCardsPremium {
-  background-image: url("../../../../public/resources/PremiumFooter.svg");
+  background-image: url(/resources/PremiumFooter.svg);
   padding-bottom: 70px;
   overflow: hidden;
   position: relative;
