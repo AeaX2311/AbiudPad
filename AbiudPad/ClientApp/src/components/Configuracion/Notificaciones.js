@@ -60,17 +60,17 @@ function RightContent() {
 const notificaciones = [
   {
     mensaje:
-      "Wattpad updated News & Updates - A Través del Mar / Through My Window across the sea is almost here!",
-    fecha: " Last Wednesday at 12:01 PM",
+      "AbiudPad actualizó Comunidad AbiudPad - ¡Ya abrió el reto de microrrelatos de invierno!",
+    fecha: " El miércoles pasado a las 12:01 p. m.",
   },
   {
     mensaje:
-      "Wattpad updated News & Updates - Maybelline Mental Health Awareness Comment Challenge",
-    fecha: " Thu, May 11, 2023 9:24 AM",
+      "AbiudPad actualizó Comunidad AbiudPad - Consejos para escribir tu primer capítulo",
+    fecha: " Jue, 11 de mayo de 2023, 9:24 a. m.",
   },
   {
     mensaje:
-      "Wattpad updated News & Updates - Vote for Wattpad in the 2023 Webby Awards!",
-    fecha: " Wed, Apr 12, 2023 10:25 AM",
+      "AbiudPad actualizó Comunidad AbiudPad - Conoce las nuevas listas de lectura recomendadas",
+    fecha: " Mié, 12 de abril de 2023, 10:25 a. m.",
   },
 ];

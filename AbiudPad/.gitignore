@@ -231,5 +231,6 @@ _Pvt_Extensions
 # FAKE - F# Make
 .fake/
 
-# Fotos de portadas
-**/portadas/
+# Cover uploads (jpg/png/webp with server-generated names); seed covers are tracked SVGs
+**/portadas/*
+!**/portadas/*.svg

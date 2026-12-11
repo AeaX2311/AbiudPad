@@ -3,24 +3,24 @@ import { Paper } from "@mui/material";
 
 const items = [
   {
-    titulo: "El deseo y el peligro se unen 🔥",
-    subTitulo: "Aunque enamorarse de un criminal no estaba en sus planes.",
-    imagenUrl: "/resources/Banner-SinLimites.jpg",
+    titulo: "Un mapa que cambia cada noche 🗺️",
+    subTitulo: "Tomás tiene siete días para llegar a la isla que nadie ha pisado.",
+    imagenUrl: "/resources/Banner-Cartografo.svg",
   },
   {
-    titulo: "Retorcido, indecente y perverso...",
+    titulo: "Misterio, faros y una llave oxidada...",
     subTitulo: "",
-    imagenUrl: "/resources/Banner-Perverso.png",
+    imagenUrl: "/resources/Banner-Faro.svg",
   },
   {
-    titulo: "El amor y el pasado se juntan.",
-    subTitulo: "Becca elegirá entre ser una reina o escuchar a su corazón.",
-    imagenUrl: "/resources/Banner-Principe.png",
+    titulo: "Las estrellas también se mudan.",
+    subTitulo: "Ari guarda una constelación en el bolsillo y alguien quiere recuperarla.",
+    imagenUrl: "/resources/Banner-Constelacion.svg",
   },
   {
-    titulo: "Jack Ross no cree en el amor",
-    subTitulo: "Aunque desde que Jenna ha entrado en su vida, no es el mismo.",
-    imagenUrl: "/resources/Banner-TresMeses.jpg",
+    titulo: "Dos espías y un solo café",
+    subTitulo: "Lo difícil no es la misión, sino fingir que no se soportan.",
+    imagenUrl: "/resources/Banner-Cafe.svg",
   },
 ];
 
