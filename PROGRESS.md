@@ -38,20 +38,22 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
   - [x] Backend to current .NET LTS (.NET 10) with exact package versions and `global.json`, or log it if the SDK is missing
   - [x] Security leftovers from Stage 1: `react-router-dom` 7 (open-redirect/ReDoS advisories are only fixed in 7.x), `AddProblemDetails()` instead of the hand-written exception handler in `Program.cs` (.NET 7+ API), remaining transitive NuGet advisories (see Findings → Dependency audit)
   - [x] Builds green, stage log entry
-- [ ] **Stage 4 — Backend refactor (C#)**
-  - [ ] English identifiers (entities, DTOs, controllers, routes, DB objects via SQL scripts), frontend calls updated in the same stage
-  - [ ] Thin controllers + services, DTOs, async end to end, validation, ProblemDetails, structured logging, Options pattern
-  - [ ] RESTful routes (ids in the route, not in custom headers), list endpoint without chapter bodies
-  - [ ] Cover uploads stored outside the source tree (also delete the old file when a cover is replaced)
-  - [ ] Leftovers from Stage 1: `Vistas`/`Estrellas` are still client-settable on book PUT; chapter id is `MAX+1` (race); login takes longer for a known e-mail than for an unknown one (timing enumeration; registration's 409 reveals e-mails anyway)
-  - [ ] Rename `00 - Analisis/` and `01 - Base de datos/` folders to English
-  - [ ] Builds green, app works end to end in API mode, stage log entry
+- [x] **Stage 4 — Backend refactor (C#)**
+  - [x] English identifiers (entities, DTOs, controllers, routes, DB objects via SQL scripts), frontend calls updated in the same stage
+  - [x] Thin controllers + services, DTOs, async end to end, validation, ProblemDetails, structured logging, Options pattern
+  - [x] RESTful routes (ids in the route, not in custom headers), list endpoint without chapter bodies
+  - [x] Cover uploads stored outside the source tree (also delete the old file when a cover is replaced)
+  - [x] Leftovers from Stage 1: `Vistas`/`Estrellas` are still client-settable on book PUT; chapter id is `MAX+1` (race); login takes longer for a known e-mail than for an unknown one (timing enumeration; registration's 409 reveals e-mails anyway)
+  - [x] Rename `00 - Analisis/` and `01 - Base de datos/` folders to English
+  - [x] Builds green, app works end to end in API mode, stage log entry
 - [ ] **Stage 5 — Frontend refactor (React)**
   - [ ] English file/component/hook/variable names, feature-based folders
   - [ ] Service layer (`authService`, `bookService`, `categoryService`, `userService`) with `api` implementation, selected by `VITE_DATA_SOURCE`
-  - [ ] Auth bootstrap + role-based route guards (fixes redirect-on-refresh), validated forms, consistent loading/error states. `EditarCapitulo` route is still `withAutorRol: false` (the server rejects non-owners since Stage 1; the UI should not show the page)
+  - [ ] Auth bootstrap + role-based route guards (fixes redirect-on-refresh; also after the full reloads that login, register and book save do, a quick navigation lands on `/`), validated forms, consistent loading/error states. `EditarCapitulo` route is still `withAutorRol: false` (the server rejects non-owners since Stage 1; the UI should not show the page)
   - [ ] Delete-book action for writers (backend endpoint already exists, UI does not)
   - [ ] Remove hacks and dead code (hidden-link `.click()`, `window.location` reloads, state mutation, BOMs)
+  - [ ] Stage 4 left an adapter layer: `toLibro`/`toCapitulo`/`toUsuario`/`toCategoria` in the contexts translate the English API payloads to the Spanish shapes the components use. Rename the component fields and delete the adapters; `updateCap`/`addCap`/`deleteCap` still mutate the cached book in place (marked `shortcut:`)
+  - [ ] `EditarCapitulo` starts from `{}`, so React warns about an uncontrolled input becoming controlled. Editing the community book in the UI would drop its internal categories, because the form only knows the ones `GET api/categories` returns
   - [ ] ESLint + Prettier configured, lint clean
   - [ ] Builds green, stage log entry
 - [ ] **Stage 6 — Static demo mode for Cloudflare Pages**
@@ -248,6 +250,8 @@ Working but simulated: Premium plan change (`CardPremium*.js`) and "Cancelar sus
 - `.vscode/launch.json` hard-codes `bin/Debug/net6.0/Wattpad.dll`. (Stage 3: now `net10.0/AbiudPad.dll`; it still has to change with every target bump.)
 - `00 - Analisis/Entidades.md` is out of date; SQL scripts are ANSI encoded.
 
+**Stage 4 status (2026-12-10): fixed.** Services + thin controllers, English entities/DTOs/routes/schema, async EF, one save per write, chapter ids under a book row lock, `categories.is_internal` instead of ids 16–20, membership FK without cascade, ProblemDetails, Options pattern, `AddControllers`/`MapControllers`, Razor Pages removed, covers outside the source tree. `Entidades.md` (now `docs/analysis/`) is still out of date (Stage 11); the SQL scripts are UTF-8 since Stage 2. Membership tiers are still not mapped in EF; their names stay hard-coded in the frontend (`getTipoMembresia`).
+
 **Frontend**
 - Unused dependencies: `jquery`, `oidc-client`, `reactstrap`, `react-router-bootstrap`, `merge`, `web-vitals`, 11 `workbox-*` packages, `ajv`, `nan`, `typescript`, `eslint-plugin-flowtype`. `prop-types` is used (`TabPanel.js`) but not declared.
 - Auth race: `isAuthenticated` starts `false`, so a hard refresh on any protected route redirects to `/` (`ProtectedRoute.js`).
@@ -293,14 +297,22 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 8. **Local database after Stage 2.** The `Updates/` scripts were folded into the two base scripts (a fresh install is now create + inserts) and deleted, together with your rename script. Recreate the DB (this drops all its data, including users you created by hand):
    ```
    sqlcmd -S AEAXPC -E -C -Q "DROP DATABASE AbiudPad"
-   sqlcmd -S AEAXPC -E -C -b -f 65001 -i "01 - Base de datos/[CREAR BD Y TABLAS].sql"
-   sqlcmd -S AEAXPC -E -C -b -f 65001 -i "01 - Base de datos/[INSERTS].sql"
+   sqlcmd -S AEAXPC -E -C -b -f 65001 -i "database/create-schema.sql"
+   sqlcmd -S AEAXPC -E -C -b -f 65001 -i "database/seed.sql"
    ```
    `-f 65001` matters: the scripts are UTF-8 without BOM, and without it accents are misread. Then point your User Secret at the new name (it still says `Database=Wattpad`), from `AbiudPad/`:
    `dotnet user-secrets set "ConnectionStrings:DBconnection" "Server=AEAXPC;Database=AbiudPad;TrustServerCertificate=True;Trusted_Connection=True;"`
    Seed logins are `valeria@abiudpad.example` … `comunidad@abiudpad.example` with the same demo password as before.
    - Local leftovers you can delete (ignored, never committed): `AbiudPad/ClientApp/public/resources/portadas/Laxel.jpg`, `ComunnityHappenings.jpg`, `Historia de prueba.jpg`, `Libro de prueba.jpg`.
 9. **Node 26 on Cloudflare Pages.** `AbiudPad/ClientApp/.nvmrc` pins Node 26 (current Active LTS). Stage 6 must confirm the Pages build image accepts it (set the Pages root directory to `AbiudPad/ClientApp` so it reads that `.nvmrc`); if not, use `NODE_VERSION` or drop to 24.
+10. **Local database and covers after Stage 4.** The API now expects the English schema. Either migrate your `AbiudPad` DB in place (keeps your data; idempotent, safe to run twice):
+    ```
+    sqlcmd -S AEAXPC -E -C -b -f 65001 -i "database/updates/2026-12-10/rename-schema-to-english.sql"
+    ```
+    or recreate it with the commands in item 8 (paths are now `database/create-schema.sql` and `database/seed.sql`). Then:
+    - **Log out and in again**: old tokens carry the role `A`, which no longer passes `[Authorize(Roles = "Writer")]`.
+    - **Covers you uploaded before Stage 4** (jpg/png/webp in `AbiudPad/ClientApp/public/resources/portadas/`) must move to `AbiudPad/App_Data/covers/` (the new `Uploads:CoversPath`, ignored by git), or those books show a broken cover. From the repo root in Git Bash: `mkdir -p AbiudPad/App_Data/covers && find AbiudPad/ClientApp/public/resources/portadas -maxdepth 1 -type f ! -name '*.svg' -exec mv {} AbiudPad/App_Data/covers/ \;`
+    - **Manual check in the browser** (`cd AbiudPad && dotnet run`): I clicked through everything below on a copy of the DB with headless Edge, but not on your DB and not on a phone-sized window. As a reader: sign up, log in, list (`/Libros/1`), book detail, read a free chapter, "Continuar siguiente parte", a paid chapter shows the Premium prompt, change plan on `/Premium` and the paid chapter opens, no "Escribir" in the header. As a writer: create a book with a cover, add two chapters, edit a chapter (its text loads), delete a chapter, edit the book, check "Mis historias" and the detail page cover. Book deletion has no UI yet (Stage 5); `curl -X DELETE http://localhost:<port>/api/books/<id> -H "Authorization: Bearer <token>"` returns 204 and removes the cover file.
 
 ---
 
@@ -370,3 +382,12 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 - **Verification:** `npm ci` from an empty `node_modules`, `npm run build`, `npm run lint` (0 errors), `npm test` (1 passed); `dotnet build` 0 warnings, 0 errors. `dotnet run` (AbiudPad profile, local DB): SpaProxy started Vite on 44420 and redirected `/` there; through the Vite proxy a seed login returned a token, `GET /api/WLibro/GetAll` with it returned the 16 books, without it 401, categories 200. Headless Edge: logged-out home renders with backgrounds, icons and carousel on the dev server and on `vite preview` (production build). The logged-in pages were not clicked through in a browser.
 - `git grep` finds no `react-scripts`, `setupProxy`, `REACT_APP_` or `%PUBLIC_URL%` outside the docs; no `^`/`~` in `package.json`.
 - Next: **Stage 4 — Backend refactor (C#)**.
+
+### Stage 4 — Backend refactor (2026-12-10)
+- **Paths:** `00 - Analisis/` → `docs/analysis/`, `01 - Base de datos/` → `database/` with the scripts renamed to `create-schema.sql` and `seed.sql` (pure `git mv`); CLAUDE.md updated. The `Updates/` folder no longer existed (Stage 2 folded it), so the new script lives in `database/updates/2026-12-10/`.
+- **Schema (SQL scripts, no EF migrations — nothing forced them):** tables `membership_tiers` (typo fixed), `users`, `categories`, `books`, `book_categories`, `chapters`; English snake_case columns; constraints `PK_*`/`FK_<table>_<table>`/`DF_<table>_<column>`; role values `Writer`/`Reader` (`VARCHAR(10)`); the users → tiers FK has no cascade any more; new `categories.is_internal` (ids 16–20). `rename-schema-to-english.sql` is idempotent and transactional. Verified on temporary databases: old scripts + update script (run twice) and the new scripts give identical schemas (columns and order, constraint names, FK actions, defaults) and identical data checksums; the update on a fresh new-schema DB is a no-op.
+- **Backend:** `Auth/` (roles, membership tiers, claim names, `CurrentUser`), `Options/` (`JwtOptions`, `UploadOptions`, `ValidateDataAnnotations` + `ValidateOnStart`; a missing/short key, an empty covers path stop startup with a message), `Entities/`, `Data/AbiudPadContext.cs`, `Dtos/` (records), `Services/` (`AuthService`, `UserService`, `BookService` with chapters and covers, `CategoryService`, concrete classes, no interfaces), `Errors/` (`ProblemException` + `IExceptionHandler`), five thin controllers. Routes exactly as the stage prompt lists them; no custom id headers. Role + ownership are enforced in `BookService` (the `[Authorize(Roles)]` attributes stay as a first gate). Book list returns summaries (`coverUrl`, author, categories, chapter ids/titles); content comes from `GET api/books/{id}/chapters/{chapterId}`.
+- **Decisions:** business errors are exceptions mapped to ProblemDetails by one handler (keeps controllers to one line; .NET 10 does not log handled exceptions). Chapter ids stay per book because the SPA routes use them (`/LeerCapitulo/:idLibro/:idCapitulo`); `AddChapterAsync` first runs `UPDATE books SET updated_at` inside a transaction, which holds the book row lock until commit, then takes `MAX+1`. Simpler than an identity key + order column and correct: 10 parallel requests got ids 3–12. `coverUrl` is derived from the stored file name: `.svg` = seed cover in `ClientApp/public/resources/portadas`, anything else = upload under `/uploads/covers` (uploads cannot be SVG). Login verifies against a dummy hash for unknown e-mails (equal cost). `BirthDate` is `DateOnly`.
+- **SPA (minimal):** the contexts call the new routes and map the English payloads to the existing Spanish component shapes (Stage 5 removes the adapters); `ROLES` constant in `WUsuarioContext`; covers use the API URL; reading/editing pages fetch chapter content; saves await the API before navigating; `findNextCap` follows list order (ids can have gaps after a delete); `updateUsuario` removed (its only caller, the plan change, uses `PUT api/users/me/membership`); Vite proxies `/uploads`. **Regression fixed from Stage 3:** the fetch wrapper used a relative `api/` prefix that only worked with CRA's `<base>` tag, so every call from a nested route (`/AgregarCapitulo/5`, `/EditarLibro/5`...) hit `/AgregarCapitulo/api/...`; it is `/api` now.
+- **Verification:** `dotnet build` 0 warnings, 0 errors; `npm run lint` 0 errors / 45 warnings (53 before); `npm run build` OK; `npm test` 1 passed. Against a temporary DB: curl over every endpoint (201/204/400 validation/401/403 owner and role/404/409, views and rating ignored on PUT, internal and unknown categories 400, uploads: PNG OK, fake PNG and SVG 400, other writer 403, replaced and deleted covers removed from disk, `nosniff` on served covers, old routes 404) and a headless-Edge click-through of the real SPA through the Vite proxy: register a writer, auto login, list, create a paid book with a cover (cover loads via `/uploads`), add two chapters, edit a chapter, paid chapter hidden for Basic, plan change to Premium+ from `/Premium`, read + "next part", delete a chapter, edit the book, detail page, "Mis historias", wrong-password message and login. Temporary DBs dropped; your `AbiudPad` DB was not touched (see Needs your attention 10). Not clicked: reader-only UI, mobile header.
+- Next: **Stage 5 — Frontend refactor (React)**.
