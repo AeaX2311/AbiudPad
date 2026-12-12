@@ -56,14 +56,14 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
   - [x] `EditarCapitulo` starts from `{}`, so React warns about an uncontrolled input becoming controlled. Editing the community book in the UI would drop its internal categories, because the form only knows the ones `GET api/categories` returns
   - [x] ESLint + Prettier configured, lint clean
   - [x] Builds green, stage log entry
-- [ ] **Stage 6 — Static demo mode for Cloudflare Pages**
-  - [ ] `local` service implementation, fictional JSON seed, namespaced versioned `localStorage`, quota handling, cover presets/resizing
-  - [ ] Demo reader + writer with SHA-256 hashed passwords; role checks inside the service layer
-  - [ ] Quick-fill buttons in the login dialog (fill, do not submit)
-  - [ ] "Reset demo data" with confirmation
-  - [ ] `public/_redirects`, `public/_headers`, `.env.production`
-  - [ ] `npm run build` + `npm run preview` with the backend off; Cloudflare settings recorded here
-  - [ ] Builds green, stage log entry
+- [x] **Stage 6 — Static demo mode for Cloudflare Pages**
+  - [x] `local` service implementation, fictional JSON seed, namespaced versioned `localStorage`, quota handling, cover presets/resizing
+  - [x] Demo reader + writer with SHA-256 hashed passwords; role checks inside the service layer
+  - [x] Quick-fill buttons in the login dialog (fill, do not submit)
+  - [x] "Reset demo data" with confirmation
+  - [x] `public/_redirects`, `public/_headers`, `.env.production`
+  - [x] `npm run build` + `npm run preview` with the backend off; Cloudflare settings recorded here
+  - [x] Builds green, stage log entry
 - [ ] **Stage 7 — Functional improvements**
   - [ ] Pick and implement 3–5 features from the inventory; record chosen/rejected with reasons
   - [ ] Builds green, stage log entry
@@ -76,6 +76,8 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
 - [ ] **Stage 9 — Performance and Lighthouse**
   - [ ] Baseline Lighthouse scores recorded
   - [ ] Route-level code splitting, image formats/sizes/lazy loading, self-hosted fonts with `font-display: swap`, bundle analysis
+    - Stage 6 notes: Open Sans is already self-hosted (`@fontsource-variable/open-sans`, `font-display: swap`; the build emits every unicode-range subset, browsers fetch only the ones they need). `src/services/index.js` imports both data sources statically, so every build bundles the api client and the local one with its JSON seed (~70 kB); a build-time choice (`import.meta.env` branch or dynamic import) would drop the unused one.
+    - Accessibility (found in Stage 6): on narrow screens the header's login/register buttons show only an icon, and the `aria-label` sits on the (aria-hidden) SVG, so the buttons have no accessible name (`AuthDialogButton` in `features/auth/AuthDialogs.jsx`: move the label to the `Button`).
   - [ ] After scores recorded; targets met or logged as blockers
   - [ ] Builds green, stage log entry
 - [ ] **Stage 10 — Basic tests and CI**
@@ -321,6 +323,22 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 11. **Paid chapters are only hidden by the UI.** `GET api/books/{id}/chapters/{chapterId}` returns the content of a paid book to any signed-in user; the reading page just does not show it below Premium+ (marked `shortcut:` in `ReadChapterPage.jsx`). Candidate for Stage 7 (backend check on the membership claim).
 12. **Manual check after Stage 5** (`cd AbiudPad && dotnet run`): I clicked through the flows listed in the Stage 5 log with headless Edge against a temporary copy of the schema (`AbiudPadStage5`, dropped afterwards), but not on your DB and not by hand. Worth a quick look: open a header menu with the keyboard (Tab, Enter, arrows), the register dialog on a phone-sized window, and editing the community book as `comunidad@abiudpad.example` (its internal categories now survive a save).
 
+13. **Static demo (Stage 6).**
+    - **Demo logins** (local mode only; the seed stores salted SHA-256 hashes): reader `lector@abiudpad.example` / `lector123` (Lucía F.), writer `escritora@abiudpad.example` / `escritora123` (Valeria O., owns the 4 paid seed books). The login dialog's "Iniciar sesión como lector/escritor" buttons fill these in. The other seed authors exist as data only and cannot sign in locally.
+    - **Cloudflare Pages settings** (Dashboard → Workers & Pages → Create → Pages → connect the GitHub repo):
+      | Setting | Value |
+      |---|---|
+      | Production branch | your choice (`main` after merging, or `portfolio-revamp` to preview it now) |
+      | Framework preset | None |
+      | Root directory | `AbiudPad/ClientApp` |
+      | Build command | `npm run build` |
+      | Build output directory | `dist` |
+      | Node version | read from `AbiudPad/ClientApp/.nvmrc` (26). If the build image rejects it, set env var `NODE_VERSION=24` (and relax `engines` in `package.json`) — see item 9, not verified without a real deploy |
+      | Env vars | none: `VITE_DATA_SOURCE=local` comes from the tracked `.env.production` |
+      `public/_redirects` (SPA fallback) and `public/_headers` (CSP and security headers, immutable cache for `/assets/*`) are copied into `dist` and applied by Pages.
+    - **API-mode production build**: `dotnet publish` already builds the SPA in api mode (the csproj passes `VITE_DATA_SOURCE=api` to `npm run build`). For a standalone `npm run build` in api mode, create `AbiudPad/ClientApp/.env.production.local` (git-ignored) with `VITE_DATA_SOURCE=api`.
+    - **Manual check**: I clicked through the flows in the Stage 6 log with headless Edge on `npm run preview` and on `wrangler pages dev dist` (Cloudflare's local emulator, applies `_headers`), not by hand and not on a real Pages deploy. After the first deploy, open the browser console on the live URL once and confirm there are no CSP errors.
+
 ---
 
 ## Proposals (not scheduled — approve or drop)
@@ -426,3 +444,14 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 - **Verification:** `npm run lint` (0 warnings), `npm run format:check`, `npm test` (1 passed), `npm run build` (same chunk-size warning as before, Stage 9) and `dotnet build` (0 warnings) pass; `git grep "fetch(" src` only hits `services/api/http.js`. Temporary DB `AbiudPadStage5` (create + seed scripts), backend on port 5001, Vite dev server. 25 screenshots before and after (desktop, 390 px mobile, writer, reader, dialogs) compared side by side with headless Edge: same layout and text, differences only where intended (rating without "K", real update date, delete button, chapter placeholders). Headless click-through, 31 checks passed with no console errors or React warnings: login validation and wrong-password message, login, hard refresh on `/profile` and `/write/:id` keeps the page, read menu → category, create-book validation, create with cover → new chapter, chapter title required, create/edit/read/delete chapter, edit book, "Mis historias", delete book with confirmation (API then 404, uploaded cover removed from disk), logout, reader redirected from the five writer routes, reader hard refresh on `/profile`, invalid token → signed out and token cleared, anonymous redirect, home button opens sign-up. Internal-category fix: `PUT api/books/16` with `[1,2,3]` kept 16–20. Your `AbiudPad` DB was not touched.
 - **Leftovers:** `CLAUDE.md` still describes the old frontend layout (Stage 11). Paid content is not enforced by the API (Needs your attention 11).
 - Next: **Stage 6 — Static demo mode for Cloudflare Pages**.
+
+### Stage 6 — Static demo mode (2026-12-11)
+- **Data source `local`** (`src/services/local/`): `index.js` implements the four Stage 5 contracts over `localStorage`; `storage.js` is the only storage access: keys `abiudpad:v1:{users,books,chapters,session}`, a missing or unparsable collection falls back to a copy of the seed (so the first write copies it), keys of other versions are dropped on first load, a `QuotaExceededError` becomes `ServiceError(507)` with a Spanish `userMessage` and nothing is written (the previous data stays). `ServiceError` gained an optional `userMessage` and `errorMessage(err, fallback)`; the create/edit book and chapter, register and plan-change handlers show it. IDs are `MAX+1` (chapters per book, like the API); chapters are returned in id order. `src/services/index.js` registers `local`; `demo` (credentials + reset) is exported only by that source, so every demo-only UI is hidden in api mode.
+- **Seed** (`src/data/seed/*.json`): generated once from `database/seed.sql` with a throwaway script (same 16 books, 45 chapters, 20 categories incl. the 5 internal ones, covers, paid flag, community book; fixed dates). Proposal 3 (single seed source) is still open: today a change to `seed.sql` has to be mirrored by hand.
+- **Demo auth**: the reader (Lucía F.) and the first writer (Valeria O.) got demo e-mails and passwords (Needs your attention 13); the seed stores a per-user random salt and `SHA-256(salt + password)` hex (Web Crypto). Login hashes even for unknown e-mails and fails with the same 401 for both cases, so the dialog shows the API-mode message. Register hashes with a fresh salt, allows only `Reader`/`Writer`, 409 on a taken e-mail (case-insensitive), membership Basic. Every write checks session (401), role (403) and ownership (403) inside the service; reads need a session, like the API. The top of `local/index.js` states it is a client-side simulation and that real security lives in the API. `local.test.js` (Vitest) covers wrong credentials, a reader calling writer functions (403), ownership, and reset.
+- **Covers**: `bookService.coverPresets` (local only) lists the 16 seed covers; on "Crear nuevo libro" `CoverUpload` shows them as thumbnails under the picker and passes the path instead of a File. Uploads are decoded with `createImageBitmap`, scaled into 360×560 on a canvas and stored as a WebP data URL (JPEG if the browser cannot encode WebP), rejected above ~400 k characters. Book cards already render any URL. Changing the cover of an existing book stays out (there is no UI for it in either mode).
+- **UI**: login dialog quick-fill buttons (fill e-mail and password, clear field errors, do not submit). `components/ResetDemoData.jsx` (render prop + MUI confirmation) in the user menu, on `/settings` and in the footer (reachable signed out); it removes only `abiudpad:*` keys from local and session storage and does a full load of `/`, the simplest way to drop every in-memory copy and land signed out on the seed. Footer rows now wrap on narrow screens (they were clipped before, which would have hidden the reset link on phones); desktop unchanged.
+- **Cloudflare Pages / build**: `public/_redirects` (`/* /index.html 200`), `public/_headers` exactly as specified (CSP, nosniff, referrer policy, Permissions-Policy, immutable `/assets/*`); no relaxation was needed. `.env.production` (`VITE_DATA_SOURCE=local`, tracked), `npm run dev:local` (`vite --mode demo`, reads the tracked `.env.demo`; mode `local` is unusable because Vite reserves `.env.local`). **Fonts:** `index.html` loaded Open Sans from Google Fonts, an external request the CSP blocks, so it is now self-hosted through `@fontsource-variable/open-sans` 5.3.1 (exact, OFL) — pulled forward from Stage 9 because the stage requires zero third-party requests. `.wrangler/` ignored by git and ESLint.
+- **API mode stays API mode on publish**: the csproj's publish step runs `npm run build` with `VITE_DATA_SOURCE=api` (a process env var wins over `.env.production`), checked by building with that variable: the bundle selects `api`.
+- **Verification**: `npm run lint` (0 warnings), `npm run format:check`, `npm test` (5 passed), `npm run build` (same chunk-size warning, Stage 9), `dotnet build` (0 errors). Backend not running. A headless-Edge script (17 steps) passed on `npm run preview` and on `wrangler pages dev dist` (applies `_headers`): home; login validation; wrong password message; reader quick-fill fills without submitting (no session until "Iniciar sesión"); read a chapter via deep link + refresh; reader redirected from `/write/new`, `/my-stories`, `/write/1`, `/write/1/chapters/1`; reset present in menu and settings; logout; writer quick-fill login; create a book with a preset cover; create, edit, read and delete a chapter; refresh on `/write/:id`, edit the book; delete it; create a book with an uploaded 900×1400 PNG (stored as a 360×560 WebP data URL and rendered); someone else's book shows the permission message; reset from the footer keeps a foreign localStorage key, clears session storage and restores the seed; unknown route answers 200 with the SPA. No console errors or CSP violations, no failed requests, no request outside the origin; `curl` confirmed the headers. Screenshots of the login dialog and footer on desktop and 390 px checked by eye.
+- Next: **Stage 7 — Functional improvements**.
