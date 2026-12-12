@@ -1,0 +1,109 @@
+.footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding: 21px;
+}
+
+.footerLinks {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 0;
+  margin: 0 40px 8px;
+  list-style-type: none;
+  align-items: center;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.footerLinks li:first-child {
+  margin-left: 0;
+}
+
+.footerLinks li {
+  color: #6f6f6f;
+  font-size: 13px;
+  display: block;
+  margin-left: 16px;
+}
+
+.footerLinks:hover {
+  cursor: pointer;
+}
+
+.headerActions {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 0;
+  margin: 0 40px 8px;
+  list-style-type: none;
+  align-items: center;
+}
+
+.headerActionsMobile {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+  align-items: center;
+}
+
+.readingBar {
+  position: fixed;
+  top: 54px;
+  width: 97%;
+  height: 60px;
+  z-index: 1020;
+  padding: 20px 30px 0px 30px;
+  background-color: #fff;
+  border-bottom: 2px solid #eee;
+}
+
+.progressBarContainer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+.progressBar {
+  float: left;
+  width: 0.5%;
+  background-color: var(--ap-accent);
+  height: 6.5px;
+  transition: width 0.2s ease-in;
+}
+
+.readingBarButtons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerDesktop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 60px;
+}
+
+.headerMobile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 60px;
+}
+
+@media screen and (max-width: 576px) {
+  .readingBar {
+    padding: 20px 0px 0px 0px;
+  }
+}

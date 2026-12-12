@@ -1,0 +1,136 @@
+.homeBanner {
+  background-color: #fff;
+  background-image: url(/resources/topRightPortal.svg);
+  background-position: right top;
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  padding: 100px 0 40px;
+}
+
+.bannerTitle {
+  font-size: 50px;
+  font-weight: 700;
+  line-height: normal;
+  text-align: left;
+  color: var(--ap-accent);
+}
+
+.bannerSubtitle {
+  font-size: 22px;
+  line-height: normal;
+  font-weight: 600;
+  color: #222;
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+.bannerText {
+  font-size: 20px;
+  line-height: normal;
+  font-weight: 500;
+  margin-bottom: 40px;
+  margin-top: 20px;
+  color: #6d6c6c;
+}
+
+.imgContainer {
+  margin-top: 110px;
+  display: flex;
+  justify-content: center;
+  flex: 1;
+}
+
+.left {
+  justify-content: initial !important;
+}
+
+.accentButton {
+  margin-left: 0 !important;
+  margin-right: 16px !important;
+  min-width: 170px !important;
+  padding: 5px 25px !important;
+  font-size: 16px !important;
+  line-height: 30px !important;
+  border-radius: 6px !important;
+  color: #fff !important;
+  background-color: var(--ap-accent) !important;
+  border-color: transparent !important;
+  text-decoration: none !important;
+}
+
+.homeMain {
+  background-color: #fff;
+  background-image: url(/resources/bottomLeftPortal.svg);
+  background-position: left top;
+  background-repeat: no-repeat;
+  background-size: auto 90%;
+  color: #222;
+}
+
+.seeYourStory {
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+.seeYourStoryItems {
+  display: flex;
+  width: 100%;
+  max-width: 968px;
+}
+
+.seeYourStoryItem {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  flex-direction: column;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #222;
+  text-align: center;
+}
+
+.partners {
+  display: flex;
+  justify-content: space-between;
+}
+
+.homeFooter {
+  background: url(/resources/HomeWall.svg) center no-repeat;
+  background-size: cover;
+  background-color: #fff;
+  padding-top: 62px;
+  margin-bottom: 60px;
+  margin-top: 30px;
+}
+
+@media screen and (max-width: 768px) {
+  .homeBanner {
+    background-size: auto 60%;
+  }
+
+  .accentButton {
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+    margin-top: 5px !important;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .homeBanner {
+    background-size: auto 40%;
+  }
+
+  .accentButton {
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+    margin-top: 5px !important;
+  }
+}

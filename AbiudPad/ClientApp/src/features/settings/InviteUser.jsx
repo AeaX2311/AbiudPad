@@ -1,0 +1,37 @@
+import { Button, CardMedia, TextField } from "@mui/material";
+
+export default function InviteUser() {
+  return (
+    <div className="inviteBox">
+      <div style={{ marginTop: 43 }}>
+        <h2>Quién falta?</h2>
+        <h3>Invítalo a AbiudPad</h3>
+        <div className="inviteImage">
+          <CardMedia
+            component="img"
+            image="/resources/Invitar.svg"
+            alt="Invitar"
+          />
+        </div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-evenly",
+          }}
+        >
+          <TextField
+            placeholder="Correo electrónico"
+            inputProps={{ "aria-label": "Correo electrónico" }}
+          />
+          <Button
+            className="accentButton"
+            sx={{ minWidth: "110px !important" }}
+          >
+            Invitar
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,29 +1,14 @@
-import "./Index.css";
+import "./styles/index.css";
+import "./styles/layout.css";
+import "./styles/common.css";
+import "./styles/forms.css";
+import "./styles/home.css";
+import "./styles/carousel.css";
+import "./styles/books.css";
+import "./styles/author.css";
+import "./styles/premium.css";
+import "./styles/help.css";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
-import { WLibroContextProvider } from "./context/WLibroContext";
-import { WUsuarioContextProvider } from "./context/WUsuarioContext";
-import { WCategoriaContextProvider } from "./context/WCategoriaContext";
-import React from "react";
-import WEncabezadoNavbar from "./components/Navbar/WEncabezado/WEncabezadoNavbar";
-import WFooterNavBar from "./components/Navbar/WFooter/WFooterNavBar";
-import AppRoutes from "./components/Routes/Routes";
+import App from "./app/App";
 
-const rootElement = document.getElementById("root");
-const root = createRoot(rootElement);
-
-root.render(
-  <BrowserRouter>
-    <WUsuarioContextProvider>
-      <WCategoriaContextProvider>
-        <WEncabezadoNavbar />
-
-        <WLibroContextProvider>
-          <AppRoutes />
-        </WLibroContextProvider>
-      </WCategoriaContextProvider>
-    </WUsuarioContextProvider>
-
-    <WFooterNavBar />
-  </BrowserRouter>
-);
+createRoot(document.getElementById("root")).render(<App />);

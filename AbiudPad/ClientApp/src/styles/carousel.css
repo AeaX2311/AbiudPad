@@ -1,0 +1,58 @@
+.carouselItem {
+  max-height: 7700px !important;
+  box-shadow: none !important;
+  margin-bottom: 10px;
+}
+
+.carouselCaption {
+  height: 70px !important;
+  text-align: initial !important;
+  width: 100% !important;
+  max-width: 936px !important;
+}
+
+.carouselImage {
+  height: 267px !important;
+  width: 100% !important;
+  max-width: 936px !important;
+  box-shadow:
+    0 3px 14px rgba(34, 34, 34, 0.08),
+    0 8px 10px rgba(34, 34, 34, 0.1);
+  border-radius: 16px;
+}
+
+.carouselTitle {
+  font-family:
+    "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  height: 26px;
+  font-size: 22px;
+  line-height: 28px;
+  color: #121212;
+}
+
+.carouselSubtitle {
+  font-family:
+    "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  height: 23px;
+  line-height: 22px;
+  margin-top: -10px;
+  color: rgba(18, 18, 18, 0.64);
+}
+
+.css-1m9128y {
+  margin-top: 35px !important;
+  display: flex;
+  justify-content: space-between;
+  width: 100px !important;
+  text-align: center;
+  margin-left: calc((100% - 100px) / 2);
+}
+
+.css-bbreus-MuiButtonBase-root-MuiIconButton-root {
+  color: #6f6f6f !important;
+}
