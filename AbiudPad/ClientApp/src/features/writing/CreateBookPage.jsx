@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Grid from "@mui/material/Grid";
-import { bookService } from "../../services";
+import { bookService, errorMessage } from "../../services";
 import { useBooks } from "../../hooks/useBooks";
 import Alert from "../../components/Alert";
 import BookForm, { emptyBook, validateBook } from "./BookForm";
@@ -28,7 +28,10 @@ export default function CreateBookPage() {
     )
       found.title = "Ya existe un libro con el mismo titulo.";
     if (!cover) found.cover = "El libro debe contener una portada.";
-    else if (!COVER_TYPES.includes(cover.type) || cover.size > COVER_MAX_BYTES)
+    else if (
+      typeof cover !== "string" && // a preset URL needs no check
+      (!COVER_TYPES.includes(cover.type) || cover.size > COVER_MAX_BYTES)
+    )
       found.cover = "La portada debe ser JPG, PNG o WebP de hasta 2 MB.";
     return found;
   }
@@ -47,15 +50,21 @@ export default function CreateBookPage() {
         ...values,
         title: values.title.trim(),
       });
-    } catch {
-      setError("No se pudo crear el libro. Inténtalo de nuevo.");
+    } catch (err) {
+      setError(
+        errorMessage(err, "No se pudo crear el libro. Inténtalo de nuevo."),
+      );
       setPending(false);
       return;
     }
     // The book exists already: continue to it even if the cover fails, and say so there.
     const coverError = await bookService.uploadCover(book.id, cover).then(
       () => null,
-      () => "El libro se creó, pero no se pudo guardar la portada.",
+      (err) =>
+        errorMessage(
+          err,
+          "El libro se creó, pero no se pudo guardar la portada.",
+        ),
     );
     navigate(`/write/${book.id}/chapters/new`, {
       state: { error: coverError },
@@ -67,7 +76,11 @@ export default function CreateBookPage() {
       <Grid container spacing={1} columns={{ xs: 1, sm: 3, md: 3 }}>
         <Grid item xs={1} sm={1} md={1}>
           <div className="centered">
-            <CoverUpload onChange={setCover} error={errors.cover} />
+            <CoverUpload
+              onChange={setCover}
+              error={errors.cover}
+              presets={bookService.coverPresets}
+            />
           </div>
         </Grid>
         <Grid item xs={1} sm={2} md={2}>

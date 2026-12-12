@@ -5,8 +5,11 @@ import Typography from "@mui/material/Typography";
 import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
 import { Button } from "@mui/material";
 
-/** Cover picker with preview. Without `onChange` it only shows `currentUrl`. */
-export default function CoverUpload({ currentUrl, onChange, error }) {
+/**
+ * Cover picker with preview. Without `onChange` it only shows `currentUrl`. With `presets` (cover URLs)
+ * the writer can also pick one of them: `onChange` then receives the URL instead of a File.
+ */
+export default function CoverUpload({ currentUrl, onChange, error, presets }) {
   const [previewUrl, setPreviewUrl] = useState(null);
   const url = previewUrl ?? currentUrl ?? null;
 
@@ -49,6 +52,38 @@ export default function CoverUpload({ currentUrl, onChange, error }) {
           )}
         </Button>
       </Box>
+      {onChange && presets && (
+        <Box
+          role="group"
+          aria-label="Portadas prediseñadas"
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 0.5,
+            width: 244,
+            mt: 1,
+          }}
+        >
+          {presets.map((preset) => (
+            <Button
+              key={preset}
+              onClick={() => {
+                setPreviewUrl(preset);
+                onChange(preset);
+              }}
+              aria-label={`Usar portada ${preset.split("/").pop().replace(".svg", "")}`}
+              aria-pressed={url === preset}
+              sx={{
+                p: 0,
+                minWidth: 0,
+                outline: url === preset ? "3px solid #222" : "none",
+              }}
+            >
+              <img src={preset} alt="" width={40} height={60} />
+            </Button>
+          ))}
+        </Box>
+      )}
       {error && <p className="fieldError">{error}</p>}
     </>
   );
