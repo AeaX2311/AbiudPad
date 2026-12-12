@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "name": "Caricatura",
+    "isInternal": false
+  },
+  {
+    "id": 2,
+    "name": "Combates",
+    "isInternal": false
+  },
+  {
+    "id": 3,
+    "name": "Galaxia",
+    "isInternal": false
+  },
+  {
+    "id": 4,
+    "name": "Ciencia ficcion",
+    "isInternal": false
+  },
+  {
+    "id": 5,
+    "name": "Accion",
+    "isInternal": false
+  },
+  {
+    "id": 6,
+    "name": "Aventura",
+    "isInternal": false
+  },
+  {
+    "id": 7,
+    "name": "Guerra",
+    "isInternal": false
+  },
+  {
+    "id": 8,
+    "name": "Dioses",
+    "isInternal": false
+  },
+  {
+    "id": 9,
+    "name": "Amor",
+    "isInternal": false
+  },
+  {
+    "id": 10,
+    "name": "Misterio",
+    "isInternal": false
+  },
+  {
+    "id": 11,
+    "name": "Amistad",
+    "isInternal": false
+  },
+  {
+    "id": 12,
+    "name": "Drama",
+    "isInternal": false
+  },
+  {
+    "id": 13,
+    "name": "Humor",
+    "isInternal": false
+  },
+  {
+    "id": 14,
+    "name": "Secreto",
+    "isInternal": false
+  },
+  {
+    "id": 15,
+    "name": "Juvenil",
+    "isInternal": false
+  },
+  {
+    "id": 16,
+    "name": "AbiudPad",
+    "isInternal": true
+  },
+  {
+    "id": 17,
+    "name": "Comunidad",
+    "isInternal": true
+  },
+  {
+    "id": 18,
+    "name": "Lectura",
+    "isInternal": true
+  },
+  {
+    "id": 19,
+    "name": "Escritores",
+    "isInternal": true
+  },
+  {
+    "id": 20,
+    "name": "Tips",
+    "isInternal": true
+  }
+]

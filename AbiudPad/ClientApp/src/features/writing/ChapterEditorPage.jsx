@@ -4,7 +4,7 @@ import { Button, Container, Divider } from "@mui/material";
 import TextField from "@mui/material/TextField";
 import TextareaAutosize from "@mui/material/TextareaAutosize";
 import SaveIcon from "@mui/icons-material/Save";
-import { bookService } from "../../services";
+import { bookService, errorMessage } from "../../services";
 import { useAsync } from "../../hooks/useAsync";
 import { useBook } from "../../hooks/useBooks";
 import { useAuth } from "../auth/AuthContext";
@@ -86,8 +86,13 @@ function ChapterForm({ bookId, chapterId, initial }) {
       if (chapterId === null) await bookService.createChapter(bookId, input);
       else await bookService.updateChapter(bookId, chapterId, input);
       navigate(`/write/${bookId}`);
-    } catch {
-      setError("No se pudo guardar el capítulo. Inténtalo de nuevo.");
+    } catch (err) {
+      setError(
+        errorMessage(
+          err,
+          "No se pudo guardar el capítulo. Inténtalo de nuevo.",
+        ),
+      );
       setPending(false);
     }
   }

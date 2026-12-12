@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { bookService } from "../../services";
+import { bookService, errorMessage } from "../../services";
 import { useCategories } from "../books/CategoriesContext";
 import Alert from "../../components/Alert";
 import BookForm, { validateBook } from "./BookForm";
@@ -36,8 +36,13 @@ export default function BookDetailsTab({ book }) {
         title: values.title.trim(),
       });
       navigate("/");
-    } catch {
-      setError("No se pudo actualizar el libro. Inténtalo de nuevo.");
+    } catch (err) {
+      setError(
+        errorMessage(
+          err,
+          "No se pudo actualizar el libro. Inténtalo de nuevo.",
+        ),
+      );
       setPending(false);
     }
   }

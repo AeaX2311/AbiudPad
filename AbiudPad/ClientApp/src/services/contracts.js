@@ -87,11 +87,21 @@
  * @property {(input: BookInput) => Promise<Book>} create Writers only; the signed-in user is the author.
  * @property {(bookId: number | string, input: BookInput) => Promise<void>} update Owner only (403).
  * @property {(bookId: number | string) => Promise<void>} remove Owner only; deletes chapters and cover too.
- * @property {(bookId: number | string, file: File) => Promise<string>} uploadCover Owner only; returns the new cover URL.
+ * @property {(bookId: number | string, file: File | string) => Promise<string>} uploadCover Owner only; returns the new cover URL
+ *   (a path or a data URL). A string must be one of `coverPresets`.
+ * @property {string[]} [coverPresets] Preset cover URLs a writer can pick instead of uploading (local source only).
  * @property {(bookId: number | string, chapterId: number | string) => Promise<Chapter>} getChapter
  * @property {(bookId: number | string, input: ChapterInput) => Promise<Chapter>} createChapter Owner only.
  * @property {(bookId: number | string, chapterId: number | string, input: ChapterInput) => Promise<void>} updateChapter Owner only.
  * @property {(bookId: number | string, chapterId: number | string) => Promise<void>} removeChapter Owner only.
+ */
+
+/**
+ * Extras of the local (demo) source only.
+ * @typedef {object} Demo
+ * @property {{ reader: { email: string, password: string }, writer: { email: string, password: string } }} credentials
+ *   Demo logins for the login dialog's quick-fill.
+ * @property {() => void} reset Removes every AbiudPad key from local and session storage; reload afterwards.
  */
 
 export {};

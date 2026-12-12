@@ -19,6 +19,7 @@ import Checkbox from "@mui/material/Checkbox";
 import { RadioGroup, Radio } from "@mui/material";
 import Alert from "../../components/Alert";
 import DarkTooltip from "../../components/DarkTooltip";
+import { errorMessage } from "../../services";
 import { useAuth } from "./AuthContext";
 import { ROLES } from "./constants";
 import { days, months, years } from "./birthDateOptions";
@@ -115,7 +116,10 @@ function RegisterForm({ onClose }) {
       setError(
         err.status === 409
           ? "Ya existe una cuenta con ese correo electronico."
-          : "No se pudo crear la cuenta. Inténtalo de nuevo.",
+          : errorMessage(
+              err,
+              "No se pudo crear la cuenta. Inténtalo de nuevo.",
+            ),
       );
       setPending(false);
     }

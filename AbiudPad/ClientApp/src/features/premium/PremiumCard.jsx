@@ -4,6 +4,7 @@ import CardMedia from "@mui/material/CardMedia";
 import CheckIcon from "@mui/icons-material/Check";
 import { useAuth } from "../auth/AuthContext";
 import Alert from "../../components/Alert";
+import { errorMessage } from "../../services";
 
 /** A plan: logo, price, features and the (simulated) plan change. */
 export default function PremiumCard({ plan }) {
@@ -16,8 +17,11 @@ export default function PremiumCard({ plan }) {
     try {
       await changeMembership(plan.tier);
       setAlert({ message: plan.successMessage, severity: "success" });
-    } catch {
-      setAlert({ message: "No se pudo cambiar tu plan.", severity: "error" });
+    } catch (err) {
+      setAlert({
+        message: errorMessage(err, "No se pudo cambiar tu plan."),
+        severity: "error",
+      });
     }
     setPending(false);
   }
