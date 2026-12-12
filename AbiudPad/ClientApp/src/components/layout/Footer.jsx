@@ -1,6 +1,7 @@
 import Link from "@mui/material/Link";
 import Container from "@mui/material/Container";
 import AppBar from "@mui/material/AppBar";
+import ResetDemoData from "../ResetDemoData";
 
 const linkRows = [
   [
@@ -38,7 +39,33 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              {rowIndex === linkRows.length - 1 && <li>© 2023 AbiudPad</li>}
+              {rowIndex === linkRows.length - 1 && (
+                <>
+                  <ResetDemoData>
+                    {(open) =>
+                      open && (
+                        <li>
+                          <Link
+                            component="button"
+                            onClick={open}
+                            // A button, so the global `a` rule does not apply: same look by hand.
+                            sx={{
+                              color: "#222",
+                              fontSize: "16px",
+                              lineHeight: "18px",
+                              fontWeight: 600,
+                            }}
+                            underline="hover"
+                          >
+                            Restablecer datos de la demo
+                          </Link>
+                        </li>
+                      )
+                    }
+                  </ResetDemoData>
+                  <li>© 2023 AbiudPad</li>
+                </>
+              )}
             </ul>
           ))}
         </div>

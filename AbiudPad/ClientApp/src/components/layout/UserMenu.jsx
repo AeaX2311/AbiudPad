@@ -5,6 +5,7 @@ import Box from "@mui/material/Box";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import { useAuth } from "../../features/auth/AuthContext";
 import NavMenu from "./NavMenu";
+import ResetDemoData from "../ResetDemoData";
 
 const links = [
   { label: "Mi perfil", to: "/profile" },
@@ -20,19 +21,29 @@ export default function UserMenu() {
   const { user, logout } = useAuth();
 
   return (
-    <NavMenu
-      id="user-menu"
-      items={[...links, { label: "Cerrar Sesion", onClick: logout }]}
-      trigger={(props) => (
-        <IconButton sx={{ p: 0 }} aria-label="Cuenta" {...props}>
-          <Avatar>{user.name[0]}</Avatar>
-          <Box sx={{ display: { xs: "none", md: "flex" } }}>
-            <UserName name={user.name} />
-            <ArrowDropDownIcon />
-          </Box>
-        </IconButton>
+    <ResetDemoData>
+      {(openReset) => (
+        <NavMenu
+          id="user-menu"
+          items={[
+            ...links,
+            ...(openReset
+              ? [{ label: "Restablecer datos de la demo", onClick: openReset }]
+              : []),
+            { label: "Cerrar Sesion", onClick: logout },
+          ]}
+          trigger={(props) => (
+            <IconButton sx={{ p: 0 }} aria-label="Cuenta" {...props}>
+              <Avatar>{user.name[0]}</Avatar>
+              <Box sx={{ display: { xs: "none", md: "flex" } }}>
+                <UserName name={user.name} />
+                <ArrowDropDownIcon />
+              </Box>
+            </IconButton>
+          )}
+        />
       )}
-    />
+    </ResetDemoData>
   );
 }
 

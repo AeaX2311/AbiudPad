@@ -9,6 +9,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Typography from "@mui/material/Typography";
 import Grid from "@mui/material/Grid";
 import Alert from "../../components/Alert";
+import { demo } from "../../services";
 import { useAuth } from "./AuthContext";
 import { AuthDialogButton } from "./AuthDialogs";
 
@@ -100,6 +101,30 @@ function LoginForm({ onClose }) {
           helperText={errors.password}
           size="small"
         />
+
+        {demo && (
+          // Demo only: fills the form but does not submit, so the normal login flow still runs.
+          <Grid container spacing={1} columns={{ xs: 2 }} sx={{ mt: 1 }}>
+            {[
+              ["reader", "Iniciar sesión como lector"],
+              ["writer", "Iniciar sesión como escritor"],
+            ].map(([role, label]) => (
+              <Grid item xs={2} sm={1} key={role}>
+                <Button
+                  variant="outlined"
+                  size="small"
+                  sx={{ width: "100%" }}
+                  onClick={() => {
+                    setForm(demo.credentials[role]);
+                    setErrors({});
+                  }}
+                >
+                  {label}
+                </Button>
+              </Grid>
+            ))}
+          </Grid>
+        )}
       </DialogContent>
 
       <DialogActions>
