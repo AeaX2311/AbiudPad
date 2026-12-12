@@ -83,7 +83,8 @@ public class BookService(AbiudPadContext db, IOptions<UploadOptions> uploadOptio
         book.Description = request.Description;
         book.IsPaid = request.IsPaid;
         book.UpdatedAt = DateTime.UtcNow;
-        book.Categories.Clear();
+        // Internal categories are not offered to writers, so the request never carries them: keep them.
+        book.Categories.RemoveAll(c => !c.IsInternal);
         book.Categories.AddRange(categories);
         await db.SaveChangesAsync(ct);
     }
