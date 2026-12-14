@@ -110,3 +110,15 @@
     padding: 20px 0px 0px 0px;
   }
 }
+
+/* Header search box, inline after the "Comunidad" link. */
+.headerSearch {
+  display: inline-block;
+  vertical-align: middle;
+  width: 260px;
+}
+
+.searchPageField {
+  max-width: 480px;
+  margin-top: 16px;
+}

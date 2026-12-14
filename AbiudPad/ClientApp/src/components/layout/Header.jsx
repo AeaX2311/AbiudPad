@@ -8,10 +8,12 @@ import AutoStoriesOutlinedIcon from "@mui/icons-material/AutoStoriesOutlined";
 import DriveFileRenameOutlineOutlinedIcon from "@mui/icons-material/DriveFileRenameOutlineOutlined";
 import ForumOutlinedIcon from "@mui/icons-material/ForumOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import SearchIcon from "@mui/icons-material/Search";
 import { useAuth } from "../../features/auth/AuthContext";
 import { AuthDialogButton } from "../../features/auth/AuthDialogs";
 import { useCategories } from "../../features/books/CategoriesContext";
 import PremiumButton from "../../features/premium/PremiumButton";
+import SearchField from "../../features/search/SearchField";
 import NavMenu from "./NavMenu";
 import UserMenu from "./UserMenu";
 
@@ -64,6 +66,7 @@ export default function Header() {
                   <Link to={COMMUNITY_BOOK} className="headerLink">
                     Comunidad
                   </Link>
+                  <SearchField className="headerSearch" />
                 </>
               )}
             </div>
@@ -130,6 +133,14 @@ export default function Header() {
                   aria-label="Comunidad"
                 >
                   <ForumOutlinedIcon />
+                </IconButton>
+                <IconButton
+                  component={Link}
+                  to="/search"
+                  color="primary"
+                  aria-label="Buscar"
+                >
+                  <SearchIcon />
                 </IconButton>
               </>
             )}

@@ -6,6 +6,7 @@ import HomePage from "../features/home/HomePage";
 import BookListPage from "../features/books/BookListPage";
 import BookDetailPage from "../features/books/BookDetailPage";
 import AuthorPage from "../features/authors/AuthorPage";
+import SearchPage from "../features/search/SearchPage";
 import ReadChapterPage from "../features/reading/ReadChapterPage";
 import ProfilePage from "../features/profile/ProfilePage";
 import PremiumPage from "../features/premium/PremiumPage";
@@ -33,6 +34,7 @@ export default function AppRoutes() {
         <Route path="/help" element={<HelpPage />} />
         <Route element={<PageContainer />}>
           <Route path="/categories/:categoryId" element={<BookListPage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/messages" element={<MessagesPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/library" element={<LibraryPage />} />
