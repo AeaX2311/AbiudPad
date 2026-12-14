@@ -1,5 +1,11 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { authService, bookService, demo, userService } from "./index";
+import {
+  authService,
+  bookService,
+  demo,
+  libraryService,
+  userService,
+} from "./index";
 
 const { reader, writer } = demo.credentials;
 const input = {
@@ -68,5 +74,34 @@ describe("local services", () => {
     expect(sessionStorage.length).toBe(0);
     await authService.login(writer.email, writer.password);
     expect((await bookService.get(1)).title).toBe("La Patrulla Cometa");
+  });
+
+  it("keeps a reading list and current reads per user", async () => {
+    await expect(libraryService.addToReadingList(1)).rejects.toMatchObject({
+      status: 401,
+    });
+    await authService.login(reader.email, reader.password);
+    await expect(libraryService.addToReadingList(999)).rejects.toMatchObject({
+      status: 404,
+    });
+    await libraryService.addToReadingList(2);
+    await libraryService.addToReadingList(2);
+    await libraryService.addToReadingList(3);
+    await libraryService.removeFromReadingList(3);
+    await libraryService.markRead(1, 1);
+    await libraryService.markRead(2, 1);
+    await libraryService.markRead(1, 2);
+    const { readingList, currentReads } = await libraryService.get();
+    expect(readingList.map((b) => b.id)).toEqual([2]);
+    expect(currentReads.map((r) => [r.book.id, r.chapterId])).toEqual([
+      [1, 2],
+      [2, 1],
+    ]);
+    // Another user has their own library.
+    await authService.login(writer.email, writer.password);
+    expect(await libraryService.get()).toEqual({
+      readingList: [],
+      currentReads: [],
+    });
   });
 });

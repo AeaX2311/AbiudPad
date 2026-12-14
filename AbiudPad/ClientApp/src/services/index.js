@@ -1,5 +1,5 @@
 // Picks the data source at build time from VITE_DATA_SOURCE (default `api`; `local` is the static demo).
-// To add one, create src/services/<source>/index.js exporting the four services described in
+// To add one, create src/services/<source>/index.js exporting the services described in
 // ./contracts.js and register it below.
 import * as api from "./api";
 import * as local from "./local";
@@ -14,8 +14,13 @@ if (!implementation) {
   );
 }
 
-export const { authService, userService, categoryService, bookService } =
-  implementation;
+export const {
+  authService,
+  userService,
+  categoryService,
+  bookService,
+  libraryService,
+} = implementation;
 /** @type {import("./contracts").Demo | undefined} Only the local source has it. */
 export const demo = implementation.demo;
 export { ServiceError, errorMessage } from "./errors";

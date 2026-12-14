@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { useParams } from "react-router-dom";
+import { libraryService } from "../../services";
 import { useAuth } from "../auth/AuthContext";
 import { MEMBERSHIP } from "../auth/constants";
 import { useBook, useChapter } from "../../hooks/useBooks";
@@ -12,6 +14,11 @@ export default function ReadChapterPage() {
   const book = useBook(bookId);
   // The book list has no chapter bodies: the content comes from the chapter endpoint.
   const chapter = useChapter(bookId, chapterId);
+
+  // "Lecturas actuales" in the library. Best effort: the api source has no endpoint (501), a bad id 404s.
+  useEffect(() => {
+    libraryService.markRead(bookId, chapterId).catch(() => {});
+  }, [bookId, chapterId]);
 
   const error = book.error ?? chapter.error;
   if (error)

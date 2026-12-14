@@ -1,5 +1,23 @@
 // `api` data source: the ASP.NET Core API (contracts in ../contracts.js).
+import { ServiceError } from "../errors";
 import { request, setUnauthorizedHandler, tokenStore } from "./http";
+
+// shortcut: reading lists and reads exist only in the static demo; add a table + endpoints if API mode needs them.
+const notInApi = async () => {
+  throw new ServiceError(
+    501,
+    "Reading lists are not supported in API mode.",
+    "Las listas de lectura solo están disponibles en la demo estática.",
+  );
+};
+
+/** @type {import("../contracts").LibraryService} */
+export const libraryService = {
+  get: notInApi,
+  addToReadingList: notInApi,
+  removeFromReadingList: notInApi,
+  markRead: notInApi,
+};
 
 /** @type {import("../contracts").AuthService} */
 export const authService = {

@@ -1,5 +1,5 @@
 // The service contracts (JSDoc only, no runtime code). Every data source in src/services/<source>/
-// implements these four objects with the same shapes; components and hooks only see these types.
+// implements these objects with the same shapes; components and hooks only see these types.
 // Every method is async and rejects with ServiceError (src/services/errors.js).
 
 /**
@@ -94,6 +94,21 @@
  * @property {(bookId: number | string, input: ChapterInput) => Promise<Chapter>} createChapter Owner only.
  * @property {(bookId: number | string, chapterId: number | string, input: ChapterInput) => Promise<void>} updateChapter Owner only.
  * @property {(bookId: number | string, chapterId: number | string) => Promise<void>} removeChapter Owner only.
+ */
+
+/**
+ * The signed-in user's reading list and current reads. Every method needs a session (401).
+ * The api source has no endpoint for this: every call rejects with 501 and a Spanish `userMessage`.
+ * @typedef {object} Library
+ * @property {Book[]} readingList In the order they were added.
+ * @property {{ book: Book, chapterId: number | undefined }[]} currentReads Most recent first; `chapterId` is the
+ *   last chapter opened (the first one if that was deleted, undefined if the book has none).
+ *
+ * @typedef {object} LibraryService
+ * @property {() => Promise<Library>} get
+ * @property {(bookId: number | string) => Promise<void>} addToReadingList 404 for an unknown book.
+ * @property {(bookId: number | string) => Promise<void>} removeFromReadingList
+ * @property {(bookId: number | string, chapterId: number | string) => Promise<void>} markRead 404 for an unknown chapter.
  */
 
 /**

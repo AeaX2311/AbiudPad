@@ -328,6 +328,68 @@ export const bookService = {
   },
 };
 
+/** Loads every library, runs `change` on the signed-in user's one (created if missing) and saves. */
+function updateLibrary(change) {
+  const { id } = currentUser();
+  const libraries = load("library");
+  change((libraries[id] ??= { readingList: [], reads: [] }));
+  save("library", libraries);
+}
+
+function existingBookId(bookId) {
+  const id = Number(bookId);
+  if (!load("books").some((b) => b.id === id)) fail(404, "Book not found.");
+  return id;
+}
+
+/** @type {import("../contracts").LibraryService} */
+export const libraryService = {
+  async get() {
+    const { id } = currentUser();
+    const { readingList, reads } = load("library")[id] ?? {
+      readingList: [],
+      reads: [],
+    };
+    const books = listBooks();
+    const byId = (bookId) => books.find((b) => b.id === bookId);
+    return {
+      // Books deleted since they were added or read are skipped.
+      readingList: readingList.map(byId).filter(Boolean),
+      currentReads: reads
+        .filter((read) => byId(read.bookId))
+        .map(({ bookId, chapterId }) => {
+          const book = byId(bookId);
+          const chapter =
+            book.chapters.find((c) => c.id === chapterId) ?? book.chapters[0];
+          return { book, chapterId: chapter?.id };
+        }),
+    };
+  },
+  async addToReadingList(bookId) {
+    const id = existingBookId(bookId);
+    updateLibrary((library) => {
+      if (!library.readingList.includes(id)) library.readingList.push(id);
+    });
+  },
+  async removeFromReadingList(bookId) {
+    const id = Number(bookId);
+    updateLibrary((library) => {
+      library.readingList = library.readingList.filter((b) => b !== id);
+    });
+  },
+  async markRead(bookId, chapterId) {
+    const [book, chapter] = [Number(bookId), Number(chapterId)];
+    if (!load("chapters").some((c) => c.bookId === book && c.id === chapter))
+      fail(404, "Chapter not found.");
+    updateLibrary((library) => {
+      library.reads = [
+        { bookId: book, chapterId: chapter },
+        ...library.reads.filter((read) => read.bookId !== book),
+      ];
+    });
+  },
+};
+
 /** Demo-only extras: quick-fill logins and the data reset (undefined in the api source). */
 export const demo = {
   credentials,

@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
 import Button from "@mui/material/Button";
 import ButtonGroup from "@mui/material/ButtonGroup";
-import AddIcon from "@mui/icons-material/Add";
 import AutoStoriesIcon from "@mui/icons-material/AutoStories";
-import { IconButton } from "@mui/material";
+import AddToListButton from "../reading/AddToListButton";
 
 /** "Comenzar a leer": opens the first chapter (disabled while the book has none). */
 export default function ReadButton({ book }) {
@@ -21,12 +20,7 @@ export default function ReadButton({ book }) {
         Comenzar a leer
       </Button>
 
-      <IconButton
-        aria-label="Agregar a una lista de lectura"
-        className="readButtonAdd"
-      >
-        <AddIcon />
-      </IconButton>
+      <AddToListButton bookId={book.id} className="readButtonAdd" />
     </ButtonGroup>
   );
 }

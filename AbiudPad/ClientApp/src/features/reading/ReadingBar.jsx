@@ -27,7 +27,7 @@ export default function ReadingBar({ book, chapterId }) {
       <div className="readingBarButtons">
         <ChaptersMenuButton book={book} chapterId={chapterId} />
         <div>
-          <AddToListButton />
+          <AddToListButton bookId={book.id} />
           <VoteButton />
         </div>
       </div>

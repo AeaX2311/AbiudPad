@@ -7,7 +7,8 @@ import users from "../../data/seed/users.json";
 // Bump the version when the seed or the stored shapes change: the new keys start from the seed.
 const PREFIX = "abiudpad:";
 const NAMESPACE = `${PREFIX}v1:`;
-const seed = { books, categories, chapters, users };
+// library: per-user reading lists and reads, `{ [userId]: { readingList: bookId[], reads: { bookId, chapterId }[] } }`.
+const seed = { books, categories, chapters, users, library: {} };
 
 /** Every key the demo owns, in both storages (other sites' keys on the same origin are left alone). */
 function ownKeys(storage) {
@@ -18,7 +19,7 @@ let oldVersionsDropped = false;
 
 /**
  * A stored collection, or a copy of its seed when it is missing or unreadable.
- * @param {"books" | "categories" | "chapters" | "users"} name
+ * @param {"books" | "categories" | "chapters" | "users" | "library"} name
  */
 export function load(name) {
   // Lazily, not at import: the api source bundles this module too and must not touch storage.
