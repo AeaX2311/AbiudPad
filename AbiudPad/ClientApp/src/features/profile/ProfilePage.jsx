@@ -9,7 +9,7 @@ export default function ProfilePage() {
   return (
     <div>
       <div className="centered">
-        <ProfileHeader user={user} />
+        <ProfileHeader name={user.name} subtitle={user.email} />
       </div>
       <Container maxWidth="lg">
         <ProfileDetails />

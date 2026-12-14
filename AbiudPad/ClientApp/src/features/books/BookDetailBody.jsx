@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Grid from "@mui/material/Grid";
 import { IconButton } from "@mui/material";
 import Avatar from "@mui/material/Avatar";
@@ -17,8 +18,11 @@ export default function BookDetailBody({ book }) {
   return (
     <Grid container spacing={2}>
       <Grid item xs={12} sm={8}>
-        {/* Author profiles do not exist yet (PROGRESS.md, non-functional controls). */}
-        <IconButton sx={{ p: 0 }}>
+        <IconButton
+          component={Link}
+          to={`/authors/${book.author.id}`}
+          sx={{ p: 0 }}
+        >
           <Avatar>{book.author.name[0]}</Avatar>
           <UserName name={book.author.name} />
         </IconButton>

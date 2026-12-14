@@ -1,22 +1,31 @@
 import Avatar from "@mui/material/Avatar";
 
-// The counters are placeholders until works, reading lists and followers exist (PROGRESS.md).
-const stats = ["Trabajos", "Lista lectura", "Seguidores"];
+// The signed-in user's counters are placeholders until works, reading lists and followers exist (PROGRESS.md).
+const placeholderStats = [
+  [0, "Trabajos"],
+  [0, "Lista lectura"],
+  [0, "Seguidores"],
+];
 
-export default function ProfileHeader({ user }) {
+/** Grey profile banner: avatar, name, optional subtitle and `[value, label]` counters. */
+export default function ProfileHeader({
+  name,
+  subtitle,
+  stats = placeholderStats,
+}) {
   return (
     <div style={{ background: "#CCCCCC", paddingTop: "108px" }}>
       <Avatar sx={{ width: "100px !important", height: "100px !important" }}>
-        {user.name[0]}
+        {name[0]}
       </Avatar>
       <h1 style={{ color: "white", textShadow: "0 0 10px rgba(0,0,0,.5)" }}>
-        {user.name}
+        {name}
       </h1>
-      <h3 style={{ color: "white" }}>{user.email}</h3>
+      {subtitle && <h3 style={{ color: "white" }}>{subtitle}</h3>}
       <div className="profileStats">
-        {stats.map((label) => (
+        {stats.map(([value, label]) => (
           <div key={label}>
-            <p style={{ color: "white", marginBottom: "5px" }}>0</p>
+            <p style={{ color: "white", marginBottom: "5px" }}>{value}</p>
             <p style={{ color: "white", marginTop: "5px" }}>{label}</p>
           </div>
         ))}

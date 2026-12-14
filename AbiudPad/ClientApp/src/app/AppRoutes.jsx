@@ -5,6 +5,7 @@ import NotFoundPage from "./NotFoundPage";
 import HomePage from "../features/home/HomePage";
 import BookListPage from "../features/books/BookListPage";
 import BookDetailPage from "../features/books/BookDetailPage";
+import AuthorPage from "../features/authors/AuthorPage";
 import ReadChapterPage from "../features/reading/ReadChapterPage";
 import ProfilePage from "../features/profile/ProfilePage";
 import PremiumPage from "../features/premium/PremiumPage";
@@ -27,6 +28,7 @@ export default function AppRoutes() {
         <Route path="/books/:bookId" element={<BookDetailPage />} />
         <Route path="/read/:bookId/:chapterId" element={<ReadChapterPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/authors/:authorId" element={<AuthorPage />} />
         <Route path="/premium" element={<PremiumPage />} />
         <Route path="/help" element={<HelpPage />} />
         <Route element={<PageContainer />}>
