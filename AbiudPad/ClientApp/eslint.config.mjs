@@ -5,7 +5,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 
 export default [
-  { ignores: ["dist/", ".wrangler/"] },
+  { ignores: ["dist/", ".wrangler/", "lighthouse-reports/"] },
   js.configs.recommended,
   react.configs.flat.recommended,
   react.configs.flat["jsx-runtime"],
@@ -26,7 +26,7 @@ export default [
     },
   },
   {
-    files: ["*.config.mjs"],
+    files: ["*.config.mjs", "scripts/**"],
     languageOptions: { globals: { ...globals.node } },
   },
 ];

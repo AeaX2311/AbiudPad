@@ -1,5 +1,4 @@
-import Carousel from "react-material-ui-carousel";
-import { Paper } from "@mui/material";
+import { useRef, useState } from "react";
 
 const items = [
   {
@@ -26,25 +25,67 @@ const items = [
   },
 ];
 
+// CSS scroll-snap carousel: swipe or scroll the track, or pick a slide with the dots. No autoplay (it would need a pause control).
 export default function StoriesCarousel() {
+  const trackRef = useRef(null);
+  const [active, setActive] = useState(0);
+
+  function show(index) {
+    const track = trackRef.current;
+    track.scrollTo({ left: index * track.clientWidth, behavior: "smooth" });
+  }
+
   return (
-    <Carousel>
-      {items.map((item) => (
-        <Paper key={item.imageUrl} className="carouselItem">
-          <div className="centered">
-            <div className="carouselCaption">
-              <h2 className="carouselTitle">{item.title}</h2>
-              <p className="carouselSubtitle">{item.subtitle}</p>
+    <section aria-roledescription="carrusel" aria-label="Historias destacadas">
+      <div
+        className="carouselTrack"
+        ref={trackRef}
+        onScroll={(e) =>
+          setActive(
+            Math.round(
+              e.currentTarget.scrollLeft / e.currentTarget.clientWidth,
+            ),
+          )
+        }
+      >
+        {items.map((item, i) => (
+          <div
+            key={item.imageUrl}
+            className="carouselItem"
+            role="group"
+            aria-roledescription="diapositiva"
+            aria-label={`${i + 1} de ${items.length}`}
+          >
+            <div className="centered">
+              <div className="carouselCaption">
+                <h2 className="carouselTitle">{item.title}</h2>
+                <p className="carouselSubtitle">{item.subtitle}</p>
+              </div>
+              <img
+                src={item.imageUrl}
+                alt={item.title}
+                className="carouselImage"
+                width="3000"
+                height="857"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <img
-              src={item.imageUrl}
-              alt={item.title}
-              className="carouselImage"
-              loading="lazy"
-            />
           </div>
-        </Paper>
-      ))}
-    </Carousel>
+        ))}
+      </div>
+      <div className="carouselDots">
+        {items.map((item, i) => (
+          <button
+            key={item.imageUrl}
+            type="button"
+            className="carouselDot"
+            aria-label={`Ver diapositiva ${i + 1}`}
+            aria-current={i === active}
+            onClick={() => show(i)}
+          />
+        ))}
+      </div>
+    </section>
   );
 }

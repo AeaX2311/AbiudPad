@@ -75,7 +75,7 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
     - Stage 7 note: the inventory under Findings marks what Stage 7 implemented (✅). Still dead and untouched: "Votar", "Seguir", comment bubbles, share buttons, "+N more" chip, "Guía de contenido", "Reportar esta historia", library "Archivo", profile counters (still placeholders) and the rest of the table.
   - [x] Builds green, stage log entry
 - [ ] **Stage 9 — Performance and Lighthouse**
-  - [ ] Baseline Lighthouse scores recorded
+  - [x] Baseline Lighthouse scores recorded
   - [ ] Route-level code splitting, image formats/sizes/lazy loading, self-hosted fonts with `font-display: swap`, bundle analysis
     - Stage 8 note: `/help` also scrolls sideways (~24 px at 1280 px): `.helpBanner` is `width: 98%` plus `padding: 20px`. Predates Stage 8.
     - Stage 7 note: on desktop the book detail page scrolls sideways by ~15 px: `.bookDetailHeader` is wider than the viewport (probably `100vw` including the scrollbar). Predates Stage 7.
@@ -355,7 +355,7 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 2. **OpenAPI document in Development** using the built-in .NET 10 OpenAPI support. Shows the API surface to reviewers.
 3. **Single seed source**: generate both the SQL seed and the Stage 6 JSON seed from one file, so API mode and static mode show the same fictional content.
 4. **Docker Compose for SQL Server** so anyone can run API mode without a local SQL Server install.
-5. **Replace `react-material-ui-carousel`** (small, unmaintained) with a tiny CSS scroll-snap carousel. One less dependency to rot.
+5. ~~**Replace `react-material-ui-carousel`**~~ Approved and done in Stage 9: the bundle analysis showed it pulled all of `@mui/material` into the bundle.
 6. **MUI theme instead of global `!important` overrides**, keeping the same look. Fixes focus styles and makes the AbiudPad palette one object.
 7. **Public browsing**: let visitors read book details and chapters without logging in (as Wattpad does), keeping writing behind login. Better first impression for recruiters.
 8. **TypeScript migration** of the service layer only (contracts as types). Not needed for the demo; would be a portfolio signal.
@@ -364,16 +364,18 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 
 ## Lighthouse results
 
-| Page | Device | Performance | Accessibility | Best Practices | SEO | Before / After |
-|---|---|---|---|---|---|---|
-| Home | Mobile | | | | | |
-| Home | Desktop | | | | | |
-| Book detail | Mobile | | | | | |
-| Book detail | Desktop | | | | | |
-| Reading page | Mobile | | | | | |
-| Reading page | Desktop | | | | | |
-| Writer's book editor | Mobile | | | | | |
-| Writer's book editor | Desktop | | | | | |
+Lighthouse 13.8.0 (`npm run lighthouse -- <label>` in `AbiudPad/ClientApp`, reports in the git-ignored `lighthouse-reports/`), headless Edge 159, `npm run preview` in local mode, cold HTTP cache; signed in as the demo writer for every page except Home (logged out). URLs: `/`, `/books/1`, `/read/1/1`, `/write/1`. Cells are Performance / Accessibility / Best Practices / SEO.
+
+| Page | Device | Before | After |
+|---|---|---|---|
+| Home | Mobile | 93 / 93 / 100 / 92 | |
+| Home | Desktop | 99 / 98 / 100 / 92 | |
+| Book detail | Mobile | 81 / 97 / 100 / 92 | |
+| Book detail | Desktop | 100 / 97 / 100 / 92 | |
+| Reading page | Mobile | 93 / 98 / 100 / 92 | |
+| Reading page | Desktop | 100 / 98 / 100 / 92 | |
+| Writer's book editor | Mobile | 90 / 99 / 100 / 91 | |
+| Writer's book editor | Desktop | 100 / 99 / 100 / 92 | |
 
 ---
 
