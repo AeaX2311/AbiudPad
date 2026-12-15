@@ -4,24 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Basic reading and writing platform, a portfolio replica inspired by Wattpad (2023), not affiliated with it (code, identifiers and UI text are in Spanish). ASP.NET Core 10 Web API + React 18 SPA (Vite, launched by `Microsoft.AspNetCore.SpaProxy`), SQL Server via EF Core.
+Basic reading and writing platform, a portfolio replica inspired by Wattpad (2023), not affiliated with it (code, identifiers, comments and docs in English; UI text in Spanish (Mexico)). ASP.NET Core 10 Web API + React 18 SPA (Vite, launched by `Microsoft.AspNetCore.SpaProxy`), SQL Server via EF Core.
 
 - `AbiudPad/` – the .NET project (`AbiudPad.sln`, `AbiudPad.csproj`); the SPA lives in `AbiudPad/ClientApp/`.
-- `docs/analysis/Entidades.md` – entity analysis.
+- `tests/AbiudPad.Tests/` – xUnit v3 tests for the services (in the solution; outside `AbiudPad/` so the web project's globs do not compile it).
+- `docs/analysis/entities.md` – schema reference. `README.md` – overview, run and deploy instructions. `PROGRESS.md` / `STAGES.md` – revamp log and stage prompts.
 - `database/` – SQL scripts: `create-schema.sql` (schema) and `seed.sql` (fictional seed); a fresh install runs both with `sqlcmd -f 65001`. There are no EF migrations; schema changes are edited into these scripts by hand, and the EF model must be updated to match.
 
 ## Commands
 
 ```bash
-# Run backend + SPA together (SpaProxy launches `npm run dev`, Vite on http://localhost:44420)
+# Run backend + SPA together (SpaProxy launches `npm run dev`, Vite on http://localhost:44420, API on http://localhost:5001)
 cd AbiudPad && dotnet run
+dotnet build && dotnet test   # from AbiudPad/ (Microsoft.Testing.Platform: no positional path; or --solution AbiudPad/AbiudPad.sln)
 
-# Frontend only (from AbiudPad/ClientApp)
+# Frontend (from AbiudPad/ClientApp)
 npm ci             # Node version in .nvmrc; exact pins, add packages with npm install --save-exact
-npm run dev        # Vite dev server; `/api` and `/uploads` are proxied to the backend (vite.config.mjs)
-npm run build      # output in dist/
-npm run lint       # eslint ./src/
-npm test           # Vitest (jsdom); single test: npm test -- -t "name" path/to/file
+npm run dev        # Vite dev server, api data source; `/api` and `/uploads` are proxied to the backend (vite.config.mjs)
+npm run dev:local  # static demo data source (localStorage), no backend (.env.demo)
+npm run build      # output in dist/; static demo by default (.env.production)
+npm run lint       # eslint . --max-warnings 0
+npm run format:check
+npm test           # Vitest (jsdom, local data source); single test: npm test -- -t "name" path/to/file
 ```
 
 ## Configuration
@@ -39,11 +43,14 @@ npm test           # Vitest (jsdom); single test: npm test -- -t "name" path/to/
 - Covers: uploads go to `Uploads:CoversPath` and are served at `/uploads/covers/{file}`; seed covers are SVGs in `ClientApp/public/resources/portadas`. `BookService.CoverUrl` picks the URL from the extension.
 
 **Frontend** (`AbiudPad/ClientApp/src/`):
-- `context/AuthenticatedRequest.js` – the single fetch wrapper (`makeApiRequest`, default export `makeApiAuthenticatedRequest`). Prefixes `/api/`, attaches `Bearer` token from `localStorage.accessToken`, throws on non-OK, returns `null` for 204. All API calls go through it.
-- `context/W*Context.jsx` – React contexts (`WUsuarioContext`, `WCategoriaContext`, `WLibroContext`) that hold app state and expose the CRUD functions components call. Provider nesting is set in `index.jsx`. Add new API calls to the relevant context, not directly in components. Until Stage 5 the contexts map the English API payloads to the Spanish field names components use (`toLibro`, `toUsuario`, ...).
-- Routing: `components/Routes/Routes.jsx` maps `components/Routes/data/RutasProtegidas` entries through `ProtectedRoute` (`withAutorRol` restricts to `ROLES.writer` from `WUsuarioContext`, `container` wraps the page). Add new pages to `RutasProtegidas`.
-- UI is MUI (`@mui/material`, emotion); responsive navbar has separate `FullScreen/` and `MobileScreen/` component sets under `components/Navbar/WEncabezado/`.
+- `services/` – the only data access. `index.js` picks `api/` or `local/` from `VITE_DATA_SOURCE` at build time (default `api`); both implement the contracts in `contracts.js` (`authService`, `userService`, `categoryService`, `bookService`, `libraryService`; `demo` only in `local`). `api/http.js` is the only `fetch`: `/api` prefix, Bearer token from `localStorage.accessToken`, ProblemDetails → `ServiceError`, a 401 signs the app out. `local/` simulates auth, role and ownership over `localStorage` (`abiudpad:v1:*`, seeded from `data/seed/*.json`; `seed.sql` changes must be mirrored there by hand). Add new data calls to both implementations.
+- `app/` – `App.jsx` (providers), `AppRoutes.jsx` (every route, lazy pages), `guards.jsx` (`RequireAuth` → `RequireRole role="Writer"` → `PageContainer` layout routes). Add new pages to `AppRoutes.jsx`.
+- `features/<area>/` – pages and their components (auth, books, reading, writing, search, authors, library, profile, premium, help, home, settings). Context only where it removes prop drilling: `AuthProvider`/`useAuth`, `CategoriesProvider`, `AuthDialogsProvider`.
+- `hooks/` – `useAsync` and the read hooks (`useBooks`, `useBook`, `useChapter`); writes are awaited service calls in event handlers.
+- `components/` – shared UI (`PageState`, `ConfirmDialog`, `TabbedPanels`, `layout/` header/footer/menus, `ResetDemoData`) and `DemoNotice/` (demo bar + dialog, `useNotAvailable()` for controls the demo does not implement).
+- UI is MUI 5 (emotion) plus global CSS in `styles/`; fonts and images are self-hosted (no third-party requests; the static demo's CSP in `public/_headers` enforces it).
+- Static demo deploy: Cloudflare Pages, root `AbiudPad/ClientApp`, `npm run build`, output `dist` (`public/_redirects`, `public/_headers`).
 
 ## Git
 
-Work on `dev`; PRs merge into `main`.
+Work on `dev` (the revamp lives on `portfolio-revamp`); PRs merge into `main`. CI (`.github/workflows/ci.yml`) runs lint, format check, tests and builds for both projects.
