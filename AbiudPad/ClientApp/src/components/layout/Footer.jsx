@@ -2,6 +2,7 @@ import Link from "@mui/material/Link";
 import Container from "@mui/material/Container";
 import AppBar from "@mui/material/AppBar";
 import ResetDemoData from "../ResetDemoData";
+import { useNotAvailable } from "../DemoNotice/DemoNotice";
 
 const linkRows = [
   [
@@ -16,8 +17,17 @@ const linkRows = [
   ["Terminos", "Privacidad", "Accesibilidad", "Ayuda"],
 ];
 
-// The links have no destination yet (see "Non-functional buttons and links" in PROGRESS.md).
+// Buttons, so the global `a` rule does not apply: the same look by hand.
+const linkSx = {
+  color: "#222",
+  fontSize: "16px",
+  lineHeight: "18px",
+  fontWeight: 600,
+};
+
+// None of the footer destinations is part of the demo: every link shows the "not available" notice.
 export default function Footer() {
+  const notAvailable = useNotAvailable();
   return (
     <AppBar position="sticky" component="footer">
       <Container maxWidth={false} className="navbar">
@@ -27,12 +37,9 @@ export default function Footer() {
               {row.map((label) => (
                 <li key={label}>
                   <Link
-                    sx={{
-                      my: 2,
-                      color: "black",
-                      fontSize: "13px",
-                      fontWeight: "700",
-                    }}
+                    component="button"
+                    onClick={notAvailable}
+                    sx={linkSx}
                     underline="hover"
                   >
                     {label}
@@ -48,13 +55,7 @@ export default function Footer() {
                           <Link
                             component="button"
                             onClick={open}
-                            // A button, so the global `a` rule does not apply: same look by hand.
-                            sx={{
-                              color: "#222",
-                              fontSize: "16px",
-                              lineHeight: "18px",
-                              fontWeight: 600,
-                            }}
+                            sx={linkSx}
                             underline="hover"
                           >
                             Restablecer datos de la demo

@@ -4,6 +4,7 @@ import EmailIcon from "@mui/icons-material/Email";
 import LabelIconButton from "../../components/LabelIconButton";
 import Notification from "./Notification";
 import InviteUser from "./InviteUser";
+import { useNotAvailable } from "../../components/DemoNotice/DemoNotice";
 
 const notifications = [
   {
@@ -24,6 +25,7 @@ const notifications = [
 ];
 
 export default function NotificationsPage() {
+  const notAvailable = useNotAvailable();
   return (
     <Grid container spacing={1} columns={{ xs: 1, sm: 3, md: 3 }}>
       <Grid item xs={1} sm={2} md={2}>
@@ -35,8 +37,16 @@ export default function NotificationsPage() {
       <Grid item xs={1} sm={1} md={1}>
         <InviteUser />
         <div>
-          <LabelIconButton text="Twitter" icon={TwitterIcon} />
-          <LabelIconButton text="Correo electrónico" icon={EmailIcon} />
+          <LabelIconButton
+            text="Twitter"
+            icon={TwitterIcon}
+            onClick={notAvailable}
+          />
+          <LabelIconButton
+            text="Correo electrónico"
+            icon={EmailIcon}
+            onClick={notAvailable}
+          />
         </div>
         <p className="centered">
           Nosotros no contactaremos a nadie sin tu consentimiento.

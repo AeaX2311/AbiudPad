@@ -9,10 +9,12 @@ import Alert from "../../components/Alert";
 import { ErrorState } from "../../components/PageState";
 import BookCard from "../books/BookCard";
 import ShareButtons from "./ShareButtons";
+import { useNotAvailable } from "../../components/DemoNotice/DemoNotice";
 
 export default function ProfileDetails() {
   const { user, isWriter, changeMembership } = useAuth();
   const [alert, setAlert] = useState(null);
+  const notAvailable = useNotAvailable();
 
   async function cancelMembership() {
     try {
@@ -43,7 +45,8 @@ export default function ProfileDetails() {
           <p style={{ marginBottom: "0" }}>SIGUIENDO</p>
           <IconButton
             className="iconOnlyButton"
-            aria-label="AbiudPad"
+            aria-label="Siguiendo: AbiudPad"
+            onClick={notAvailable}
             style={{
               backgroundImage: "url('/resources/Icon.svg')",
               marginBottom: "10px",
@@ -95,6 +98,7 @@ function AuthorBooks({ user }) {
 
 // Reading lists do not exist yet (PROGRESS.md, non-functional controls).
 function ReadingListsPlaceholder() {
+  const notAvailable = useNotAvailable();
   return (
     <div className="appContainer">
       <Skeleton
@@ -109,7 +113,11 @@ function ReadingListsPlaceholder() {
       />
       <div style={{ position: "relative" }}>
         <div className="noReadingList">
-          <Button variant="contained" className="accentButton">
+          <Button
+            variant="contained"
+            className="accentButton"
+            onClick={notAvailable}
+          >
             Crear lista de lectura
           </Button>
         </div>

@@ -11,9 +11,11 @@ import { UserName } from "../../components/layout/UserMenu";
 import LabelIconButton from "../../components/LabelIconButton";
 import CategoryChips from "./CategoryChips";
 import ChapterList from "./ChapterList";
+import { useNotAvailable } from "../../components/DemoNotice/DemoNotice";
 
 export default function BookDetailBody({ book }) {
   const { showAds } = useAuth();
+  const notAvailable = useNotAvailable();
 
   return (
     <Grid container spacing={2}>
@@ -47,10 +49,12 @@ export default function BookDetailBody({ book }) {
           <LabelIconButton
             text="Guia de contenido"
             icon={InsertLinkOutlinedIcon}
+            onClick={notAvailable}
           />
           <LabelIconButton
             text="Reportar esta historia"
             icon={OutlinedFlagIcon}
+            onClick={notAvailable}
           />
         </div>
       </Grid>

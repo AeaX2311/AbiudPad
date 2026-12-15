@@ -5,6 +5,7 @@ import { useAsync } from "../../hooks/useAsync";
 import TabbedPanels from "../../components/TabbedPanels";
 import { ErrorState, PageSkeleton } from "../../components/PageState";
 import BookGrid from "../books/BookGrid";
+import { NotAvailableNote } from "../../components/DemoNotice/DemoNotice";
 
 export default function LibraryPage() {
   const { data: library, error, reload } = useAsync(libraryService.get);
@@ -63,7 +64,9 @@ export default function LibraryPage() {
             label: "Archivo",
             content: (
               <Section title="Archivo">
-                <p>No hay historias disponibles.</p>
+                <NotAvailableNote>
+                  El archivo de historias no está disponible en esta demo.
+                </NotAvailableNote>
               </Section>
             ),
           },

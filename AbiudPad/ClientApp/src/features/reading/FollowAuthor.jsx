@@ -3,9 +3,11 @@ import Avatar from "@mui/material/Avatar";
 import PersonAddAlt1Icon from "@mui/icons-material/PersonAddAlt1";
 import AuthorLink from "../books/AuthorLink";
 import ShareButtons from "../profile/ShareButtons";
+import { useNotAvailable } from "../../components/DemoNotice/DemoNotice";
 
 export default function FollowAuthor({ author }) {
   const narrow = useMediaQuery("(max-width: 767px)");
+  const notAvailable = useNotAvailable();
 
   return (
     <div className="followAuthor">
@@ -15,6 +17,7 @@ export default function FollowAuthor({ author }) {
         variant="outlined"
         startIcon={<PersonAddAlt1Icon />}
         className="followButton"
+        onClick={notAvailable}
       >
         Seguir
       </Button>

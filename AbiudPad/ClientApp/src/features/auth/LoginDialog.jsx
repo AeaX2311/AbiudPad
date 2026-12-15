@@ -12,6 +12,7 @@ import Alert from "../../components/Alert";
 import { demo } from "../../services";
 import { useAuth } from "./AuthContext";
 import { AuthDialogButton } from "./AuthDialogs";
+import { useNotAvailable } from "../../components/DemoNotice/DemoNotice";
 
 export default function LoginDialog({ open, onClose }) {
   // The form unmounts with the dialog, so it starts empty every time.
@@ -33,6 +34,7 @@ function validate({ email, password }) {
 function LoginForm({ onClose }) {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const notAvailable = useNotAvailable();
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [error, setError] = useState(null);
@@ -142,7 +144,11 @@ function LoginForm({ onClose }) {
           </Grid>
           <Grid item xs={2}>
             <Button
-              onClick={onClose}
+              // Closes the login dialog first: its focus trap would fight the demo dialog's "Más información".
+              onClick={(event) => {
+                onClose();
+                notAvailable(event);
+              }}
               sx={{ width: "100%" }}
               className="smallLinkButton"
             >

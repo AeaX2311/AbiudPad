@@ -86,3 +86,24 @@
   line-height: 1;
   color: var(--ap-accent);
 }
+
+/* Help tiles and the home "Ver mi historia" items are buttons: drop the native button look. */
+button.helpTile,
+button.seeYourStoryItem {
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.helpTile {
+  color: inherit;
+}
+
+button.seeYourStoryItem {
+  border: 0;
+  padding: 0;
+}
+
+button.seeYourStoryItem:hover {
+  color: var(--ap-accent);
+}

@@ -10,6 +10,7 @@ import GppGoodIcon from "@mui/icons-material/GppGood";
 import CopyrightIcon from "@mui/icons-material/Copyright";
 import HelpHeader from "./HelpHeader";
 import HelpTile from "./HelpTile";
+import { useNotAvailable } from "../../components/DemoNotice/DemoNotice";
 
 const topics = [
   ["PRIMERA VEZ", "¿Cómo me registro?", FlagIcon],
@@ -24,6 +25,7 @@ const topics = [
 ];
 
 export default function HelpPage() {
+  const notAvailable = useNotAvailable();
   return (
     <>
       <HelpHeader />
@@ -35,6 +37,7 @@ export default function HelpPage() {
               title={title}
               content={content}
               icon={<Icon />}
+              onClick={notAvailable}
             />
           ))}
         </div>

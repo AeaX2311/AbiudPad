@@ -1,21 +1,35 @@
 import TvOutlinedIcon from "@mui/icons-material/TvOutlined";
 import LocalMoviesOutlinedIcon from "@mui/icons-material/LocalMoviesOutlined";
 import ImportContactsOutlinedIcon from "@mui/icons-material/ImportContactsOutlined";
+import { useNotAvailable } from "../../components/DemoNotice/DemoNotice";
 
 export default function SeeYourStory() {
+  const notAvailable = useNotAvailable();
   return (
     <div className="seeYourStory">
       <h3>Ver mi historia..</h3>
       <div className="seeYourStoryItems">
-        <div className="seeYourStoryItem">
+        <button
+          type="button"
+          className="seeYourStoryItem"
+          onClick={notAvailable}
+        >
           <TvOutlinedIcon /> Ver producción de peliculas
-        </div>
-        <div className="seeYourStoryItem">
+        </button>
+        <button
+          type="button"
+          className="seeYourStoryItem"
+          onClick={notAvailable}
+        >
           <LocalMoviesOutlinedIcon /> Ver series adaptadas
-        </div>
-        <div className="seeYourStoryItem">
+        </button>
+        <button
+          type="button"
+          className="seeYourStoryItem"
+          onClick={notAvailable}
+        >
           <ImportContactsOutlinedIcon /> Ver publicaciones
-        </div>
+        </button>
       </div>
     </div>
   );

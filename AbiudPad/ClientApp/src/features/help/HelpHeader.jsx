@@ -1,6 +1,8 @@
 import { Button, TextField } from "@mui/material";
+import { useNotAvailable } from "../../components/DemoNotice/DemoNotice";
 
 export default function HelpHeader() {
+  const notAvailable = useNotAvailable();
   return (
     <div className="helpBanner">
       <div className="centered">
@@ -14,15 +16,24 @@ export default function HelpHeader() {
           }}
         >
           <h1 style={{ color: "white" }}>¿Cómo te podemos ayudar?</h1>
-          <div className="helpSearch">
+          <form
+            className="helpSearch"
+            role="search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              notAvailable(event);
+            }}
+          >
             <TextField
               id="help-search"
               label="Buscar"
               variant="filled"
               className="helpSearchInput"
             />
-            <Button className="accentButton">Buscar</Button>
-          </div>
+            <Button type="submit" className="accentButton">
+              Buscar
+            </Button>
+          </form>
           <p style={{ color: "white" }}>
             Búsquedas populares: Verificar cuenta, Olvidé mi contraseña ...
           </p>

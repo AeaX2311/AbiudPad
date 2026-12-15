@@ -1,6 +1,8 @@
 import { Button, CardMedia, TextField } from "@mui/material";
+import { useNotAvailable } from "../../components/DemoNotice/DemoNotice";
 
 export default function InviteUser() {
+  const notAvailable = useNotAvailable();
   return (
     <div className="inviteBox">
       <div style={{ marginTop: 43 }}>
@@ -27,6 +29,7 @@ export default function InviteUser() {
           <Button
             className="accentButton"
             sx={{ minWidth: "110px !important" }}
+            onClick={notAvailable}
           >
             Invitar
           </Button>

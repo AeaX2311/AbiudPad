@@ -1,9 +1,9 @@
-export default function HelpTile({ title, content, icon }) {
+export default function HelpTile({ title, content, icon, onClick }) {
   return (
-    <div className="helpTile">
+    <button type="button" className="helpTile" onClick={onClick}>
       {icon}
       <h4>{title}</h4>
       <p>{content}</p>
-    </div>
+    </button>
   );
 }

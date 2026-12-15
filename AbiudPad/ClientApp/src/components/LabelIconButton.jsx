@@ -1,9 +1,9 @@
 import { IconButton, Typography } from "@mui/material";
 import NavigateNextOutlinedIcon from "@mui/icons-material/NavigateNextOutlined";
 
-export default function LabelIconButton({ text, icon: Icon }) {
+export default function LabelIconButton({ text, icon: Icon, onClick }) {
   return (
-    <IconButton className="expandedButton">
+    <IconButton className="expandedButton" onClick={onClick}>
       <Icon />
       <Typography
         variant="subtitle1"
