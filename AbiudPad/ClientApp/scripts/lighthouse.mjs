@@ -1,7 +1,10 @@
 // Lighthouse audit of the four Stage 9 pages, mobile and desktop, against `npm run preview` (local mode).
 // Logs in through the UI as the demo writer, then audits the signed-in pages.
 // Usage: node scripts/lighthouse.mjs <label>   (reports go to lighthouse-reports/<label>/, git-ignored)
-// Env: BASE_URL (default http://localhost:4173), CHROME_PATH (default: Microsoft Edge on Windows).
+// Each page/device is audited RUNS times (default 3) and the run with the median Performance score is kept,
+// because single runs swing with the machine's CPU load.
+// Env: BASE_URL (default http://localhost:4173), CHROME_PATH (default: Microsoft Edge on Windows), RUNS,
+// ONLY (audit just this page name, e.g. ONLY=editor).
 import { mkdir, writeFile } from "node:fs/promises";
 import { argv, env } from "node:process";
 import puppeteer from "puppeteer-core";
@@ -10,6 +13,7 @@ import desktopConfig from "lighthouse/core/config/desktop-config.js";
 
 const base = env.BASE_URL ?? "http://localhost:4173";
 const label = argv[2] ?? "run";
+const runs = Number(env.RUNS ?? 3);
 const outDir = new URL(`../lighthouse-reports/${label}/`, import.meta.url);
 const pages = [
   ["home", "/"],
@@ -36,20 +40,17 @@ try {
   const page = await browser.newPage();
   for (const [name, path] of pages) {
     if (name === "book-detail") await login(page);
+    if (env.ONLY && env.ONLY !== name) continue;
     for (const [device, config] of devices) {
-      const cdp = await page.createCDPSession();
-      await cdp.send("Network.clearBrowserCache"); // cold load; storage stays so the session survives
-      await cdp.detach();
-      const result = await lighthouse(
-        base + path,
-        {
-          output: ["json", "html"],
-          logLevel: "error",
-          disableStorageReset: true,
-        },
-        config,
-        page,
+      const results = [];
+      for (let i = 0; i < runs; i++)
+        results.push(await audit(page, path, config));
+      results.sort(
+        (a, b) =>
+          a.lhr.categories.performance.score -
+          b.lhr.categories.performance.score,
       );
+      const result = results[Math.floor(runs / 2)];
       const finalUrl = result.lhr.finalDisplayedUrl;
       if (!finalUrl.endsWith(path))
         throw new Error(`${base + path} ended on ${finalUrl}`);
@@ -74,6 +75,18 @@ try {
   );
 } finally {
   await browser.close();
+}
+
+async function audit(page, path, config) {
+  const cdp = await page.createCDPSession();
+  await cdp.send("Network.clearBrowserCache"); // cold load; storage stays so the session survives
+  await cdp.detach();
+  return lighthouse(
+    base + path,
+    { output: ["json", "html"], logLevel: "error", disableStorageReset: true },
+    config,
+    page,
+  );
 }
 
 async function login(page) {

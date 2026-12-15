@@ -1,10 +1,12 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, lazy, Suspense, useContext, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import LoginOutlinedIcon from "@mui/icons-material/LoginOutlined";
 import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined";
-import LoginDialog from "./LoginDialog";
-import RegisterDialog from "./RegisterDialog";
+
+// Loaded on first open: they are most of the auth code and every visitor pays for the shell.
+const LoginDialog = lazy(() => import("./LoginDialog"));
+const RegisterDialog = lazy(() => import("./RegisterDialog"));
 
 const AuthDialogsContext = createContext(null);
 
@@ -12,13 +14,25 @@ const AuthDialogsContext = createContext(null);
 export function AuthDialogsProvider({ children }) {
   // "login" | "register" | null
   const [dialog, setDialog] = useState(null);
+  // Dialogs opened at least once stay mounted, so closing still plays the transition.
+  const [mounted, setMounted] = useState({});
   const close = () => setDialog(null);
+  const openDialog = (name) => {
+    setMounted((m) => ({ ...m, [name]: true }));
+    setDialog(name);
+  };
 
   return (
-    <AuthDialogsContext.Provider value={{ openDialog: setDialog }}>
+    <AuthDialogsContext.Provider value={{ openDialog }}>
       {children}
-      <LoginDialog open={dialog === "login"} onClose={close} />
-      <RegisterDialog open={dialog === "register"} onClose={close} />
+      <Suspense fallback={null}>
+        {mounted.login && (
+          <LoginDialog open={dialog === "login"} onClose={close} />
+        )}
+        {mounted.register && (
+          <RegisterDialog open={dialog === "register"} onClose={close} />
+        )}
+      </Suspense>
     </AuthDialogsContext.Provider>
   );
 }
@@ -36,9 +50,9 @@ export function AuthDialogButton({ dialog }) {
   const { label, Icon } = buttons[dialog];
 
   return (
-    <Button onClick={() => openDialog(dialog)}>
+    <Button onClick={() => openDialog(dialog)} aria-label={label}>
       <Box sx={{ display: { xs: "flex", md: "none" } }}>
-        <Icon aria-label={label} />
+        <Icon />
       </Box>
       <Box sx={{ display: { xs: "none", md: "flex" } }}>{label}</Box>
     </Button>

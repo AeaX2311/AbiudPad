@@ -7,7 +7,9 @@ import * as local from "./local";
 const sources = { api, local };
 
 const source = import.meta.env.VITE_DATA_SOURCE || "api";
-const implementation = sources[source];
+// Compared to literals (not looked up in `sources`) so the build drops the unused source.
+const implementation =
+  source === "local" ? local : source === "api" ? api : undefined;
 if (!implementation) {
   throw new Error(
     `Unknown VITE_DATA_SOURCE "${source}". Valid values: ${Object.keys(sources).join(", ")}.`,

@@ -50,7 +50,12 @@ export default function Header() {
                 size="small"
                 style={{ display: "inline-flex", flexDirection: "column" }}
               >
-                <img src="/resources/Logo.svg" width="150" alt="AbiudPad" />
+                <img
+                  src="/resources/Logo.svg"
+                  width="150"
+                  height="43"
+                  alt="AbiudPad"
+                />
               </Button>
               {user && (
                 <>
@@ -183,6 +188,10 @@ export default function Header() {
         }}
       >
         {user && <PremiumButton />}
+        {/* While a stored session is checked, keep the row's height so the page does not shift down. */}
+        {user === undefined && (
+          <span className="premiumButton" style={{ visibility: "hidden" }} />
+        )}
       </Box>
     </>
   );
