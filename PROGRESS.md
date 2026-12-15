@@ -67,16 +67,17 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
 - [x] **Stage 7 — Functional improvements**
   - [x] Pick and implement 3–5 features from the inventory; record chosen/rejected with reasons
   - [x] Builds green, stage log entry
-- [ ] **Stage 8 — Demo notice and "not available in this demo"**
-  - [ ] `src/components/DemoNotice/` from the reference (CSS bug fixed, AbiudPad colors), mounted once
-  - [ ] Notice content in Spanish, repository link placeholder
-  - [ ] `DemoNoticeProvider` + `useDemoNotice()`
-  - [ ] One reusable, keyboard-accessible "No disponible en esta demo" mechanism wired to every remaining dead control
+- [x] **Stage 8 — Demo notice and "not available in this demo"**
+  - [x] `src/components/DemoNotice/` from the reference (CSS bug fixed, AbiudPad colors), mounted once
+  - [x] Notice content in Spanish, repository link placeholder
+  - [x] `DemoNoticeProvider` + `useDemoNotice()`
+  - [x] One reusable, keyboard-accessible "No disponible en esta demo" mechanism wired to every remaining dead control
     - Stage 7 note: the inventory under Findings marks what Stage 7 implemented (✅). Still dead and untouched: "Votar", "Seguir", comment bubbles, share buttons, "+N more" chip, "Guía de contenido", "Reportar esta historia", library "Archivo", profile counters (still placeholders) and the rest of the table.
-  - [ ] Builds green, stage log entry
+  - [x] Builds green, stage log entry
 - [ ] **Stage 9 — Performance and Lighthouse**
   - [ ] Baseline Lighthouse scores recorded
   - [ ] Route-level code splitting, image formats/sizes/lazy loading, self-hosted fonts with `font-display: swap`, bundle analysis
+    - Stage 8 note: `/help` also scrolls sideways (~24 px at 1280 px): `.helpBanner` is `width: 98%` plus `padding: 20px`. Predates Stage 8.
     - Stage 7 note: on desktop the book detail page scrolls sideways by ~15 px: `.bookDetailHeader` is wider than the viewport (probably `100vw` including the scrollbar). Predates Stage 7.
     - Stage 6 notes: Open Sans is already self-hosted (`@fontsource-variable/open-sans`, `font-display: swap`; the build emits every unicode-range subset, browsers fetch only the ones they need). `src/services/index.js` imports both data sources statically, so every build bundles the api client and the local one with its JSON seed (~70 kB); a build-time choice (`import.meta.env` branch or dynamic import) would drop the unused one.
     - Accessibility (found in Stage 6): on narrow screens the header's login/register buttons show only an icon, and the `aria-label` sits on the (aria-hidden) SVG, so the buttons have no accessible name (`AuthDialogButton` in `features/auth/AuthDialogs.jsx`: move the label to the `Button`).
@@ -209,32 +210,32 @@ All files under `Wattpad/ClientApp/public/` unless noted.
 
 | Component (file) | Route | Control | What it would do |
 |---|---|---|---|
-| `Navbar/WFooter/WFooterNavBar.js` | all | 11 footer links (Historias pagadas, Prueba premium, Obtener la app, Idioma, Escritores, Negocio, Acerca de, Términos, Privacidad, Accesibilidad, Ayuda) | MUI `Link` with a router-only `to` prop → renders without `href`, does nothing |
-| `Navbar/WEncabezado/MobileScreen/ComunidadM.js` | all (mobile) | Community icon | Wrapped in a link but the `IconButton` is `disabled` |
-| `Navbar/WEncabezado/FullScreen/MenuFS.js` | all | "Comunidad" | Works only if book id 16 exists (hard-coded Wattpad community book) |
-| `Home/SinAuth/SeeYourStory.js` | `/` | 3 items (películas, series, publicaciones) | Static text; would open adaptation showcases |
-| `Home/SinAuth/WattpadStudiosInfo.js` | `/` | Studios block / partner logos | Static |
-| `Usuario/Sesion/IniciarSesionDialog.js` | dialog | "¿Olvidaste tu contraseña?" | Only closes the dialog; would start password recovery. Also not a `<form>`: Enter does not submit |
+| `Navbar/WFooter/WFooterNavBar.js` | all | 11 footer links (Historias pagadas, Prueba premium, Obtener la app, Idioma, Escritores, Negocio, Acerca de, Términos, Privacidad, Accesibilidad, Ayuda) | 🛈 **Stage 8:** shows not-available notice (now `<button>`s, keyboard operable) |
+| `Navbar/WEncabezado/MobileScreen/ComunidadM.js` | all (mobile) | Community icon | ✅ **Stage 5:** enabled link to the community book |
+| `Navbar/WEncabezado/FullScreen/MenuFS.js` | all | "Comunidad" | ✅ Works: book 16 is the community book in both seeds |
+| `Home/SinAuth/SeeYourStory.js` | `/` | 3 items (películas, series, publicaciones) | 🛈 **Stage 8:** shows not-available notice (now buttons) |
+| `Home/SinAuth/WattpadStudiosInfo.js` | `/` | Studios block / partner logos | Static content, not a control (Stage 2 made it fictional) |
+| `Usuario/Sesion/IniciarSesionDialog.js` | dialog | "¿Olvidaste tu contraseña?" | 🛈 **Stage 8:** shows not-available notice (closes the login dialog first). The form submits with Enter since Stage 5 |
 | `Autor/LinkAutor.js` | cards, detail | "by {author}" | ✅ **Stage 7:** `AuthorLink` opens `/authors/:id` (author page) |
 | `Usuario/Perfil/LabelIconUsuario.js` (non-header use) | `/DetalleLibro/:id` | Author avatar/name | ✅ **Stage 7:** links to the author page |
-| `Categoria/CategoriaVisorCompleto.js`, `CategoriaVisorReducido.js` | detail, lists | Category chips, "+N more" | ✅ **Stage 7:** chips open `/categories/:id` (internal categories too). "+N more" is still a no-op (Stage 8) |
-| `Libro/Detalle/CuerpoDetalleLibro.js` | `/DetalleLibro/:id` | "Guía de contenido", "Reportar esta historia" | No-op |
+| `Categoria/CategoriaVisorCompleto.js`, `CategoriaVisorReducido.js` | detail, lists | Category chips, "+N more" | ✅ **Stage 7:** chips open `/categories/:id` (internal categories too). "+N more": 🛈 **Stage 8:** shows not-available notice |
+| `Libro/Detalle/CuerpoDetalleLibro.js` | `/DetalleLibro/:id` | "Guía de contenido", "Reportar esta historia" | 🛈 **Stage 8:** shows not-available notice |
 | `Libro/Leer/BotonLeer.js` | `/DetalleLibro/:id` | "+" next to "Comenzar a leer" | ✅ **Stage 7:** adds to / removes from the reading list (local mode; api mode shows "solo en la demo estática") |
 | `Libro/Agregar/AgregarALista.js` | `/LeerCapitulo/...` | "+" | ✅ **Stage 7:** same `AddToListButton` |
-| `Libro/Agregar/VotarLibro.js` | `/LeerCapitulo/...` | "Votar" | Would vote for the story |
-| `Libro/Leer/ContenidoPorLineas.js` | `/LeerCapitulo/...` | Comment bubble on every paragraph | Would open inline comments |
-| `Autor/FollowAutor.js` | `/LeerCapitulo/...` | "Seguir" | Would follow the author |
-| `Usuario/Perfil/CompartirPerfil.js` | reading page, `/Perfil` | Facebook, Twitter, Pinterest, Tumblr, e-mail | Would share (also third-party brand icons) |
-| `Usuario/Perfil/PerfilDetalle.js` | `/Perfil` | "Crear lista de lectura", "Siguiendo" avatar, "Descripción..." placeholder, counters fixed at 0 (`EncabezadoPerfil.js`) | Reading lists, following, bio, stats |
-| `Configuracion/Mensajes.js` | `/Mensajes` | "Nuevo mensaje" | Opens a dialog with a recipient field and no send action |
-| `Configuracion/Notificaciones.js`, `Usuario/Perfil/InvitarUsuario.js` | `/Notificaciones` | Static notifications, "Invitar", Twitter / e-mail buttons | Notifications feed, invitations |
-| `Configuracion/Libreria/*` | `/Libreria` | "Lecturas actuales" (hard-coded book 16), "Archivo", "Listas de lectura" (empty) | ✅ **Stage 7:** "Lecturas actuales" = books the user opened, most recent first, with "Continuar leyendo" to the last chapter; "Listas de lectura" = the reading list. "Archivo" still static (Stage 8) |
-| `Configuracion/Ayuda/EncabezadoAyuda.js`, `Ayuda.js` | `/Ayuda` | Search field + "Buscar", 9 topic tiles | Help center |
-| `Configuracion/Configuraciones.js` | `/Configuraciones` | Static text | Account settings |
-| `Libro/Editar/Tabs/NotasTab.js` | `/EditarLibro/:id` | "Notas de la historia" tab | Static |
-| `Libro/Editar/EditarLibro.js` | `/EditarLibro/:id` | Cover (`clickable={false}`) | Cover cannot be changed after creation |
-| `Libro/Listado/TarjetaLibroForEdit.js` | `/VerMisHistorias` | "Continuar escribiendo" | The whole card navigates; the button itself has no handler |
-| — | — | **Delete book** | Backend `DELETE api/WLibro/{id}` exists, **no UI** (needed for full CRUD, scheduled in Stage 5) |
+| `Libro/Agregar/VotarLibro.js` | `/LeerCapitulo/...` | "Votar" | 🛈 **Stage 8:** shows not-available notice |
+| `Libro/Leer/ContenidoPorLineas.js` | `/LeerCapitulo/...` | Comment bubble on every paragraph | 🛈 **Stage 8:** shows not-available notice (aria-label "Comentar el párrafo N") |
+| `Autor/FollowAutor.js` | `/LeerCapitulo/...` | "Seguir" | 🛈 **Stage 8:** shows not-available notice |
+| `Usuario/Perfil/CompartirPerfil.js` | reading page, `/Perfil` | Facebook, Twitter, Pinterest, Tumblr, e-mail | 🛈 **Stage 8:** shows not-available notice (aria-labels "Compartir en …"). Third-party brand icons still there |
+| `Usuario/Perfil/PerfilDetalle.js` | `/Perfil` | "Crear lista de lectura", "Siguiendo" avatar, "Descripción..." placeholder, counters fixed at 0 (`EncabezadoPerfil.js`) | Button and avatar: 🛈 **Stage 8:** shows not-available notice. Description and counters are static text, not controls |
+| `Configuracion/Mensajes.js` | `/Mensajes` | "Nuevo mensaje" | 🛈 **Stage 8:** shows not-available notice (the dialog without a send action was removed) |
+| `Configuracion/Notificaciones.js`, `Usuario/Perfil/InvitarUsuario.js` | `/Notificaciones` | Static notifications, "Invitar", Twitter / e-mail buttons | Buttons: 🛈 **Stage 8:** shows not-available notice. Notifications are static text |
+| `Configuracion/Libreria/*` | `/Libreria` | "Lecturas actuales" (hard-coded book 16), "Archivo", "Listas de lectura" (empty) | ✅ **Stage 7:** "Lecturas actuales" = books the user opened, most recent first, with "Continuar leyendo" to the last chapter; "Listas de lectura" = the reading list. "Archivo": 🛈 **Stage 8:** says it is not part of the demo, with "Más información" |
+| `Configuracion/Ayuda/EncabezadoAyuda.js`, `Ayuda.js` | `/Ayuda` | Search field + "Buscar", 9 topic tiles | 🛈 **Stage 8:** shows not-available notice (search is a form, Enter works; tiles are buttons) |
+| `Configuracion/Configuraciones.js` | `/Configuraciones` | Static text | ✅ **Stage 6:** "Restablecer datos de la demo" (api mode: "No hay configuraciones por modificar.") |
+| `Libro/Editar/Tabs/NotasTab.js` | `/EditarLibro/:id` | "Notas de la historia" tab | 🛈 **Stage 8:** says notes are not part of the demo, with "Más información" |
+| `Libro/Editar/EditarLibro.js` | `/EditarLibro/:id` | Cover (`clickable={false}`) | No control is rendered (the cover is an image); changing it stays out of scope |
+| `Libro/Listado/TarjetaLibroForEdit.js` | `/VerMisHistorias` | "Continuar escribiendo" | ✅ **Stage 5:** the button is a link to the editor |
+| — | — | **Delete book** | ✅ **Stage 5:** delete with confirmation on the edit page |
 | — | — | Search | ✅ **Stage 7:** header search box (icon on mobile) → `/search?q=` (title, author, category; case and accents ignored) |
 | `Pages/NotFound.js` | `*` | Bare `<h1>` | ✅ **Stage 7:** styled 404 with "Volver al inicio" |
 
@@ -342,6 +343,9 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
     - **Manual check**: I clicked through the flows in the Stage 6 log with headless Edge on `npm run preview` and on `wrangler pages dev dist` (Cloudflare's local emulator, applies `_headers`), not by hand and not on a real Pages deploy. After the first deploy, open the browser console on the live URL once and confirm there are no CSP errors.
 
 14. **Manual check after Stage 7.** Local mode was checked headless (Stage 7 log). In API mode (`cd AbiudPad && dotnet run`) take a quick look: header search, an author page, a category chip, and the "+" button, which should show "Las listas de lectura solo están disponibles en la demo estática." (by design: reading lists exist only in the static demo; say if you want a backend table + endpoints instead).
+
+15. **Repository URL placeholder (Stage 8).** The demo dialog's "Ver el repositorio" link points to `https://github.com/USUARIO/abiudpad`. Replace `repository.url` in `AbiudPad/ClientApp/src/components/DemoNotice/demoNotice.config.js` with the real URL (after renaming the GitHub repository, item 5).
+16. **Manual check after Stage 8.** Checked headless on `npm run preview` (Stage 8 log). Worth a look by hand: the bar and the dialog on your phone, and one "No disponible en esta demo" with a screen reader (the message lives in an always-mounted `role="status"` region; the snackbar itself is visual only).
 
 ---
 
@@ -472,3 +476,11 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 - **Rejected:** *Votar* — the data has a star `rating`, not a vote count; a real vote needs a new field in both seeds and the API, and the bar would show a number nobody can verify. *Seguir* (follow) — nothing in the app would use the follow (no feed, the profile counters are placeholders), so it would be a toggle with no effect. Both stay dead for Stage 8. Paid-content enforcement in the API (Needs your attention 11) is a backend fix, not one of the listed features; still open.
 - **Verification:** `npm run lint` (0 warnings), `npm test` (8 passed: + library service, + search), `npm run build` (same chunk-size warning, Stage 9), `dotnet build` (0 errors). Backend off, `npm run preview`, headless Edge via CDP, 9 checks passed: styled 404; header search submits to `/search?q=` with results; author-name search and no-match message; author link → author page with stats, unknown author message; detail avatar links to the author, an internal category chip opens its list with the right title; "+" on the detail page toggles and shows in "Listas de lectura"; reading-bar "+" and two opened books in "Lecturas actuales" with the right "Continuar leyendo" links; signed out `/library` redirects home; mobile search icon and author page at 390 px. No console errors or warnings, no external requests. Screenshots (search, author, library, 404, detail) checked by eye. API mode not clicked through (no DB in the session): the new features there only read `bookService.list()` (unchanged) or get the 501 path above.
 - Next: **Stage 8 — Demo notice and "not available in this demo"**.
+
+### Stage 8 — Demo notice (2026-12-14)
+- **Component** `src/components/DemoNotice/` (`demoNotice.config.js`, `DemoNotice.jsx`, `DemoNotice.css`), mounted once as `DemoNoticeProvider`, the outermost provider in `app/App.jsx`. Same structure and behavior as the reference: fixed bottom bar, closed per session (`sessionStorage`, key `abiudpad:demoNoticeClosed`, so the demo reset clears it and the bar returns), `ResizeObserver` sets `--demo-bar-height` and `body.has-demo-bar` pads the body, native `<dialog>` closed by Escape, "Entendido" or a backdrop click. Changes: the dialog is always mounted (so it opens after the bar was closed); visibility is read in a lazy `useState` (no SSR here, and the React Compiler lint rejects setState in effects). CSS bug fixed (`color:` on `.demo-bar__badge`, now `--demo-warn-ink`); `:root` variables map to `--ap-*` (ink/accent = indigo, warn = premium light, thread = accent → premium → premium light); bar `z-index: 900`, below the AppBar (1100), the reading bar (1020, fixed at the top) and MUI modals (1300). The footer stays fully visible above the bar at the bottom of the page.
+- **Content** (Spanish): summary, four paragraphs (fictional content and 2023 look; data only in this browser + where the reset lives; replicated features incl. the Stage 7 ones; dead buttons show a notice), legal text, "Ver el repositorio" with a placeholder URL (Needs your attention 15). The dialog also has "Restablecer datos de la demo", reusing `ResetDemoData` (it closes the native dialog first: an MUI dialog cannot sit above a modal `<dialog>`).
+- **Global access:** `useDemoNotice()` → `{ openDetails, notAvailable }`, `useNotAvailable()` → the onClick handler, `NotAvailableNote` for sections (library "Archivo", story notes tab). One MUI `Snackbar` "No disponible en esta demo" with a "Más información" action that opens the dialog; Escape closes it (MUI), it never takes focus, it sits above the bar; screen readers get the text through an always-mounted `role="status"` / `aria-live="polite"` region (a freshly mounted snackbar is not reliably announced). After the dialog closes, focus returns to the control that showed the snackbar. The global `.MuiButtonBase-root { color: #222 !important }` made the action invisible on the dark snackbar; one rule in `DemoNotice.css` overrides it.
+- **Wired** (inventory updated): footer links (now `<button>`s with the old `a` look), vote, follow, comment bubbles ("Comentar el párrafo N"), share icons ("Compartir en …"), "+N more", content guide, report, forgot password (closes the login dialog first: MUI's focus trap would fight the native dialog), "Nuevo mensaje" (its sendless dialog was removed), invite, Twitter / e-mail, help search (now a form) and tiles (now buttons), profile "Crear lista de lectura" and "Siguiendo", home "Ver mi historia" items (now buttons).
+- **Verification:** `npm run lint` (0 warnings), `npm run format:check`, `npm test` (8 passed), `npm run build` (same chunk-size warning, Stage 9), `dotnet build` (0 errors). Backend off, `npm run preview`, headless Edge via CDP: 109 checks passed, no console errors or warnings. The bar shows on first visit, body padding = bar height, badge and bar colors, footer not covered; dialog opens and closes with Escape, the button and a backdrop click (a click inside keeps it); every control listed above focused and triggered with Enter (and Space for one footer link) shows the snackbar and the status text, keeps focus, and Escape closes it; the snackbar action opens the dialog and focus comes back; closing the bar survives a reload; reset from the dialog brings the bar back. Screenshots of bar, snackbar and dialog at 1280 px and 390 px, home items and help tiles checked by eye. API mode not clicked through (no DB): the notice does not depend on the data source, and the reset link is hidden there.
+- Next: **Stage 9 — Performance and Lighthouse**.
