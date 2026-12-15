@@ -32,5 +32,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: "./src/setupTests.js",
+    // UI tests run against the static demo's localStorage services, no backend needed.
+    env: { VITE_DATA_SOURCE: "local" },
   },
 });
