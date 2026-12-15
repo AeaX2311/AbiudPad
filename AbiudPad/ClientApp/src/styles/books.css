@@ -186,6 +186,7 @@
 
 .bookDetailHeader {
   width: 98%;
+  box-sizing: border-box; /* the padding stays inside the 98% (it overflowed the viewport) */
   margin-bottom: 40px;
   box-shadow: 0 8px 12px rgba(18, 18, 18, 0.16);
   padding: 20px;

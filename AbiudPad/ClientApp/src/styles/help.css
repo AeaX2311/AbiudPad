@@ -14,6 +14,7 @@
 
 .helpBanner {
   width: 98%;
+  box-sizing: border-box; /* the padding stays inside the 98% (it overflowed the viewport) */
   height: 390px;
   margin-bottom: 40px;
   padding: 20px;
