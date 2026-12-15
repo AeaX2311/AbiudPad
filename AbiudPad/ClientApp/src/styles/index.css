@@ -68,6 +68,12 @@ a {
   font-weight: 600 !important;
 }
 
+/* Keyboard focus ring: MUI's focus ripple alone is faint under the overrides above. */
+.MuiButtonBase-root.Mui-focusVisible {
+  outline: 2px solid var(--ap-accent) !important;
+  outline-offset: 2px;
+}
+
 .btnPrimary {
   display: block !important;
   width: 90% !important;

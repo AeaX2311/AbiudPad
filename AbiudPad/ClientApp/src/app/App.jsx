@@ -15,7 +15,9 @@ export default function App() {
           <CategoriesProvider>
             <AuthDialogsProvider>
               <Header />
-              <AppRoutes />
+              <main>
+                <AppRoutes />
+              </main>
               <Footer />
             </AuthDialogsProvider>
           </CategoriesProvider>

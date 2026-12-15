@@ -51,6 +51,7 @@ export function UserName({ name }) {
   return (
     <Typography
       variant="subtitle1"
+      component="span"
       sx={{ color: "black", paddingLeft: "7px", fontWeight: "bold" }}
     >
       {name}

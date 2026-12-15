@@ -17,13 +17,13 @@ export default function ChapterList({ book }) {
       <br />
       <div className="infoRow">
         <h2>Tabla de contenidos</h2>
-        <h4 className="updatedLabel">Actualizado</h4>
-        <h4
+        <p className="updatedLabel">Actualizado</p>
+        <p
           className="updatedLabel"
           style={{ fontWeight: "700", paddingLeft: 3 }}
         >
           {monthYear(book.updatedAt)}
-        </h4>
+        </p>
       </div>
       {book.chapters.map((chapter) => (
         <ListItemButton

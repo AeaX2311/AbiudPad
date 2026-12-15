@@ -7,6 +7,7 @@ export default function LabelIconButton({ text, icon: Icon, onClick }) {
       <Icon />
       <Typography
         variant="subtitle1"
+        component="span"
         sx={{ color: "black", paddingLeft: "7px", fontWeight: "bold" }}
       >
         {text}
