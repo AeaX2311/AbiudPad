@@ -83,12 +83,12 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
     - Accessibility (found in Stage 6): on narrow screens the header's login/register buttons show only an icon, and the `aria-label` sits on the (aria-hidden) SVG, so the buttons have no accessible name (`AuthDialogButton` in `features/auth/AuthDialogs.jsx`: move the label to the `Button`).
   - [x] After scores recorded; targets met or logged as blockers
   - [x] Builds green, stage log entry
-- [ ] **Stage 10 — Basic tests and CI**
-  - [ ] Vitest + RTL tests (login, quick-fill, writer CRUD in local mode, reader blocked, demo reset)
+- [x] **Stage 10 — Basic tests and CI**
+  - [x] Vitest + RTL tests (login, quick-fill, writer CRUD in local mode, reader blocked, demo reset)
     - Stage 9 note: the login and register dialogs are now `React.lazy` (mounted on first open) and every page is lazy, so RTL tests need `await findBy…` after opening a dialog or navigating. `npm run lighthouse` needs `npm run preview` running and Edge (or `CHROME_PATH`); keep it out of CI.
-  - [ ] xUnit tests for backend services
-  - [ ] GitHub Actions workflow (lint, test, build for both; no deploy)
-  - [ ] Stage log entry
+  - [x] xUnit tests for backend services
+  - [x] GitHub Actions workflow (lint, test, build for both; no deploy)
+  - [x] Stage log entry
 - [ ] **Stage 11 — Documentation**
   - [ ] English README (all sections listed in `STAGES.md`)
   - [ ] Update other docs, final summary here
@@ -349,6 +349,7 @@ Format: **Stage N — what failed** · attempts (up to 3) · suggested next step
 
 15. **Repository URL placeholder (Stage 8).** The demo dialog's "Ver el repositorio" link points to `https://github.com/USUARIO/abiudpad`. Replace `repository.url` in `AbiudPad/ClientApp/src/components/DemoNotice/demoNotice.config.js` with the real URL (after renaming the GitHub repository, item 5).
 16. **Manual check after Stage 8.** Checked headless on `npm run preview` (Stage 8 log). Worth a look by hand: the bar and the dialog on your phone, and one "No disponible en esta demo" with a screen reader (the message lives in an always-mounted `role="status"` region; the snackbar itself is visual only).
+17. **First CI run (Stage 10).** `.github/workflows/ci.yml` was validated locally but has never run on GitHub. After pushing `portfolio-revamp`, open the Actions tab and check both jobs (`frontend`, `backend`) are green. If the repository restricts actions to an allow-list, allow `actions/checkout`, `actions/setup-node` and `actions/setup-dotnet`.
 
 ---
 
@@ -508,3 +509,12 @@ Lighthouse 13.8.0 (`npm run lighthouse -- <label>` in `AbiudPad/ClientApp`, repo
 - **Verification**: `npm run lint` (0 warnings), `npm run format:check`, `npm test` (8 passed), `npm run build` (no chunk-size warning), `dotnet build` (0 errors). Headless Edge on `npm run preview`: home carousel dots by keyboard, login dialog opens from the keyboard with a visible focus ring, font loaded, no console errors or warnings, no failed or external requests. A commit (`ce522a8`) accidentally included four screenshots; `9d6187f` removes them (history not rewritten).
 - **Results**: see Lighthouse results (two mobile Performance misses logged in Blockers).
 - Next: **Stage 10 — Basic tests and CI**.
+
+### Stage 10 — Basic tests and CI (2026-12-15)
+- **Frontend** (`src/app/App.test.jsx`, 6 tests): renders the whole `App` with React Testing Library + `@testing-library/user-event` 14.6.15 (exact, new devDependency). Vitest sets `VITE_DATA_SOURCE=local` (`test.env` in `vite.config.mjs`), so tests use the localStorage services and need no backend; `setupTests.js` runs RTL `cleanup()` and clears local and session storage after every test (each starts signed out on the seed) and stubs `ResizeObserver` (missing in jsdom, used by the demo bar). Covered: login with valid credentials; wrong password shows "no podemos encontrar una cuenta"; quick-fill fills both fields and does not sign in; a writer creates a book through `/write/new` (title, description, three categories, preset cover), edits book 1's title and deletes it through the confirmation dialog; a reader opening `/write/new` lands on `/`. Service-level rules were already in `local.test.js` (Stage 6/7): reader gets 403 from writer functions, ownership, reset restores the seed and clears only `abiudpad:*` keys. The reset is not tested in the UI: it ends in `window.location.assign`, which jsdom cannot perform or stub.
+- **Backend** (`tests/AbiudPad.Tests`, added to `AbiudPad/AbiudPad.sln`; outside `AbiudPad/` because the web project's default globs would compile it): 8 tests (12 cases) on the real services over in-memory SQLite (`Microsoft.EntityFrameworkCore.Sqlite` 10.0.16, `xunit.v3` 4.0.4): hashes are salted and not the password; login returns a token carrying the role; 401 for a wrong password and for an unknown e-mail; another author gets 403 on update and delete (book unchanged); a reader gets 403 on create; the author can update and delete; chapter ids are per book and MAX+1; the sign-up DTO accepts only `Reader`/`Writer` (case-sensitive). The schema comes from EF's create script with `varchar(max)` swapped for `TEXT` (SQLite rejects it).
+- **`dotnet test` and Microsoft.Testing.Platform:** the .NET 10 SDK refuses to run xunit.v3 through VSTest, so `global.json` gained `"test": { "runner": "Microsoft.Testing.Platform" }`; `Microsoft.NET.Test.Sdk` and `xunit.runner.visualstudio` are therefore not referenced. In this mode `dotnet test` takes no positional path: run it from `AbiudPad/` (one solution there) or pass `--solution AbiudPad/AbiudPad.sln`.
+- **CI** (`.github/workflows/ci.yml`), on every push and pull request, `permissions: contents: read`, checkout with `persist-credentials: false`, no secrets, no deploy. `frontend` (ubuntu-latest, in `AbiudPad/ClientApp`): setup-node from `.nvmrc` with npm cache → `npm ci`, `npm run lint`, `npm run format:check`, `npm test`, `npm run build`. `backend` (in `AbiudPad/`): setup-dotnet from `global.json` → `dotnet restore`, `dotnet build --no-restore -c Release`, `dotnet test --no-build -c Release`; Release skips the csproj's `DebugEnsureNodeEnv` (npm) target, so no Node there. Actions pinned to commit SHAs: `actions/checkout` v7.0.1, `actions/setup-node` v7.2.0, `actions/setup-dotnet` v6.1.0. Validated with `npx @action-validator/cli` (actionlint not installed). Lighthouse stays out of CI (Stage 9).
+- **Spot checks:** making `RequireRole` always pass fails the reader-redirect UI test; inverting the ownership check in `BookService.GetOwnedBookAsync` fails 3 backend tests. Both reverted.
+- **Verification:** `npm ci`, `npm run lint` (0 warnings), `npm run format:check`, `npm test` (14 passed), `npm run build`; `dotnet restore`, `dotnet build -c Release` (0 warnings, 0 errors), `dotnet test -c Release` (12 passed), and the same in Debug. The first real Actions run happens after you push (Needs your attention 17).
+- Next: **Stage 11 — Documentation**.
