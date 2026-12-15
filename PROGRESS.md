@@ -64,18 +64,20 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
   - [x] `public/_redirects`, `public/_headers`, `.env.production`
   - [x] `npm run build` + `npm run preview` with the backend off; Cloudflare settings recorded here
   - [x] Builds green, stage log entry
-- [ ] **Stage 7 — Functional improvements**
-  - [ ] Pick and implement 3–5 features from the inventory; record chosen/rejected with reasons
-  - [ ] Builds green, stage log entry
+- [x] **Stage 7 — Functional improvements**
+  - [x] Pick and implement 3–5 features from the inventory; record chosen/rejected with reasons
+  - [x] Builds green, stage log entry
 - [ ] **Stage 8 — Demo notice and "not available in this demo"**
   - [ ] `src/components/DemoNotice/` from the reference (CSS bug fixed, AbiudPad colors), mounted once
   - [ ] Notice content in Spanish, repository link placeholder
   - [ ] `DemoNoticeProvider` + `useDemoNotice()`
   - [ ] One reusable, keyboard-accessible "No disponible en esta demo" mechanism wired to every remaining dead control
+    - Stage 7 note: the inventory under Findings marks what Stage 7 implemented (✅). Still dead and untouched: "Votar", "Seguir", comment bubbles, share buttons, "+N more" chip, "Guía de contenido", "Reportar esta historia", library "Archivo", profile counters (still placeholders) and the rest of the table.
   - [ ] Builds green, stage log entry
 - [ ] **Stage 9 — Performance and Lighthouse**
   - [ ] Baseline Lighthouse scores recorded
   - [ ] Route-level code splitting, image formats/sizes/lazy loading, self-hosted fonts with `font-display: swap`, bundle analysis
+    - Stage 7 note: on desktop the book detail page scrolls sideways by ~15 px: `.bookDetailHeader` is wider than the viewport (probably `100vw` including the scrollbar). Predates Stage 7.
     - Stage 6 notes: Open Sans is already self-hosted (`@fontsource-variable/open-sans`, `font-display: swap`; the build emits every unicode-range subset, browsers fetch only the ones they need). `src/services/index.js` imports both data sources statically, so every build bundles the api client and the local one with its JSON seed (~70 kB); a build-time choice (`import.meta.env` branch or dynamic import) would drop the unused one.
     - Accessibility (found in Stage 6): on narrow screens the header's login/register buttons show only an icon, and the `aria-label` sits on the (aria-hidden) SVG, so the buttons have no accessible name (`AuthDialogButton` in `features/auth/AuthDialogs.jsx`: move the label to the `Button`).
   - [ ] After scores recorded; targets met or logged as blockers
@@ -213,12 +215,12 @@ All files under `Wattpad/ClientApp/public/` unless noted.
 | `Home/SinAuth/SeeYourStory.js` | `/` | 3 items (películas, series, publicaciones) | Static text; would open adaptation showcases |
 | `Home/SinAuth/WattpadStudiosInfo.js` | `/` | Studios block / partner logos | Static |
 | `Usuario/Sesion/IniciarSesionDialog.js` | dialog | "¿Olvidaste tu contraseña?" | Only closes the dialog; would start password recovery. Also not a `<form>`: Enter does not submit |
-| `Autor/LinkAutor.js` | cards, detail | "by {author}" | `href="#"`; would open the author profile |
-| `Usuario/Perfil/LabelIconUsuario.js` (non-header use) | `/DetalleLibro/:id` | Author avatar/name | No-op `onClick` |
-| `Categoria/CategoriaVisorCompleto.js`, `CategoriaVisorReducido.js` | detail, lists | Category chips, "+N more" | No-op `onClick`; would open the category list |
+| `Autor/LinkAutor.js` | cards, detail | "by {author}" | ✅ **Stage 7:** `AuthorLink` opens `/authors/:id` (author page) |
+| `Usuario/Perfil/LabelIconUsuario.js` (non-header use) | `/DetalleLibro/:id` | Author avatar/name | ✅ **Stage 7:** links to the author page |
+| `Categoria/CategoriaVisorCompleto.js`, `CategoriaVisorReducido.js` | detail, lists | Category chips, "+N more" | ✅ **Stage 7:** chips open `/categories/:id` (internal categories too). "+N more" is still a no-op (Stage 8) |
 | `Libro/Detalle/CuerpoDetalleLibro.js` | `/DetalleLibro/:id` | "Guía de contenido", "Reportar esta historia" | No-op |
-| `Libro/Leer/BotonLeer.js` | `/DetalleLibro/:id` | "+" next to "Comenzar a leer" | Would add to a reading list |
-| `Libro/Agregar/AgregarALista.js` | `/LeerCapitulo/...` | "+" | Would add to a reading list |
+| `Libro/Leer/BotonLeer.js` | `/DetalleLibro/:id` | "+" next to "Comenzar a leer" | ✅ **Stage 7:** adds to / removes from the reading list (local mode; api mode shows "solo en la demo estática") |
+| `Libro/Agregar/AgregarALista.js` | `/LeerCapitulo/...` | "+" | ✅ **Stage 7:** same `AddToListButton` |
 | `Libro/Agregar/VotarLibro.js` | `/LeerCapitulo/...` | "Votar" | Would vote for the story |
 | `Libro/Leer/ContenidoPorLineas.js` | `/LeerCapitulo/...` | Comment bubble on every paragraph | Would open inline comments |
 | `Autor/FollowAutor.js` | `/LeerCapitulo/...` | "Seguir" | Would follow the author |
@@ -226,15 +228,15 @@ All files under `Wattpad/ClientApp/public/` unless noted.
 | `Usuario/Perfil/PerfilDetalle.js` | `/Perfil` | "Crear lista de lectura", "Siguiendo" avatar, "Descripción..." placeholder, counters fixed at 0 (`EncabezadoPerfil.js`) | Reading lists, following, bio, stats |
 | `Configuracion/Mensajes.js` | `/Mensajes` | "Nuevo mensaje" | Opens a dialog with a recipient field and no send action |
 | `Configuracion/Notificaciones.js`, `Usuario/Perfil/InvitarUsuario.js` | `/Notificaciones` | Static notifications, "Invitar", Twitter / e-mail buttons | Notifications feed, invitations |
-| `Configuracion/Libreria/*` | `/Libreria` | "Lecturas actuales" (hard-coded book 16), "Archivo", "Listas de lectura" (empty) | Real reading progress and lists |
+| `Configuracion/Libreria/*` | `/Libreria` | "Lecturas actuales" (hard-coded book 16), "Archivo", "Listas de lectura" (empty) | ✅ **Stage 7:** "Lecturas actuales" = books the user opened, most recent first, with "Continuar leyendo" to the last chapter; "Listas de lectura" = the reading list. "Archivo" still static (Stage 8) |
 | `Configuracion/Ayuda/EncabezadoAyuda.js`, `Ayuda.js` | `/Ayuda` | Search field + "Buscar", 9 topic tiles | Help center |
 | `Configuracion/Configuraciones.js` | `/Configuraciones` | Static text | Account settings |
 | `Libro/Editar/Tabs/NotasTab.js` | `/EditarLibro/:id` | "Notas de la historia" tab | Static |
 | `Libro/Editar/EditarLibro.js` | `/EditarLibro/:id` | Cover (`clickable={false}`) | Cover cannot be changed after creation |
 | `Libro/Listado/TarjetaLibroForEdit.js` | `/VerMisHistorias` | "Continuar escribiendo" | The whole card navigates; the button itself has no handler |
 | — | — | **Delete book** | Backend `DELETE api/WLibro/{id}` exists, **no UI** (needed for full CRUD, scheduled in Stage 5) |
-| — | — | Search | Does not exist (candidate for Stage 7) |
-| `Pages/NotFound.js` | `*` | Bare `<h1>` | Candidate for a styled 404 in Stage 7 |
+| — | — | Search | ✅ **Stage 7:** header search box (icon on mobile) → `/search?q=` (title, author, category; case and accents ignored) |
+| `Pages/NotFound.js` | `*` | Bare `<h1>` | ✅ **Stage 7:** styled 404 with "Volver al inicio" |
 
 Working but simulated: Premium plan change (`CardPremium*.js`) and "Cancelar suscripción" (`PerfilDetalle.js`); currently broken by the re-login flow described in security issue 4.
 
@@ -338,6 +340,8 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
       `public/_redirects` (SPA fallback) and `public/_headers` (CSP and security headers, immutable cache for `/assets/*`) are copied into `dist` and applied by Pages.
     - **API-mode production build**: `dotnet publish` already builds the SPA in api mode (the csproj passes `VITE_DATA_SOURCE=api` to `npm run build`). For a standalone `npm run build` in api mode, create `AbiudPad/ClientApp/.env.production.local` (git-ignored) with `VITE_DATA_SOURCE=api`.
     - **Manual check**: I clicked through the flows in the Stage 6 log with headless Edge on `npm run preview` and on `wrangler pages dev dist` (Cloudflare's local emulator, applies `_headers`), not by hand and not on a real Pages deploy. After the first deploy, open the browser console on the live URL once and confirm there are no CSP errors.
+
+14. **Manual check after Stage 7.** Local mode was checked headless (Stage 7 log). In API mode (`cd AbiudPad && dotnet run`) take a quick look: header search, an author page, a category chip, and the "+" button, which should show "Las listas de lectura solo están disponibles en la demo estática." (by design: reading lists exist only in the static demo; say if you want a backend table + endpoints instead).
 
 ---
 
@@ -455,3 +459,16 @@ _None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggest
 - **API mode stays API mode on publish**: the csproj's publish step runs `npm run build` with `VITE_DATA_SOURCE=api` (a process env var wins over `.env.production`), checked by building with that variable: the bundle selects `api`.
 - **Verification**: `npm run lint` (0 warnings), `npm run format:check`, `npm test` (5 passed), `npm run build` (same chunk-size warning, Stage 9), `dotnet build` (0 errors). Backend not running. A headless-Edge script (17 steps) passed on `npm run preview` and on `wrangler pages dev dist` (applies `_headers`): home; login validation; wrong password message; reader quick-fill fills without submitting (no session until "Iniciar sesión"); read a chapter via deep link + refresh; reader redirected from `/write/new`, `/my-stories`, `/write/1`, `/write/1/chapters/1`; reset present in menu and settings; logout; writer quick-fill login; create a book with a preset cover; create, edit, read and delete a chapter; refresh on `/write/:id`, edit the book; delete it; create a book with an uploaded 900×1400 PNG (stored as a 360×560 WebP data URL and rendered); someone else's book shows the permission message; reset from the footer keeps a foreign localStorage key, clears session storage and restores the seed; unknown route answers 200 with the SPA. No console errors or CSP violations, no failed requests, no request outside the origin; `curl` confirmed the headers. Screenshots of the login dialog and footer on desktop and 390 px checked by eye.
 - Next: **Stage 7 — Functional improvements**.
+
+### Stage 7 — Functional improvements (2026-12-14)
+- **Chosen (5):**
+  1. **Search** — the biggest missing piece for a reading site. Desktop header gets a "Buscar" box after "Comunidad" (MUI outlined field like the rest of the header, `role="search"`); mobile gets a search icon next to Comunidad. `/search?q=` (signed in, like every book page) filters `bookService.list()` by title, author name or category name, ignoring case and accents (`features/search/search.js`, unit-tested). The results page repeats the box so phones can search.
+  2. **Author page** `/authors/:authorId` — fixes `AuthorLink`'s `href="#"` and the no-op avatar on the detail page. Computed from the book list: the 2023 grey profile banner (`ProfileHeader`, now taking `name`/`subtitle`/`stats`) with Historias, Partes and Vistas, then the author's books. An id with no books shows "No encontramos a este autor." (authors are only known through their books; there is no public user endpoint).
+  3. **Category chips** link to `/categories/:id` (real `<a>`s, keyboard focusable). Internal categories (the community book's chips) now get their name from the book, since the pickable list does not have them.
+  4. **Reading list and current reads** — the two "+" buttons (detail page and reading bar) are one `AddToListButton`: adds the book, turns into a check that removes it, snackbar confirms. Opening a chapter records it; the library's "Lecturas actuales" lists the books opened (most recent first) with "Continuar leyendo" to the last chapter read, "Listas de lectura" lists the reading list. Replaces the hard-coded book 16.
+  5. **Styled 404** — big accent "404", "Esta página no existe", "Volver al inicio" (`accentButton`).
+  Shared: `features/books/BookGrid.jsx`, the two-column card grid extracted from `BookListPage` and reused by search, author and library.
+- **Data-mode decision:** 1, 2, 3 and 5 are computed from existing data, so they work in both modes. The reading list is per-user, so it is a new service contract, `libraryService` (`get`, `addToReadingList`, `removeFromReadingList`, `markRead`). **local:** stored under `abiudpad:v1:library` per user id; every call needs a session (401), unknown book/chapter 404 (tested in `local.test.js`); the demo reset clears it. **api:** every call rejects with `ServiceError(501)` and the Spanish `userMessage` "Las listas de lectura solo están disponibles en la demo estática." (marked `shortcut:`). The "+" shows it in a snackbar, the library tabs show it without a retry button, and recording a read fails silently. A backend version would need a table, entity, service, controller and SQL script changes — more than "a few lines" — so it stays a possible follow-up.
+- **Rejected:** *Votar* — the data has a star `rating`, not a vote count; a real vote needs a new field in both seeds and the API, and the bar would show a number nobody can verify. *Seguir* (follow) — nothing in the app would use the follow (no feed, the profile counters are placeholders), so it would be a toggle with no effect. Both stay dead for Stage 8. Paid-content enforcement in the API (Needs your attention 11) is a backend fix, not one of the listed features; still open.
+- **Verification:** `npm run lint` (0 warnings), `npm test` (8 passed: + library service, + search), `npm run build` (same chunk-size warning, Stage 9), `dotnet build` (0 errors). Backend off, `npm run preview`, headless Edge via CDP, 9 checks passed: styled 404; header search submits to `/search?q=` with results; author-name search and no-match message; author link → author page with stats, unknown author message; detail avatar links to the author, an internal category chip opens its list with the right title; "+" on the detail page toggles and shows in "Listas de lectura"; reading-bar "+" and two opened books in "Lecturas actuales" with the right "Continuar leyendo" links; signed out `/library` redirects home; mobile search icon and author page at 390 px. No console errors or warnings, no external requests. Screenshots (search, author, library, 404, detail) checked by eye. API mode not clicked through (no DB in the session): the new features there only read `bookService.list()` (unchanged) or get the 501 path above.
+- Next: **Stage 8 — Demo notice and "not available in this demo"**.
