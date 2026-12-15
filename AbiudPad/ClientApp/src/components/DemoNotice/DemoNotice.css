@@ -26,8 +26,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  /* Below MUI's AppBar (1100), menus and dialogs (1300) and the reading bar (1020, fixed at the top). */
-  z-index: 900;
+  /* Above MUI's AppBar (1100): the footer is one and scrolls under the bar. Below menus/dialogs (1300). */
+  z-index: 1250;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
