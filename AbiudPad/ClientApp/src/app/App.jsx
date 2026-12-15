@@ -5,19 +5,22 @@ import { CategoriesProvider } from "../features/books/CategoriesContext";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import AppRoutes from "./AppRoutes";
+import { DemoNoticeProvider } from "../components/DemoNotice/DemoNotice";
 
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <CategoriesProvider>
-          <AuthDialogsProvider>
-            <Header />
-            <AppRoutes />
-            <Footer />
-          </AuthDialogsProvider>
-        </CategoriesProvider>
-      </AuthProvider>
+      <DemoNoticeProvider>
+        <AuthProvider>
+          <CategoriesProvider>
+            <AuthDialogsProvider>
+              <Header />
+              <AppRoutes />
+              <Footer />
+            </AuthDialogsProvider>
+          </CategoriesProvider>
+        </AuthProvider>
+      </DemoNoticeProvider>
     </BrowserRouter>
   );
 }
