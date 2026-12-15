@@ -74,17 +74,18 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
   - [x] One reusable, keyboard-accessible "No disponible en esta demo" mechanism wired to every remaining dead control
     - Stage 7 note: the inventory under Findings marks what Stage 7 implemented (✅). Still dead and untouched: "Votar", "Seguir", comment bubbles, share buttons, "+N more" chip, "Guía de contenido", "Reportar esta historia", library "Archivo", profile counters (still placeholders) and the rest of the table.
   - [x] Builds green, stage log entry
-- [ ] **Stage 9 — Performance and Lighthouse**
+- [x] **Stage 9 — Performance and Lighthouse**
   - [x] Baseline Lighthouse scores recorded
-  - [ ] Route-level code splitting, image formats/sizes/lazy loading, self-hosted fonts with `font-display: swap`, bundle analysis
+  - [x] Route-level code splitting, image formats/sizes/lazy loading, self-hosted fonts with `font-display: swap`, bundle analysis
     - Stage 8 note: `/help` also scrolls sideways (~24 px at 1280 px): `.helpBanner` is `width: 98%` plus `padding: 20px`. Predates Stage 8.
     - Stage 7 note: on desktop the book detail page scrolls sideways by ~15 px: `.bookDetailHeader` is wider than the viewport (probably `100vw` including the scrollbar). Predates Stage 7.
     - Stage 6 notes: Open Sans is already self-hosted (`@fontsource-variable/open-sans`, `font-display: swap`; the build emits every unicode-range subset, browsers fetch only the ones they need). `src/services/index.js` imports both data sources statically, so every build bundles the api client and the local one with its JSON seed (~70 kB); a build-time choice (`import.meta.env` branch or dynamic import) would drop the unused one.
     - Accessibility (found in Stage 6): on narrow screens the header's login/register buttons show only an icon, and the `aria-label` sits on the (aria-hidden) SVG, so the buttons have no accessible name (`AuthDialogButton` in `features/auth/AuthDialogs.jsx`: move the label to the `Button`).
-  - [ ] After scores recorded; targets met or logged as blockers
-  - [ ] Builds green, stage log entry
+  - [x] After scores recorded; targets met or logged as blockers
+  - [x] Builds green, stage log entry
 - [ ] **Stage 10 — Basic tests and CI**
   - [ ] Vitest + RTL tests (login, quick-fill, writer CRUD in local mode, reader blocked, demo reset)
+    - Stage 9 note: the login and register dialogs are now `React.lazy` (mounted on first open) and every page is lazy, so RTL tests need `await findBy…` after opening a dialog or navigating. `npm run lighthouse` needs `npm run preview` running and Edge (or `CHROME_PATH`); keep it out of CI.
   - [ ] xUnit tests for backend services
   - [ ] GitHub Actions workflow (lint, test, build for both; no deploy)
   - [ ] Stage log entry
@@ -280,7 +281,9 @@ Working but simulated: Premium plan change (`CardPremium*.js`) and "Cancelar sus
 
 ## Blockers
 
-_None yet._ Format: **Stage N — what failed** · attempts (up to 3) · suggested next step.
+Format: **Stage N — what failed** · attempts (up to 3) · suggested next step.
+
+1. **Stage 9 — mobile Performance below 90 on the book detail (89) and the writer's book editor (87).** Accessibility, Best Practices and SEO are 100 and desktop Performance is 100 on all four pages; home and reading are 94 on mobile. Both misses come from Total Blocking Time (360 and 490 ms, metric scores 0.72 and 0.59): the first render of React + MUI/emotion (style serialization and insertion, layout) under Lighthouse's 4× CPU slowdown. LCP, CLS, FCP and Speed Index score 0.9–1. Attempts: (1) less JavaScript: carousel dependency removed, every page lazy, auth dialogs lazy, unused data source dropped (entry 314.5 → 147.8 kB gzip); gained +6 and +2 like-for-like. (2) The CPU profile's top function on the editor was MUI `TextareaAutosize` (forced layouts, ~210 ms self time); replaced it with a native `field-sizing: content` textarea and A/B-tested it with Lighthouse: no difference beyond noise (81/80 vs 89/80), so reverted. (3) Rendered the first screen inside `startTransition` so React time-slices it; an interleaved A/B of the long-task total showed no consistent gain, so reverted. Memoization was not tried: the profile shows first-mount cost, not re-renders. **Next step**: run PageSpeed Insights on the deployed Cloudflare URL (standardized hardware; these two pages are within the ±5 noise seen here), or, if they still miss there, the real fix is a smaller styling runtime (MUI v6/v7 or fewer `sx`/styled components on these pages), which is a larger refactor than this stage.
 
 ---
 
@@ -368,14 +371,20 @@ Lighthouse 13.8.0 (`npm run lighthouse -- <label>` in `AbiudPad/ClientApp`, repo
 
 | Page | Device | Before | After |
 |---|---|---|---|
-| Home | Mobile | 93 / 93 / 100 / 92 | |
-| Home | Desktop | 99 / 98 / 100 / 92 | |
-| Book detail | Mobile | 81 / 97 / 100 / 92 | |
-| Book detail | Desktop | 100 / 97 / 100 / 92 | |
-| Reading page | Mobile | 93 / 98 / 100 / 92 | |
-| Reading page | Desktop | 100 / 98 / 100 / 92 | |
-| Writer's book editor | Mobile | 90 / 99 / 100 / 91 | |
-| Writer's book editor | Desktop | 100 / 99 / 100 / 92 | |
+| Home | Mobile | 93 / 93 / 100 / 92 | 94 / 100 / 100 / 100 |
+| Home | Desktop | 99 / 98 / 100 / 92 | 100 / 100 / 100 / 100 |
+| Book detail | Mobile | 81 / 97 / 100 / 92 | **89** / 100 / 100 / 100 |
+| Book detail | Desktop | 100 / 97 / 100 / 92 | 100 / 100 / 100 / 100 |
+| Reading page | Mobile | 93 / 98 / 100 / 92 | 94 / 100 / 100 / 100 |
+| Reading page | Desktop | 100 / 98 / 100 / 92 | 100 / 100 / 100 / 100 |
+| Writer's book editor | Mobile | 90 / 99 / 100 / 91 | **87** / 100 / 100 / 100 |
+| Writer's book editor | Desktop | 100 / 99 / 100 / 92 | 100 / 100 / 100 / 100 |
+
+- **Before** = single runs at the start of Stage 9 (`034c17d`). **After** = median of 3 runs (`npm run lighthouse -- after`). Bold = below target (see Blockers).
+- **Same-method baseline**: `034c17d` re-measured right after the final run, also median of 3 (built in a temporary worktree): mobile Performance home 93, detail 83, reading 87, editor 85 (desktop 100; Accessibility/BP/SEO as in Before). So the like-for-like mobile gains are +1, +6, +7 and +2.
+- **Noise**: Lighthouse's CPU benchmark index on this machine ranged from about 1100 to 1850 during the session, and the same build scored anywhere from 80 to 89 on the editor. Treat ±5 points on mobile Performance as noise; that is why the script keeps the median.
+- **Bundle**: one chunk of 996 kB / 314.5 kB gzip at the start of Stage 9 (287.9 kB at Stage 0, before Stages 6–8 added code) → entry chunk 451.8 kB / **147.8 kB gzip** plus 46 lazy chunks (215.8 kB gzip for all JS). JS a page actually downloads: 312.5 kB → 153–173 kB; everything a page downloads: 372–381 kB → 221–231 kB. No more chunk-size warning.
+- **What made the difference**: (1) removing `react-material-ui-carousel` (it pulled all of `@mui/material` through a CommonJS `require` of the barrel; −124 kB gzip alone); (2) lazy routes and auth dialogs plus dropping the unused data source (−43 kB gzip); (3) `<main>`, heading order, button name and `robots.txt` took Accessibility and SEO to 100. The CLS fixes (header placeholder, Suspense boundaries) were needed only because of (2).
 
 ---
 
@@ -486,3 +495,16 @@ Lighthouse 13.8.0 (`npm run lighthouse -- <label>` in `AbiudPad/ClientApp`, repo
 - **Wired** (inventory updated): footer links (now `<button>`s with the old `a` look), vote, follow, comment bubbles ("Comentar el párrafo N"), share icons ("Compartir en …"), "+N more", content guide, report, forgot password (closes the login dialog first: MUI's focus trap would fight the native dialog), "Nuevo mensaje" (its sendless dialog was removed), invite, Twitter / e-mail, help search (now a form) and tiles (now buttons), profile "Crear lista de lectura" and "Siguiendo", home "Ver mi historia" items (now buttons).
 - **Verification:** `npm run lint` (0 warnings), `npm run format:check`, `npm test` (8 passed), `npm run build` (same chunk-size warning, Stage 9), `dotnet build` (0 errors). Backend off, `npm run preview`, headless Edge via CDP: 109 checks passed, no console errors or warnings. The bar shows on first visit, body padding = bar height, badge and bar colors, footer not covered; dialog opens and closes with Escape, the button and a backdrop click (a click inside keeps it); every control listed above focused and triggered with Enter (and Space for one footer link) shows the snackbar and the status text, keeps focus, and Escape closes it; the snackbar action opens the dialog and focus comes back; closing the bar survives a reload; reset from the dialog brings the bar back. Screenshots of bar, snackbar and dialog at 1280 px and 390 px, home items and help tiles checked by eye. API mode not clicked through (no DB): the notice does not depend on the data source, and the reset link is hidden there.
 - Next: **Stage 9 — Performance and Lighthouse**.
+
+### Stage 9 — Performance and Lighthouse (2026-12-14)
+- **Measuring**: `scripts/lighthouse.mjs` (`npm run lighthouse -- <label>`; Lighthouse 13.8.0 Node API + puppeteer-core 26.1.0 driving the installed Edge, both exact devDependencies). It audits home signed out, then logs in through the UI with the "Iniciar sesión como escritor" quick-fill and audits `/books/1`, `/read/1/1` and `/write/1`, mobile and desktop, cold HTTP cache (storage reset is off so the session survives), median of `RUNS` (3) runs; JSON + HTML reports in the git-ignored `lighthouse-reports/`. Worked on the first attempt, so no manual DevTools run is needed. `ANALYZE=1 npm run build` writes a bundle treemap there (rollup-plugin-visualizer 7.3.0, dev only).
+- **Proposal 5 approved and done**: the bundle analysis showed `react-material-ui-carousel` (CommonJS) requiring the whole `@mui/material` barrel (148 components) plus framer-motion. The home carousel is now a CSS scroll-snap track with dot buttons (24 px targets, `aria-current`, keyboard checked); autoplay dropped because it had no pause control (WCAG 2.2.2). Same look at 1280 and 390 px.
+- **Code splitting**: every page `React.lazy` with `PageSkeleton` as fallback; login/register dialogs lazy (mounted on first open, kept mounted for the close transition); `services/index.js` compares `VITE_DATA_SOURCE` to literals so the build drops the unused source. That added a paint before the session is restored and pages jumped (CLS 0.05–0.107 on phones): fixed with a hidden placeholder for the mobile Premium row while the session is checked, `RequireAuth` rendering nothing during that check (with its own Suspense), and a Suspense inside `PageContainer`. CLS ≤ 0.026 on every route (measured with a layout-shift observer, 4× CPU).
+- **Fonts**: own `styles/fonts.css` with the latin + latin-ext variable files (weights 300–800, 48 + 35 kB) instead of `@fontsource-variable/open-sans`'s ten subsets; the latin file is preloaded from `index.html` (Vite rewrites it to the hashed asset); OFL at `public/licenses/OpenSans-OFL.txt`; dependency removed. One variable file is smaller than the three static weights in use (400/600/700, plus 500/800). No Google Fonts links were left (Stage 6 removed them); no request leaves the origin (checked).
+- **Images**: all are hand-made SVGs ≤ 4 kB (133 kB total), so converting to WebP/AVIF would make them bigger and blurrier: skipped. Intrinsic `width`/`height` everywhere (with `height: auto` where CSS sets the width), `loading="lazy"` + `decoding="async"` below the fold, `fetchpriority="high"` on the detail cover (its LCP). Preloading the LCP image is not possible from the static HTML (it depends on the route and the book), so only the font is preloaded.
+- **Accessibility / SEO**: `<main>` landmark; h6/h4 labels (user name, `LabelIconButton`, "Actualizado") turned into span/p; the auth buttons' `aria-label` moved from the hidden icon to the button (Stage 6 finding); a 2 px accent focus ring on `.MuiButtonBase-root.Mui-focusVisible` (the ripple alone was faint under the global overrides); `public/robots.txt`. `lang="es"`, meta description and theme-color were already in place. Contrast and touch targets pass on the audited pages. Not changed: `.chapterTextarea:focus { outline: none }` (a borderless writing surface; the caret shows focus).
+- **Stage 6–8 notes for this stage**: sideways scroll on `/help` and the detail page fixed (`box-sizing: border-box`; `scrollWidth` = `clientWidth` on the five audited routes at 1280 and 390 px). Data-source split and auth button name done (above). Open Sans was already self-hosted.
+- **Memoization**: none added. The mapped CPU profile (sourcemap build, 4× CPU) is first-mount work (react-dom, emotion insert/serialize, MUI, `TextareaAutosize` layout), not re-renders, so `memo`/`useMemo` would not help.
+- **Verification**: `npm run lint` (0 warnings), `npm run format:check`, `npm test` (8 passed), `npm run build` (no chunk-size warning), `dotnet build` (0 errors). Headless Edge on `npm run preview`: home carousel dots by keyboard, login dialog opens from the keyboard with a visible focus ring, font loaded, no console errors or warnings, no failed or external requests. A commit (`ce522a8`) accidentally included four screenshots; `9d6187f` removes them (history not rewritten).
+- **Results**: see Lighthouse results (two mobile Performance misses logged in Blockers).
+- Next: **Stage 10 — Basic tests and CI**.
