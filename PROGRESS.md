@@ -6,6 +6,20 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
 
 ---
 
+## Final summary (2026-12-15)
+
+**Achieved.** The 2023 Wattpad replica is now **AbiudPad**, an original-branded portfolio piece on `portfolio-revamp` that runs two ways: the ASP.NET Core 10 API + SQL Server (`VITE_DATA_SOURCE=api`) and a zero-backend static demo for Cloudflare Pages (`local`, localStorage + JSON seed). Secrets left tracked config, passwords are PBKDF2, every write checks role and ownership, uploads are validated; all third-party brand assets and real content were replaced; CRA → Vite and .NET 6 → .NET 10 with exact pins and zero known vulnerabilities; English code with services and DTOs on both sides; five Stage 7 features (search, author pages, linked chips, reading list and current reads, styled 404); a demo notice and one accessible "No disponible en esta demo" mechanism; entry bundle 314.5 → 147.8 kB gzip; 14 Vitest + 12 xUnit tests and a GitHub Actions workflow; an English README with architecture and ER diagrams.
+
+**Final Lighthouse** (median of 3, mobile / desktop, Performance · Accessibility · Best Practices · SEO; details under Lighthouse results): Home 94·100·100·100 / 100·100·100·100; Book detail **89**·100·100·100 / 100·100·100·100; Reading 94·100·100·100 / 100·100·100·100; Writer's editor **87**·100·100·100 / 100·100·100·100.
+
+**Open blockers:** 1 — mobile Performance on the book detail (89) and the editor (87), Total Blocking Time from the MUI/emotion first render; re-measure with PageSpeed Insights on the deployed URL.
+
+**Still needs your attention** (details below): 5 rename the GitHub repository; 7 / 15 / 18 fill the placeholders (live demo URL, screenshots in `docs/screenshots/`, repository URL in `demoNotice.config.js`); 9 confirm Cloudflare accepts Node 26 on the first deploy; 10, 12, 14, 16 manual checks by hand in API mode and on a phone; 11 paid chapters are not enforced by the API; 13 first deploy (watch the console for CSP errors); 17 first CI run on GitHub; 19 API-mode seed password.
+
+**Proposals:** approved and done: 5 (replace the carousel, Stage 9). Not scheduled, still open for your decision: 1 login rate limiting, 2 OpenAPI in Development, 3 single seed source, 4 Docker Compose for SQL Server, 6 MUI theme instead of `!important` overrides, 7 public browsing, 8 TypeScript service layer. None was dropped.
+
+---
+
 ## Stage checklist
 
 - [x] **Stage 0 — Planning** (this file and `STAGES.md`)
@@ -89,10 +103,10 @@ Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in or
   - [x] xUnit tests for backend services
   - [x] GitHub Actions workflow (lint, test, build for both; no deploy)
   - [x] Stage log entry
-- [ ] **Stage 11 — Documentation**
-  - [ ] English README (all sections listed in `STAGES.md`)
-  - [ ] Update other docs, final summary here
-  - [ ] Stage log entry
+- [x] **Stage 11 — Documentation**
+  - [x] English README (all sections listed in `STAGES.md`)
+  - [x] Update other docs, final summary here
+  - [x] Stage log entry
 
 ---
 
@@ -300,7 +314,7 @@ Format: **Stage N — what failed** · attempts (up to 3) · suggested next step
      Or set the environment variables `JWT__key` and `ConnectionStrings__DBconnection`. Without them the app stops at startup with a message saying what is missing.
    - Tokens issued before Stage 1 are invalid (new key): log out and in again if the browser still holds an old one.
 3. ~~**Reference file location.**~~ Done: `docs/reference/demo-notice.txt` is at the repo root (moved unchanged in `eb073dc`).
-4. **`CLAUDE.md`** is now committed (`ba0b25b`). It will be out of date after Stages 2–5 (Stage 11 updates it).
+4. ~~**`CLAUDE.md`** will be out of date after Stages 2–5.~~ Done: Stage 11 rewrote its commands and frontend architecture.
 5. **GitHub repository name** (`ProyectoWattpad`) contains the trademark. Consider renaming it on GitHub (your action); the README and the demo notice will use a placeholder URL.
 6. **Real people in seed data.** The seed has names that look like real people (including yours). Stage 2 replaces them; git history keeps them.
 7. Placeholders you will fill in later: repository URL (Stage 8), live demo URL and screenshots (Stage 11).
@@ -350,6 +364,8 @@ Format: **Stage N — what failed** · attempts (up to 3) · suggested next step
 15. **Repository URL placeholder (Stage 8).** The demo dialog's "Ver el repositorio" link points to `https://github.com/USUARIO/abiudpad`. Replace `repository.url` in `AbiudPad/ClientApp/src/components/DemoNotice/demoNotice.config.js` with the real URL (after renaming the GitHub repository, item 5).
 16. **Manual check after Stage 8.** Checked headless on `npm run preview` (Stage 8 log). Worth a look by hand: the bar and the dialog on your phone, and one "No disponible en esta demo" with a screen reader (the message lives in an always-mounted `role="status"` region; the snackbar itself is visual only).
 17. **First CI run (Stage 10).** `.github/workflows/ci.yml` was validated locally but has never run on GitHub. After pushing `portfolio-revamp`, open the Actions tab and check both jobs (`frontend`, `backend`) are green. If the repository restricts actions to an allow-list, allow `actions/checkout`, `actions/setup-node` and `actions/setup-dotnet`.
+18. **README placeholders (Stage 11).** `README.md` has `<LIVE_DEMO_URL>` and six screenshot paths in `docs/screenshots/` (`home.png`, `book-detail.png`, `reading.png`, `editor.png`, `search.png`, `mobile.png`); the folder does not exist yet. Add the images (or remove the rows you do not want) after deploying.
+19. **API-mode seed password (Stage 11).** The README tells API-mode users to register, because the password of the SQL seed users (`valeria@abiudpad.example` …) is not written anywhere in the repo (only PBKDF2 hashes). If you want reviewers to sign in as a seed user in API mode, add the password to the README's "API mode" section.
 
 ---
 
@@ -518,3 +534,10 @@ Lighthouse 13.8.0 (`npm run lighthouse -- <label>` in `AbiudPad/ClientApp`, repo
 - **Spot checks:** making `RequireRole` always pass fails the reader-redirect UI test; inverting the ownership check in `BookService.GetOwnedBookAsync` fails 3 backend tests. Both reverted.
 - **Verification:** `npm ci`, `npm run lint` (0 warnings), `npm run format:check`, `npm test` (14 passed), `npm run build`; `dotnet restore`, `dotnet build -c Release` (0 warnings, 0 errors), `dotnet test -c Release` (12 passed), and the same in Debug. The first real Actions run happens after you push (Needs your attention 17).
 - Next: **Stage 11 — Documentation**.
+
+### Stage 11 — Documentation (2026-12-15)
+- **README.md** (English) replaces the two-line Spanish one: description and the exact disclaimer, live demo and screenshot placeholders (Needs your attention 18), features and what is intentionally not implemented, demo credentials (fictional, client-side), tech stack with versions from `package.json` / csproj / `global.json`, Mermaid architecture flowchart (SPA → service layer → `api` → API → SQL Server | `local` → localStorage + JSON seed) and `erDiagram` (membership tiers, users, books, chapters, categories), data modes, running locally in both modes (prerequisites, `sqlcmd` scripts, User Secrets, `dotnet run` vs `npm run dev:local`), tests, Cloudflare Pages settings, security notes (incl. the simulated static-demo auth and the paid-chapter gap), and the project history per stage.
+- **Other docs:** `CLAUDE.md` (tracked) gets the current commands (`dev:local`, `format:check`, `dotnet test`), the tests project, and a rewritten frontend architecture (service layer, `app/` routes and guards, features, hooks); the old contexts / `RutasProtegidas` / `AuthenticatedRequest` description is gone (the setupProxy rule was already removed in Stage 3). `docs/analysis/Entidades.md` → `docs/analysis/entities.md`, rewritten from `create-schema.sql` (tables, columns, keys, cascades, the static-demo-only library data). `docs/ASSETS.md` does not exist (Stage 2: every asset is original; the font's OFL is in `public/licenses/`). `STAGES.md` unchanged.
+- **Stale references:** `git grep` for `Wattpad/`, `setupProxy`, `react-scripts`, `CRA`, the old Spanish identifiers (`WLibro…`, `RutasProtegidas`, `LeerCapitulo`, `AuthenticatedRequest`, old folder names) outside `PROGRESS.md`, `STAGES.md` and the historical `database/updates/` script finds nothing. The remaining `Wattpad` hits are the disclaimers (README, `index.html` meta description, `manifest.json`, the demo notice config, CLAUDE.md's project line). No code comment needed changes.
+- **Verification on a clean clone** (`git clone` of the branch into the scratchpad): `npm ci`, `npm run lint` (0 warnings), `npm run format:check`, `npm test` (14 passed), `npm run build`; `npm run dev:local` answered 200 on 44420 with the `local` source, `npm run preview` 200 on 4173 (deep link); `dotnet build` (0 errors) and `dotnet test` (12 passed) from `AbiudPad/`. Not run: the `sqlcmd` scripts (they create a database named `AbiudPad`, which would collide with yours), `dotnet user-secrets set` (it would overwrite your secrets) and `dotnet run` against a database; these are the same commands Stages 2–4 verified, now only re-documented. **Mermaid:** rendering with `@mermaid-js/mermaid-cli` was refused in this session, so both blocks were checked by hand against the flowchart and erDiagram syntax (quoted edge labels, `PK, FK` keys, quoted attribute comments); look at them once on GitHub after pushing.
+- This was the last stage.
