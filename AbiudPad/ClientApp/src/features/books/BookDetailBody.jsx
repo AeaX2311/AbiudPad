@@ -43,7 +43,16 @@ export default function BookDetailBody({ book }) {
       </Grid>
       <Grid item xs={12} sm={4}>
         <div className="centered">
-          {showAds && <img src="/resources/Anuncio1.svg" alt="Anuncio" />}
+          {showAds && (
+            <img
+              src="/resources/Anuncio1.svg"
+              alt="Anuncio"
+              width="300"
+              height="250"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <br />
           <br />
           <LabelIconButton

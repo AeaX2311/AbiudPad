@@ -1,5 +1,5 @@
 // Self-hosted (no third-party requests); the font family is set in index.html.
-import "@fontsource-variable/open-sans/wght.css";
+import "./styles/fonts.css";
 import "./styles/index.css";
 import "./styles/layout.css";
 import "./styles/common.css";

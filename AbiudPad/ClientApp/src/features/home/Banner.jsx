@@ -38,7 +38,9 @@ function RightContent() {
         <img
           src="/resources/BannerInfo.svg"
           alt="Ilustración de libros y lectores de AbiudPad"
-          style={{ width: "100%" }}
+          width="984"
+          height="622"
+          style={{ width: "100%", height: "auto" }}
         />
       </div>
     </Grid>

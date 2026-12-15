@@ -37,7 +37,12 @@ export default function BookListPage() {
               <img
                 src="/resources/Anuncio3.svg"
                 alt="Anuncio"
+                width="728"
+                height="90"
+                loading="lazy"
+                decoding="async"
                 style={{
+                  height: "auto",
                   marginTop: "70px",
                   marginBottom: "30px",
                   maxWidth: "100%",

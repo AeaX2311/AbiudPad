@@ -16,6 +16,8 @@ export default function BookDetailHeader({ book }) {
             sx={{ width: 183, height: 287 }}
             image={book.coverUrl}
             alt={book.title}
+            // LCP element of the detail page; React 18 passes the lowercase attribute through.
+            fetchpriority="high"
           />
 
           <Box

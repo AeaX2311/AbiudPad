@@ -61,6 +61,10 @@ export default function ChapterContent({ book, chapter, canRead }) {
           <img
             src="/resources/Anuncio2.svg"
             alt="Anuncio"
+            width="300"
+            height="250"
+            loading="lazy"
+            decoding="async"
             style={{ marginTop: "200px" }}
           />
         )}
@@ -70,7 +74,12 @@ export default function ChapterContent({ book, chapter, canRead }) {
           <img
             src="/resources/Anuncio3.svg"
             alt="Anuncio"
+            width="728"
+            height="90"
+            loading="lazy"
+            decoding="async"
             style={{
+              height: "auto",
               marginTop: "70px",
               marginBottom: "30px",
               maxWidth: "100%",

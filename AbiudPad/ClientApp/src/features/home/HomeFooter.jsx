@@ -15,7 +15,11 @@ export default function HomeFooter() {
         <img
           src="/resources/footer-devices.svg"
           alt="AbiudPad en distintos dispositivos"
-          style={{ width: "100%", zIndex: "100" }}
+          width="1698"
+          height="735"
+          loading="lazy"
+          decoding="async"
+          style={{ width: "100%", height: "auto", zIndex: "100" }}
         />
       </Container>
     </div>

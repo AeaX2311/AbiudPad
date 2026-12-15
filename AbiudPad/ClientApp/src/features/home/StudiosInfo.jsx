@@ -19,7 +19,11 @@ function LeftContent() {
         <img
           src="/resources/StudiosPoster.svg"
           alt="Póster ilustrado de AbiudPad Studios"
-          style={{ width: "100%" }}
+          width="828"
+          height="466"
+          loading="lazy"
+          decoding="async"
+          style={{ width: "100%", height: "auto" }}
         />
       </div>
     </Grid>
@@ -33,7 +37,11 @@ function RightContent() {
         <img
           src="/resources/StudiosLogo.svg"
           alt="AbiudPad Studios"
-          style={{ width: "203px", textAlign: "initial" }}
+          width="203"
+          height="27"
+          loading="lazy"
+          decoding="async"
+          style={{ textAlign: "initial" }}
         />
       </div>
       <h3>Tu historia original puede ser el siguiente hit.</h3>
