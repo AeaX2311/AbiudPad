@@ -15,7 +15,7 @@ export const DEMO_NOTICE = {
   // Placeholder until the repository has its final URL (PROGRESS.md, Needs your attention).
   repository: {
     label: "Ver el repositorio",
-    url: "https://github.com/USUARIO/abiudpad",
+    url: "https://github.com/AeaX2311/abiudpad",
   },
   closeLabel: "Entendido",
   resetLabel: "Restablecer datos de la demo",
