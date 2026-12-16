@@ -41,7 +41,7 @@ export default function ReadChapterPage() {
     );
   if (!book.data || !chapter.data) return <PageSkeleton />;
 
-  // shortcut: paid chapters are hidden by the UI only; the API still serves them (PROGRESS.md, Stage 7).
+  // shortcut: paid chapters are hidden by the UI only; the API still serves them.
   const canRead =
     !book.data.isPaid || user.membershipTier === MEMBERSHIP.premiumPlus;
 

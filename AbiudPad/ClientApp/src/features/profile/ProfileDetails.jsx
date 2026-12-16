@@ -96,7 +96,7 @@ function AuthorBooks({ user }) {
   );
 }
 
-// Reading lists do not exist yet (PROGRESS.md, non-functional controls).
+// Reading lists do not exist yet.
 function ReadingListsPlaceholder() {
   const notAvailable = useNotAvailable();
   return (

@@ -1,6 +1,6 @@
 import Avatar from "@mui/material/Avatar";
 
-// The signed-in user's counters are placeholders until works, reading lists and followers exist (PROGRESS.md).
+// The signed-in user's counters are placeholders until works, reading lists and followers exist.
 const placeholderStats = [
   [0, "Trabajos"],
   [0, "Lista lectura"],
