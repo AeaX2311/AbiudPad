@@ -2,7 +2,7 @@
 
 Turn the 2023 Wattpad replica into **AbiudPad**, a zero-maintenance portfolio piece (static demo on Cloudflare Pages plus the original ASP.NET Core API mode). Branch: **`portfolio-revamp`** (created from `dev`).
 
-Stage prompts live in [`STAGES.md`](STAGES.md). Run one stage per session, in order.
+The stage prompts (`STAGES.md`) were removed after Stage 11; this file is the record of the revamp.
 
 ---
 
@@ -313,12 +313,12 @@ Format: **Stage N — what failed** · attempts (up to 3) · suggested next step
      ```
      Or set the environment variables `JWT__key` and `ConnectionStrings__DBconnection`. Without them the app stops at startup with a message saying what is missing.
    - Tokens issued before Stage 1 are invalid (new key): log out and in again if the browser still holds an old one.
-3. ~~**Reference file location.**~~ Done: `docs/reference/demo-notice.txt` is at the repo root (moved unchanged in `eb073dc`).
+3. ~~**Reference file location.**~~ Done; the reference file was deleted after Stage 8 was implemented.
 4. ~~**`CLAUDE.md`** will be out of date after Stages 2–5.~~ Done: Stage 11 rewrote its commands and frontend architecture.
 5. **GitHub repository name** (`ProyectoWattpad`) contains the trademark. Consider renaming it on GitHub (your action); the README and the demo notice will use a placeholder URL.
 6. **Real people in seed data.** The seed has names that look like real people (including yours). Stage 2 replaces them; git history keeps them.
 7. Placeholders you will fill in later: repository URL (Stage 8), live demo URL and screenshots (Stage 11).
-8. **Local database after Stage 2.** The `Updates/` scripts were folded into the two base scripts (a fresh install is now create + inserts) and deleted, together with your rename script. Recreate the DB (this drops all its data, including users you created by hand):
+8. ~~**Local database after Stage 2.**~~ Done (2026-12-15): the DB is `AbiudPad` and the leftover covers are gone. Original note: The `Updates/` scripts were folded into the two base scripts (a fresh install is now create + inserts) and deleted, together with your rename script. Recreate the DB (this drops all its data, including users you created by hand):
    ```
    sqlcmd -S AEAXPC -E -C -Q "DROP DATABASE AbiudPad"
    sqlcmd -S AEAXPC -E -C -b -f 65001 -i "database/create-schema.sql"
@@ -329,7 +329,7 @@ Format: **Stage N — what failed** · attempts (up to 3) · suggested next step
    Seed logins are `valeria@abiudpad.example` … `comunidad@abiudpad.example` with the same demo password as before.
    - Local leftovers you can delete (ignored, never committed): `AbiudPad/ClientApp/public/resources/portadas/Laxel.jpg`, `ComunnityHappenings.jpg`, `Historia de prueba.jpg`, `Libro de prueba.jpg`.
 9. **Node 26 on Cloudflare Pages.** `AbiudPad/ClientApp/.nvmrc` pins Node 26 (current Active LTS). Stage 6 must confirm the Pages build image accepts it (set the Pages root directory to `AbiudPad/ClientApp` so it reads that `.nvmrc`); if not, use `NODE_VERSION` or drop to 24.
-10. **Local database and covers after Stage 4.** The API now expects the English schema. Either migrate your `AbiudPad` DB in place (keeps your data; idempotent, safe to run twice):
+10. ~~**Local database and covers after Stage 4.**~~ Done (2026-12-15): the local `AbiudPad` DB has the English schema and the migration script was deleted. Original note: The API now expects the English schema. Either migrate your `AbiudPad` DB in place (keeps your data; idempotent, safe to run twice):
     ```
     sqlcmd -S AEAXPC -E -C -b -f 65001 -i "database/updates/2026-12-10/rename-schema-to-english.sql"
     ```

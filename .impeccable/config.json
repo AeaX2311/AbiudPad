@@ -7,7 +7,7 @@
         "rule": "overused-font",
         "value": "open sans",
         "createdAt": "2026-12-15T01:38:49.377Z",
-        "reason": "Stage 9 prompt requires self-hosting Open Sans; it is the app's font since 2023 and visual redesign is out of scope (STAGES.md rule 9)"
+        "reason": "Open Sans is the app's font since 2023 (self-hosted); a visual redesign is out of scope"
       }
     ]
   }
