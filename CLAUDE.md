@@ -8,7 +8,7 @@ Basic reading and writing platform, a portfolio replica inspired by Wattpad (202
 
 - `AbiudPad/` – the .NET project (`AbiudPad.sln`, `AbiudPad.csproj`); the SPA lives in `AbiudPad/ClientApp/`.
 - `tests/AbiudPad.Tests/` – xUnit v3 tests for the services (in the solution; outside `AbiudPad/` so the web project's globs do not compile it).
-- `docs/analysis/entities.md` – schema reference. `README.md` – overview, run and deploy instructions. `PROGRESS.md` – revamp log and open items.
+- `docs/analysis/entities.md` – schema reference. `README.md` – overview, run and deploy instructions.
 - `database/` – SQL scripts: `create-schema.sql` (schema) and `seed.sql` (fictional seed); a fresh install runs both with `sqlcmd -f 65001`. There are no EF migrations; schema changes are edited into these scripts by hand, and the EF model must be updated to match.
 
 ## Commands

@@ -12,7 +12,6 @@ export const DEMO_NOTICE = {
   ],
   legal:
     "Wattpad es una marca de sus respectivos propietarios. Este proyecto es una pieza de portafolio sin fines comerciales y no está afiliado, patrocinado ni respaldado por ellos.",
-  // Placeholder until the repository has its final URL (PROGRESS.md, Needs your attention).
   repository: {
     label: "Ver el repositorio",
     url: "https://github.com/AeaX2311/abiudpad",

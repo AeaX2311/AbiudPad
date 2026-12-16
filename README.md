@@ -6,17 +6,17 @@ AbiudPad is a small reading and writing platform: readers browse stories by cate
 
 All stories, authors, users, covers and logos are fictional and original.
 
-**Live demo:** `<LIVE_DEMO_URL>` (static demo on Cloudflare Pages)
+**Live demo:** <https://abiudpad.pages.dev/> (static demo on Cloudflare Pages)
 
 ## Screenshots
 
 | Home | Book detail | Reading |
 |---|---|---|
-| ![Home](docs/screenshots/home.png) | ![Book detail](docs/screenshots/book-detail.png) | ![Reading a chapter](docs/screenshots/reading.png) |
+| ![Home](docs/screenshots/home.png) | ![Book detail](docs/screenshots/book-detail.png) | ![Reading a chapter](docs/screenshots/reading-chapter.png) |
 
 | Writer: edit book | Search | Mobile |
 |---|---|---|
-| ![Book editor](docs/screenshots/editor.png) | ![Search results](docs/screenshots/search.png) | ![Mobile home](docs/screenshots/mobile.png) |
+| ![Book editor](docs/screenshots/edit-book.png) | ![Search results](docs/screenshots/search.png) | ![Mobile home](docs/screenshots/home-mobile.png) |
 
 ## Features
 
@@ -215,7 +215,7 @@ Dashboard → Workers & Pages → Create → Pages → connect the GitHub reposi
 
 ## Project history
 
-Built in 2023 as a CRUD learning project, then revamped in 2026 on the `portfolio-revamp` branch in eleven stages (details in [PROGRESS.md](PROGRESS.md)):
+Built in 2023 as a CRUD learning project, then revamped in 2026 on the `portfolio-revamp` branch in eleven stages:
 
 1. **Security:** secrets out of tracked config, hashed passwords, locked-down user endpoints, ownership checks, hardened uploads, validation and ProblemDetails.
 2. **Branding:** renamed to AbiudPad; original logo, palette, artwork, covers and fictional content replaced every third-party asset.
