@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "name": "Valeria O.",
+    "email": "escritora@abiudpad.example",
+    "birthDate": "2000-01-01",
+    "role": "Writer",
+    "membershipTier": 1,
+    "salt": "3e222537925db73715e755ab1a44f954",
+    "passwordHash": "5692a4f4a02ee7bfb7b5c2bc629be94a42d50f1d01fdf3760ede620c005f1190"
+  },
+  {
+    "id": 2,
+    "name": "Octavio R.",
+    "email": "octavio@abiudpad.example",
+    "birthDate": "2000-01-01",
+    "role": "Writer",
+    "membershipTier": 1,
+    "salt": null,
+    "passwordHash": null
+  },
+  {
+    "id": 3,
+    "name": "Inés T.",
+    "email": "ines@abiudpad.example",
+    "birthDate": "2000-01-01",
+    "role": "Writer",
+    "membershipTier": 1,
+    "salt": null,
+    "passwordHash": null
+  },
+  {
+    "id": 4,
+    "name": "Rodrigo P.",
+    "email": "rodrigo@abiudpad.example",
+    "birthDate": "2000-01-01",
+    "role": "Writer",
+    "membershipTier": 1,
+    "salt": null,
+    "passwordHash": null
+  },
+  {
+    "id": 5,
+    "name": "Camila L.",
+    "email": "camila@abiudpad.example",
+    "birthDate": "2000-01-01",
+    "role": "Writer",
+    "membershipTier": 1,
+    "salt": null,
+    "passwordHash": null
+  },
+  {
+    "id": 6,
+    "name": "Mateo G.",
+    "email": "mateo@abiudpad.example",
+    "birthDate": "2000-01-01",
+    "role": "Writer",
+    "membershipTier": 1,
+    "salt": null,
+    "passwordHash": null
+  },
+  {
+    "id": 7,
+    "name": "Renata S.",
+    "email": "renata@abiudpad.example",
+    "birthDate": "2000-01-01",
+    "role": "Writer",
+    "membershipTier": 1,
+    "salt": null,
+    "passwordHash": null
+  },
+  {
+    "id": 8,
+    "name": "Bruno H.",
+    "email": "bruno@abiudpad.example",
+    "birthDate": "2000-01-01",
+    "role": "Writer",
+    "membershipTier": 1,
+    "salt": null,
+    "passwordHash": null
+  },
+  {
+    "id": 9,
+    "name": "Lucía F.",
+    "email": "lector@abiudpad.example",
+    "birthDate": "2000-01-01",
+    "role": "Reader",
+    "membershipTier": 1,
+    "salt": "fec561bb38a3f2c698d147423f74e66b",
+    "passwordHash": "f815fca4ae35dae8c99d38127708cc60b12cfb9c241af7d847ea6a74196f5fd8"
+  },
+  {
+    "id": 10,
+    "name": "AbiudPad",
+    "email": "comunidad@abiudpad.example",
+    "birthDate": "2000-01-01",
+    "role": "Writer",
+    "membershipTier": 1,
+    "salt": null,
+    "passwordHash": null
+  }
+]

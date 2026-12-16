@@ -1,0 +1,48 @@
+# Lint, test and build the SPA and the API on every push and pull request. No deploy: Cloudflare Pages
+# builds the static demo from the repository itself.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: AbiudPad/ClientApp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: AbiudPad/ClientApp/.nvmrc
+          cache: npm
+          cache-dependency-path: AbiudPad/ClientApp/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: AbiudPad
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - run: dotnet restore
+      # Release skips the csproj's DebugEnsureNodeEnv target (npm ci), so this job needs no Node.
+      - run: dotnet build --no-restore -c Release
+      - run: dotnet test --no-build -c Release

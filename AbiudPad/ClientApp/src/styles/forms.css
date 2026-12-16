@@ -1,0 +1,107 @@
+/* Form labels keep the look of the <h3> headings they replaced. */
+.formLabel {
+  display: block;
+  font-size: 1.17em;
+  font-weight: bold;
+  margin: 1em 4px 0 0;
+}
+
+.fieldError {
+  color: #d32f2f;
+  font-size: 12px;
+  margin: 3px 0 0;
+}
+
+.infoRow {
+  display: flex;
+  margin-bottom: 5px;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.MuiFormControlLabel-label {
+  font-size: 12px;
+}
+
+.dialogTitle {
+  line-height: 40px !important;
+  margin: 8px 0 0 !important;
+  font-weight: 700 !important;
+  text-align: center;
+  color: #222;
+  font-size: 22px !important;
+}
+
+.dialogContent {
+  padding: 12px 33px 20px;
+  padding-left: 33px;
+  padding-right: 33px;
+}
+
+.dialogText {
+  margin-bottom: 6px;
+  text-align: center;
+  padding: 0 40px;
+  font-size: 14px !important;
+  line-height: 20px;
+  margin-top: 8px;
+  color: #222;
+}
+
+.MuiDialog-root {
+  width: 415px;
+  margin-left: calc((100% - 415px) / 2);
+}
+
+.smallLinkButton {
+  color: #222 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  text-decoration: underline !important;
+  outline: 0 !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+}
+
+.profileStats {
+  display: flex;
+  justify-content: space-between;
+  max-width: 325px;
+}
+
+.iconOnlyButton {
+  margin-right: 7px !important;
+  margin-top: 10px !important;
+  width: 36px;
+  height: 36px;
+  padding: 0 !important;
+}
+
+.noReadingList {
+  width: 100%;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.inviteBox {
+  background-color: var(--ap-accent);
+  color: #fff;
+  height: 400px;
+  width: 100%;
+  margin: 0;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  text-align: center;
+  overflow: auto;
+  display: inline-block;
+  vertical-align: middle;
+  float: none;
+}
+
+.inviteImage {
+  max-width: 124px;
+  margin: 24px auto;
+}

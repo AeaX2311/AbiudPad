@@ -1,0 +1,18 @@
+.followAuthor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.followButton {
+  margin-bottom: 18px;
+  color: #6f6f6f !important;
+  border-color: #eee;
+}
+
+.followButton:hover {
+  background-color: #e4e4e4ab !important;
+  border-color: #eee;
+}

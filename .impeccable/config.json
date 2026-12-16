@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "open sans",
+        "createdAt": "2026-12-15T01:38:49.377Z",
+        "reason": "Open Sans is the app's font since 2023 (self-hosted); a visual redesign is out of scope"
+      }
+    ]
+  }
+}
